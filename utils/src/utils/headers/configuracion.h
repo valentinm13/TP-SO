@@ -1,0 +1,19 @@
+#ifndef UTILS_CONFIGURACION_H
+#define UTILS_CONFIGURACION_H
+
+#include <commons/config.h>
+#include <commons/log.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <errno.h>
+#include <string.h>
+#include <limits.h>
+#include <unistd.h>
+
+
+t_log *iniciar_logger(char* nombre_archivo, char *nombre_modulo, t_log_level nivel);
+t_config* crear_config(const char *nombre_archivo);
+void terminar_programa(t_log *logger, t_config *config);
+char* inicializar_identificador(int argc, char* argv[], const char* nombre_modulo);
+
+#endif
