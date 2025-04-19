@@ -3,6 +3,7 @@
 
 #include <utils/headers/configuracion.h>
 #include <utils/headers/servidor.h>
+#include <utils/headers/cliente.h>
 #include <utils/headers/estructuras.h>
 
 /****************** VARIABLES GLOBALES *******************/
@@ -19,5 +20,8 @@ extern char* ALGORITMO_COLA_NEW;
 extern double ALFA;
 extern double TIEMPO_SUSPENSION;
 extern t_log_level LOG_LEVEL;
+
+extern t_list* lista_io;
+
 
 #endif

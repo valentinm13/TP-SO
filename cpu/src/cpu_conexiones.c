@@ -1,26 +1,46 @@
 #include "../headers/cpu_conexiones.h"
 
 void iniciar_conexiones(){
-    int fd_interrupt = crear_conexion(IP_KERNEL,PUERTO_KERNEL_INTERRUPT,cpu_log);
-    int fd_dispatch= crear_conexion(IP_KERNEL, PUERTO_KERNEL_DISPATCH,cpu_log);
+    conectar_a_kernel();
+    fd_memoria = conectar_a_memoria();
+    sleep(200000); // Solo para probar y no se termine el programa.
+}
+
+
+
+/**************************** CONEXION A KERNEL **********************************/
+
+void conectar_a_kernel(){
+    fd_interrupt = crear_conexion(IP_KERNEL,PUERTO_KERNEL_INTERRUPT,cpu_log);
+    fd_dispatch = crear_conexion(IP_KERNEL, PUERTO_KERNEL_DISPATCH,cpu_log);
     if(fd_interrupt >=0 && fd_dispatch >=0){
         if(realizar_handshake_kernel(fd_dispatch,fd_interrupt)){
            atender_conexiones_kernel(fd_dispatch,fd_interrupt);  
         }
     }
-    sleep(200000); // Solo para probar y no se termine el programa.
+    else{
+        liberar_conexion(fd_dispatch);
+        liberar_conexion(fd_interrupt);
+    }
 }
 
 bool realizar_handshake_kernel(int fd_dispatch, int fd_interrupt){
     bool respuesta1 = realizar_handshake_id(fd_dispatch,identificador,HANDSHAKE_CPU_KERNEL_DISPATCH,cpu_log,"CPU-KERNEL_DISPATCH"); 
     bool respuesta2 = realizar_handshake_id(fd_interrupt,identificador,HANDSHAKE_CPU_KERNEL_INTERRUPT,cpu_log,"CPU-KERNEL_INTERRUPT");
     if(respuesta1 && respuesta2){
+        log_debug(cpu_log,"El handshake de Kernel-Interrupt[fd:%d] y Kernel-Dispatch[fd:%d] se ha completado con exito.",fd_interrupt,fd_dispatch);
         return true;
     }
-    else{
-        return false;
+    if(respuesta1){
+         liberar_conexion(fd_dispatch);
     }
+    else{
+        liberar_conexion(fd_interrupt);
+    }
+    log_debug(cpu_log,"El handshake de Kernel-Interrupt y Kernel-Dispatch ha fracasado.");
+    return false;
 }
+
 
 void atender_conexiones_kernel(int fd_dispatch, int fd_interrupt) {
     pthread_t hilo_dispatch, hilo_interrupt;
@@ -31,9 +51,6 @@ void atender_conexiones_kernel(int fd_dispatch, int fd_interrupt) {
     int* fd_interrupt_ptr = malloc(sizeof(int));
     *fd_interrupt_ptr = fd_interrupt;
 
-    log_debug(cpu_log,"El fd dispatch es:%d ",fd_dispatch);
-    log_debug(cpu_log,"El fd interrupt es:%d ",fd_interrupt);
-
     pthread_create(&hilo_interrupt, NULL, (void*)atender_interrupt, (void*)fd_interrupt_ptr);
     pthread_detach(hilo_interrupt);
 
@@ -43,7 +60,6 @@ void atender_conexiones_kernel(int fd_dispatch, int fd_interrupt) {
 
 
 }
-
 
 void* atender_dispatch(void* arg) {
     int fd = *(int*)arg;
@@ -86,6 +102,22 @@ void* atender_interrupt(void* arg) {
         }
     }
 }
+
+
+/**************************** CONEXION A MEMORIA **********************************/
+
+// Conexion a memoria - PERMANENTE
+
+int conectar_a_memoria(){
+    int fd= crear_conexion(IP_MEMORIA,PUERTO_MEMORIA,cpu_log);
+    if(fd>= 0){
+        if(realizar_handshake(fd,HANDSHAKE_CPU_MEMORIA,cpu_log,"Memoria")){
+            return fd_memoria;
+            }
+        }
+    return -1;
+}
+
 
 
 

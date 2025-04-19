@@ -22,5 +22,11 @@ t_log_level LOG_LEVEL;
 
 char* identificador;
 
+/************* FD - CONEXIONES *****************/
+
+int fd_dispatch;
+int fd_interrupt;
+int fd_memoria;
+
 
 #endif

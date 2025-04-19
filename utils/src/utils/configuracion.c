@@ -1,4 +1,7 @@
 #include <utils/headers/configuracion.h>
+#include <sys/stat.h>
+#include <sys/types.h>
+#include <errno.h>
 
 t_config *crear_config(const char *nombre_archivo)
 {
@@ -26,6 +29,16 @@ t_config *crear_config(const char *nombre_archivo)
 
 // Función para inicializar el logger
 t_log *iniciar_logger(char* nombre_archivo, char *nombre_modulo, t_log_level nivel){
+    // Crear la carpeta "logs/" si no existe
+    struct stat st = {0};
+
+    if (stat("logs", &st) == -1) {
+        if (mkdir("logs", 0755) == -1) {
+            perror("No se pudo crear la carpeta logs/");
+            exit(EXIT_FAILURE);
+        }
+    }
+
     char ruta_log[256];
 
     snprintf(ruta_log, sizeof(ruta_log), "logs/%s", nombre_archivo);

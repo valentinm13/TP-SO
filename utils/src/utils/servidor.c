@@ -50,7 +50,7 @@ int esperar_cliente(int socket_servidor, t_log* log) {
         return -1;
     }
 
-    log_info(log, "Se conectó un cliente! fd=%d", socket_cliente);
+    log_debug(log, "¡Se conectó un cliente! fd:%d", socket_cliente);
     return socket_cliente;
 }
 
@@ -59,13 +59,9 @@ int esperar_cliente(int socket_servidor, t_log* log) {
 void iniciar_servidor_en_hilo(char* puerto, t_log* log, char* nombre_servidor, cliente_handler_fn handler) {
     int fd_escucha = iniciar_servidor(puerto, log, nombre_servidor);
 
-    args_servidor_t* args = malloc(sizeof(args_servidor_t));
-    args->log = log;
-    args->fd_escucha = fd_escucha;
-    args->handler = handler;
-
+    args_servidor_t * args = crear_args_servidor(log,fd_escucha,handler);
     pthread_t hilo;
-    if (pthread_create(&hilo, NULL, aceptar_conexiones_multihilo, args) != 0) {
+    if (pthread_create(&hilo, NULL, aceptar_conexiones_multihilo,args ) != 0) {
         log_error(log, "No se pudo crear hilo para servidor %s", nombre_servidor);
         close(fd_escucha);
         free(args);
@@ -73,8 +69,6 @@ void iniciar_servidor_en_hilo(char* puerto, t_log* log, char* nombre_servidor, c
         pthread_detach(hilo);
     }
 }
-
-
 
 void* aceptar_conexiones_multihilo(void* argumentos) {
     args_servidor_t* args = (args_servidor_t*) argumentos;
@@ -106,6 +100,18 @@ void* aceptar_conexiones_multihilo(void* argumentos) {
     }
 
     return NULL;
+}
+
+args_servidor_t* crear_args_servidor(t_log* log, int fd_escucha, cliente_handler_fn handler) {
+    args_servidor_t* args = malloc(sizeof(args_servidor_t));
+    if (args == NULL) {
+        log_error(log,"No se pudo crear args_servidor para el fd[%d]",fd_escucha);
+        return NULL; 
+    }
+    args->log = log;
+    args->fd_escucha = fd_escucha;
+    args->handler = handler;
+    return args;
 }
 
 

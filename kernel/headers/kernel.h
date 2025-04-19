@@ -20,5 +20,8 @@ double ALFA;
 double TIEMPO_SUSPENSION;
 t_log_level LOG_LEVEL;
 
+/************ fd-io ************/
+t_list* lista_io;
+
 
 #endif

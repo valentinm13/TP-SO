@@ -22,4 +22,8 @@ extern t_log_level LOG_LEVEL;
 
 extern char* identificador;
 
+extern int fd_dispatch;
+extern int fd_interrupt;
+extern int fd_memoria;
+
 #endif
