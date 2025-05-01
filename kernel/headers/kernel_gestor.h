@@ -5,6 +5,9 @@
 #include <utils/headers/servidor.h>
 #include <utils/headers/cliente.h>
 #include <utils/headers/estructuras.h>
+#include <commons/temporal.h>
+#include <commons/collections/list.h>
+#include <semaphore.h>
 
 /****************** VARIABLES GLOBALES *******************/
 extern t_log* kernel_log;
@@ -22,6 +25,57 @@ extern double TIEMPO_SUSPENSION;
 extern t_log_level LOG_LEVEL;
 
 extern t_list* lista_io;
+
+/******************** SEMAFOROS ****************************/
+extern pthread_mutex_t mutex_cola_new;
+extern pthread_mutex_t mutex_cola_ready;
+extern pthread_mutex_t mutex_cola_blocked;
+extern pthread_mutex_t mutex_cola_susp_blocked;
+extern pthread_mutex_t mutex_cola_susp_ready;
+extern pthread_mutex_t mutex_inicio_proceso;
+extern pthread_cond_t cond_inicio_proceso;
+extern sem_t sem_planificador_listo;
+extern sem_t sem_procesos_pendientes;
+/****************** COLAS DE ESTADO ***********************/
+
+extern t_list* cola_new;
+extern t_list* cola_ready;
+extern t_list* cola_blocked;
+extern t_list* cola_susp_blocked;
+extern t_list* cola_susp_ready;
+
+
+/****************** PCB ***********************/
+
+extern uint32_t PID_GLOBAL;
+
+
+typedef enum{
+    NEW,
+    READY,
+    SUSP_READY,
+    BLOCKED,
+    SUSP_BLOCKED,
+    EXEC,
+    EXIT
+}estado_pcb;
+
+typedef struct{
+    uint32_t pid;
+    uint32_t pc;
+    char* path_archivo;
+    uint32_t tamanio;
+    t_dictionary* metricas;
+    estado_pcb estado_actual;
+    t_temporal* temporizador_estado_actual;
+}t_pcb;
+
+typedef struct {
+    uint32_t cantidad_transiciones;
+    uint64_t tiempo_acumulado_ms;
+} t_estado_metricas;
+
+
 
 
 #endif

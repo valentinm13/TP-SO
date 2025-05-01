@@ -1,0 +1,260 @@
+#include "../headers/planificador_largo_plazo.h"
+
+// pthread_mutex_t mutex_memoria = PTHREAD_MUTEX_INITIALIZER;
+// uint32_t memoria_disponible = 1124; 
+
+// void probar_planificar_lp(){
+//     syscall_init_proc("prog1", 300);
+//     proceso_a_susp_ready("sus1",50);
+//     proceso_a_susp_ready("sus2",600);
+//     proceso_a_susp_ready("sus3",40);
+
+//     sleep(2);
+//     syscall_init_proc("prog2", 200);
+//     sleep(2);
+//     syscall_init_proc("prog3", 600);
+//     sleep(2);
+//     syscall_init_proc("prog4", 1000);
+// }
+
+// void syscall_init_proc(char* archivo,uint32_t tamanio) {
+//     iniciar_proceso(archivo, tamanio);
+// }
+
+
+// void iniciar_planificador_a_largo_plazo() {
+//     sem_post(&sem_planificador_listo); // Le avisa al main que está listo
+//     while (1) {
+//         sem_wait(&sem_procesos_pendientes); // Espera hasta que haya un proceso para intentar
+//         log_debug(kernel_log, "Planificando...");
+
+//         intentar_iniciar_procesos(); // intenta iniciar todos los que pueda
+//     }
+// }
+
+// void intentar_iniciar_procesos() { // Esta version bloquea la lista de la que se toma el proceso hasta su transicion a ready.
+//     while (1) {
+//         log_trace(kernel_log,"INTENTANDO INICIAR PROCESOS");
+//         t_pcb* proceso = NULL; 
+//         bool viene_de_susp_ready = false;
+//         bool mutex_susp_ready_tomado = false;
+//         bool mutex_new_tomado = false;
+
+//         // 1. Intentar obtener de SUSP_READY
+//         pthread_mutex_lock(&mutex_cola_susp_ready);
+//         mutex_susp_ready_tomado = true;
+
+//         if (!list_is_empty(cola_susp_ready)) {
+//             proceso = list_get(cola_susp_ready, 0);
+//             viene_de_susp_ready = true;
+//         } else {
+//             pthread_mutex_unlock(&mutex_cola_susp_ready);
+//             mutex_susp_ready_tomado = false;
+
+//             // 2. Si SUSP_READY vacía, intentar obtener de NEW
+//             pthread_mutex_lock(&mutex_cola_new);
+//             mutex_new_tomado = true;
+//             log_trace(kernel_log,"PROBANDO CON NEW ....");
+//             if (!list_is_empty(cola_new)) {
+//                 proceso = list_get(cola_new, 0);
+//                 log_trace(kernel_log,"Se elige proceso de NEW: Proceso <%d>",proceso->pid);
+                
+//                 viene_de_susp_ready = false;
+//             } else {
+//                 log_trace(kernel_log,"AMBAS LISTAS VACIAS ....");
+//                 pthread_mutex_unlock(&mutex_cola_new);
+//                 mutex_new_tomado = false;
+//                 break; // ambas listas vacías → salir
+//             }
+//         }
+
+//         // 3. Intentar cargar en Memoria
+//         if (solicitar_memoria_y_cargar(proceso)) {
+//             agregar_a_ready(proceso);
+//             if (viene_de_susp_ready) {
+//                 list_remove(cola_susp_ready, 0);
+//                 if (mutex_susp_ready_tomado) pthread_mutex_unlock(&mutex_cola_susp_ready);
+//             } else {
+//                 list_remove(cola_new, 0);
+//                 if (mutex_new_tomado) pthread_mutex_unlock(&mutex_cola_new);
+//             }
+//         } else {
+//             log_info(kernel_log, "Memoria no pudo iniciar PID %d. Esperará reintento.", proceso->pid);
+
+//             if (mutex_susp_ready_tomado) pthread_mutex_unlock(&mutex_cola_susp_ready);
+//             if (mutex_new_tomado) pthread_mutex_unlock(&mutex_cola_new);
+
+//             break; // no seguir intentando si Memoria no acepta
+//         }
+//     }
+// }
+
+// void iniciar_proceso(char* archivo,uint32_t tamanio){
+//     t_pcb* proceso = crear_proceso(archivo,tamanio);
+//     agregar_a_new(proceso);
+// }
+
+// void agregar_a_new(t_pcb* proceso){
+//     pthread_mutex_lock(&mutex_cola_new);
+
+//     log_info(kernel_log, "## (<%d>) Se crea el proceso - Estado: NEW", proceso->pid);
+//     log_debug(kernel_log,"Proceso <%d> - archivo: %s", proceso->pid, proceso->path_archivo);
+
+//     bool estaba_vacia = list_is_empty(cola_new);
+
+//     list_add(cola_new, proceso);
+
+//     if (strcmp(ALGORITMO_COLA_NEW, "PMCP") == 0) {
+//         ordenar_cola_new_PMCP();
+//         sem_post(&sem_procesos_pendientes);
+//     } else if (strcmp(ALGORITMO_COLA_NEW, "FIFO") == 0 && estaba_vacia) {
+//         sem_post(&sem_procesos_pendientes);
+//     }
+
+//     actualizar_metricas_estado(proceso, NEW);
+
+//     pthread_mutex_unlock(&mutex_cola_new);
+// }
+
+// void proceso_a_susp_ready(char* archivo,uint32_t tamanio){
+//     t_pcb* proceso = crear_proceso(archivo,tamanio);
+//     agregar_a_susp_ready(proceso);
+// }
+
+// void agregar_a_susp_ready(t_pcb* proceso){
+//     pthread_mutex_lock(&mutex_cola_susp_ready);
+
+//     log_info(kernel_log, "## (<%d>) Se crea el proceso - Estado: SUSP_READY", proceso->pid);
+//     log_debug(kernel_log,"Proceso <%d> - archivo: %s", proceso->pid, proceso->path_archivo);
+
+//     //  LOGICA REPETIDA 
+//     bool estaba_vacia = list_is_empty(cola_susp_ready);
+
+//     list_add(cola_susp_ready, proceso);
+
+//     if (strcmp(ALGORITMO_COLA_NEW, "PMCP") == 0) {
+//         ordenar_cola_new_PMCP();
+//         sem_post(&sem_procesos_pendientes);
+//     } else if (strcmp(ALGORITMO_COLA_NEW, "FIFO") == 0 && estaba_vacia) {
+//         sem_post(&sem_procesos_pendientes);
+//     }
+
+//     actualizar_metricas_estado(proceso, SUSP_READY);
+
+//     pthread_mutex_unlock(&mutex_cola_susp_ready);
+// }
+
+// void ordenar_cola_new_PMCP() {
+//     list_sort(cola_new,comparar_por_tamanio);
+// }
+
+// bool comparar_por_tamanio(void* a, void* b) {
+//     t_pcb* pcb_a = (t_pcb*)a;
+//     t_pcb* pcb_b = (t_pcb*)b;
+
+//     return pcb_a->tamanio < pcb_b->tamanio;
+// }
+
+
+// void agregar_a_ready(t_pcb* proceso){
+//     pthread_mutex_lock(&mutex_cola_ready);
+//     cambiar_de_estado(proceso,READY);
+//     list_add(cola_ready,proceso);
+//     pthread_mutex_unlock(&mutex_cola_ready);
+// }
+
+// void cambiar_de_estado(t_pcb* proceso,estado_pcb estado){
+//     log_info(kernel_log, "## (<%d>) Pasa del estado <%s> al estado <%s>",proceso->pid,estado_to_string(proceso->estado_actual),estado_to_string(estado));
+//     actualizar_metricas_estado(proceso,estado);
+// }
+
+
+// const char* estado_to_string(estado_pcb estado) {
+//     switch (estado) {
+//         case NEW: return "NEW";
+//         case READY: return "READY";
+//         case EXEC: return "EXEC";
+//         case BLOCKED: return "BLOCKED";
+//         case SUSP_READY: return "SUSP_READY";
+//         case SUSP_BLOCKED: return "SUSP_BLOCKED";
+//         case EXIT: return "EXIT";
+//         default: return "DESCONOCIDO";
+//     }
+// }
+
+// void actualizar_metricas_estado(t_pcb* pcb, estado_pcb nuevo_estado) {
+//     if (pcb->temporizador_estado_actual != NULL) {
+//         long ms = temporal_gettime(pcb->temporizador_estado_actual);
+
+//         const char* estado_anterior_str = estado_to_string(pcb->estado_actual);
+
+//         t_estado_metricas* metricas = dictionary_get(pcb->metricas, (char*)estado_anterior_str);
+//         if (metricas == NULL) {
+//             metricas = malloc(sizeof(t_estado_metricas));
+//             metricas->cantidad_transiciones = 0;
+//             metricas->tiempo_acumulado_ms = 0;
+//             dictionary_put(pcb->metricas, strdup(estado_anterior_str), metricas);
+//         }
+
+//         metricas->tiempo_acumulado_ms += ms;
+
+//         temporal_destroy(pcb->temporizador_estado_actual);
+//         pcb->temporizador_estado_actual = NULL;
+//     }
+
+//     // Registrar transición al nuevo estado
+//     const char* nuevo_estado_str = estado_to_string(nuevo_estado);
+//     t_estado_metricas* metricas_nuevo = dictionary_get(pcb->metricas, (char*)nuevo_estado_str);
+
+//     if (metricas_nuevo == NULL) {
+//         metricas_nuevo = malloc(sizeof(t_estado_metricas));
+//         metricas_nuevo->cantidad_transiciones = 0;
+//         metricas_nuevo->tiempo_acumulado_ms = 0;
+//         dictionary_put(pcb->metricas, strdup(nuevo_estado_str), metricas_nuevo);
+//     }
+
+//     metricas_nuevo->cantidad_transiciones++;
+
+//     // Actualizar estado actual y reiniciar temporizador
+//     pcb->estado_actual = nuevo_estado;
+//     pcb->temporizador_estado_actual = temporal_create();
+// }
+
+
+
+// // Simular memoria sin solicitarla, se tiene un n cantidad de memoria y se va restanto con el tamaño que van solicitandolo procesos
+// // si es el tamanio solicitado es es mayor al tamaño que queda tiene que devolver false sino true
+
+// bool solicitar_memoria_y_cargar(t_pcb* proceso) {
+//     pthread_mutex_lock(&mutex_memoria);
+
+//     if (proceso->tamanio <= memoria_disponible) {
+//         memoria_disponible -= proceso->tamanio;
+//         pthread_mutex_unlock(&mutex_memoria);
+//         log_debug(kernel_log, "Memoria asignada a PID %d. Memoria restante: %u", proceso->pid, memoria_disponible);
+//         return true;
+//     } else {
+//         pthread_mutex_unlock(&mutex_memoria);
+//         log_debug(kernel_log, "No hay memoria suficiente para PID %d. Requiere %u, disponible %u", proceso->pid, proceso->tamanio, memoria_disponible);
+//         return false;
+//     }
+// }
+
+// t_pcb* crear_proceso(char* archivo, uint32_t tamanio) {
+//     t_pcb* pcb = malloc(sizeof(t_pcb));
+//     if (!pcb) {
+//         log_error(kernel_log, "Error al asignar memoria para el proceso.");
+//         return NULL;
+//     }
+
+//     pcb->pid = PID_GLOBAL;  // usar el valor actual
+//     PID_GLOBAL++;           // actualizar la variable global
+
+//     pcb->pc = 0;
+//     pcb->path_archivo = strdup(archivo);
+//     pcb->tamanio = tamanio;
+//     pcb->temporizador_estado_actual = temporal_create();
+//     pcb->metricas = dictionary_create();
+
+//     return pcb;
+// }

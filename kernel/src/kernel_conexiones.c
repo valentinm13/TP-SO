@@ -4,7 +4,7 @@ void iniciar_conexiones(){
     iniciar_servidor_en_hilo(PUERTO_ESCUCHA_IO, kernel_log, "IO", manejar_cliente_io);
     iniciar_servidor_en_hilo(PUERTO_ESCUCHA_DISPATCH, kernel_log, "CPU_DISPATCH", manejar_cliente_cpu_dispatch);
     iniciar_servidor_en_hilo(PUERTO_ESCUCHA_INTERRUPT, kernel_log, "CPU_INTERRUPT", manejar_cliente_cpu_interrupt);
-    int fd_memoria = conectar_a_memoria();
+    // int fd_memoria = conectar_a_memoria();
     /******** SOLO ES PARA PROBAR LA SOLICITUD DE IO **************/
     // bool control = true; 
     // while (control){
