@@ -151,11 +151,6 @@ int conectar_a_memoria(){
     return -1;
 }
 
+void enviar_proceso_a_memoria(){
 
-
-
-
-
-
-
-
+}
