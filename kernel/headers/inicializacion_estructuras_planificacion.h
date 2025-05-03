@@ -3,10 +3,7 @@
 
 #include "kernel_gestor.h"
 
-
-
 void inicializar_estructuras_planificadores();
-
 
 
 #endif

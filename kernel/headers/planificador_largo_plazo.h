@@ -1,7 +1,7 @@
 #ifndef PLANIFICADOR_A_LARGO_PLAZO_H
 #define PLANIFICADOR_A_LARGO_PLAZO_H
 
-#include "kernel_gestor.h"
+#include "kernel_funciones.h"
 
 void probar_planificar_lp();
 

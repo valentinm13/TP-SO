@@ -3,7 +3,7 @@
 
 #include <utils/headers/configuracion.h>
 #include <utils/headers/servidor.h>
-#include <utils/headers/estructuras.h>
+#include <utils/headers/handshake.h>
 
 extern t_config* memoria_config;
 extern t_log* memoria_log;

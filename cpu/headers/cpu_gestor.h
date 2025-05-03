@@ -3,7 +3,7 @@
 
 #include <utils/headers/configuracion.h>
 #include <utils/headers/cliente.h>
-#include <utils/headers/estructuras.h>
+#include <utils/headers/handshake.h>
 
 extern t_config* cpu_config;
 extern t_log* cpu_log;

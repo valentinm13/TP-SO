@@ -3,7 +3,6 @@
 
 #include "kernel_gestor.h"
 
-
 void inicializar_config_kernel();
 void inicializar_log_kernel();
 void inicializacion_kernel();
