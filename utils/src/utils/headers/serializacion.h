@@ -20,9 +20,11 @@ typedef enum{
 	HANDSHAKE_KERNEL_MEMORIA,
 	HANDSHAKE_CPU_MEMORIA,
 	/************* CODIGOS DE OPERACION ************/
+	/**IO**/
 	SOLICITUD_IO,
 	FINALIZACION_IO,
-
+	/**Memoria**/
+	SOLICITUD_NUEVO_PROCESO,
 
 
 	/*************** SYSCALLS ***********************/

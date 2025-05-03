@@ -20,4 +20,15 @@ t_log_level LOG_LEVEL;
 char* DUMP_PATH;
 
 
+////////////////////////////////////////
+
+int memoria_disponible();
+
+typedef struct {
+    int pid;
+    int tamanio;
+    t_list* instrucciones;
+    char* archivo;
+} t_proceso;
+
 #endif

@@ -171,6 +171,3 @@ void enviar_paquete(t_paquete* paquete, int fd_cliente){
 	free(a_enviar);
     eliminar_paquete(paquete);
 }
-
-
-

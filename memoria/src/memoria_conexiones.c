@@ -57,6 +57,10 @@ void atender_kernel(int fd_cliente){
         int cop_op = recibir_operacion(fd_cliente);
         switch (cop_op){
             /********** ACA VAN TODAS LAS OPERACIONES PARA KERNEL ************/
+            case SOLICITUD_NUEVO_PROCESO:
+                log_error(memoria_log,"El cliente Kernel con el fd : %d solicita crear un nuevo proceso",fd_cliente);
+                recibir_proceso(fd_cliente);
+                break;
             case ERROR:
                 log_error(memoria_log,"El cliente Kernel con el fd : %d se ha desconectado ....",fd_cliente);
                 return;
@@ -66,4 +70,31 @@ void atender_kernel(int fd_cliente){
                 break;
         }
     }
+}
+
+void recibir_proceso (int fd_cliente) {
+	int size;
+	int desplazamiento = 0;
+	void * buffer;
+	// t_list* valores = list_create();
+
+	buffer = recibir_buffer(&size, fd_cliente);
+    int pid = 0;
+    memcpy(&pid, buffer + desplazamiento, sizeof(int));
+    desplazamiento+=sizeof(int);
+    log_info(memoria_log, "Recibido proceso con PID %d", pid);
+	
+    int tamanio_proceso = 0;
+    memcpy(&tamanio_proceso, buffer + desplazamiento, sizeof(int));
+	+=sizeof(int);
+    log_info(memoria_log, "Recibido proceso con PID %d, tamanio %d", pid, tamanio_proceso);
+
+    if(memoria_disponible() < tamanio_proceso) {
+        log_info(memoria_log, "No hay suficiente memoria para almacenar PID %d. Memoria actual: %d", pid, memoria_disponible());
+    }
+
+    log_info(memoria_log, "Deserializo el resto del proceso ... TO BE CONTINUED BRO");
+
+	free(buffer);
+	return valores;
 }
