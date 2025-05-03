@@ -3,7 +3,6 @@
 
 
 #include "serializacion.h"
-#include <commons/collections/list.h>
 
 /**************************** HANDSHAKE + ID ****************************/
 // Libera la conexion en caso de error.
