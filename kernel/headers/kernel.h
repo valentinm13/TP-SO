@@ -40,6 +40,7 @@ pthread_mutex_t mutex_cola_blocked = PTHREAD_MUTEX_INITIALIZER;
 pthread_mutex_t mutex_cola_susp_blocked = PTHREAD_MUTEX_INITIALIZER;
 pthread_mutex_t mutex_cola_susp_ready = PTHREAD_MUTEX_INITIALIZER;
 pthread_mutex_t mutex_inicio_proceso = PTHREAD_MUTEX_INITIALIZER;
+pthread_mutex_t mutex_conexion_kernel_memoria = PTHREAD_MUTEX_INITIALIZER;
 pthread_cond_t cond_inicio_proceso = PTHREAD_COND_INITIALIZER;
 sem_t sem_planificador_listo;
 sem_t sem_procesos_pendientes;

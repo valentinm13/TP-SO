@@ -13,6 +13,6 @@ int main(int argc, char* argv[]) {
     // Comentado para probar planificador 
     // iniciar_conexiones();
     // terminar_programa(kernel_log,kernel_config);
-    sleep(999999); // Para que no se termine el programa y probar las funciones
+    // sleep(999999); // Para que no se termine el programa y probar las funciones
     return 0; 
 }

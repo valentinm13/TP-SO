@@ -18,11 +18,9 @@ char* PATH_SWAPFILE;
 int RETARDO_SWAP;
 t_log_level LOG_LEVEL;
 char* DUMP_PATH;
-
+int MEMORIA_MOCK;
 
 ////////////////////////////////////////
-
-int memoria_disponible();
 
 typedef struct {
     int pid;

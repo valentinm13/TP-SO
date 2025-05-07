@@ -18,6 +18,6 @@ extern char* PATH_SWAPFILE;
 extern int RETARDO_SWAP;
 extern t_log_level LOG_LEVEL;
 extern char* DUMP_PATH;
-
+extern int MEMORIA_MOCK;
 
 #endif

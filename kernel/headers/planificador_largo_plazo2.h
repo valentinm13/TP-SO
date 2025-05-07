@@ -1,7 +1,7 @@
 #ifndef PLANIFICADOR2_H
 #define PLANIFICADOR2_H
 
-#include "kernel_gestor.h"
+#include "kernel_conexiones.h"
 
 // Funciones principales
 void probar_planificar_lp(void);
@@ -35,7 +35,5 @@ void solicitar_liberacion_memoria(t_pcb* proceso);
 void cambiar_de_estado(t_pcb* proceso, estado_pcb estado);
 void actualizar_metricas_estado(t_pcb* pcb, estado_pcb nuevo_estado);
 const char* estado_to_string(estado_pcb estado);
-
-
 
 #endif

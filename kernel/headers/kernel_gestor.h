@@ -34,6 +34,7 @@ extern pthread_mutex_t mutex_cola_susp_blocked;
 extern pthread_mutex_t mutex_cola_susp_ready;
 extern pthread_mutex_t mutex_inicio_proceso;
 extern pthread_cond_t cond_inicio_proceso;
+extern pthread_mutex_t mutex_conexion_kernel_memoria;
 extern sem_t sem_planificador_listo;
 extern sem_t sem_procesos_pendientes;
 /****************** COLAS DE ESTADO ***********************/
@@ -74,8 +75,5 @@ typedef struct {
     uint32_t cantidad_transiciones;
     uint64_t tiempo_acumulado_ms;
 } t_estado_metricas;
-
-
-
 
 #endif

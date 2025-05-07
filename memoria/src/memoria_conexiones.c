@@ -1,5 +1,12 @@
 #include "../headers/memoria_conexiones.h"
 
+int memoria_disponible() {
+    return MEMORIA_MOCK;
+}
+
+void cargar_en_memoria(int pid, int tamanio) {
+    MEMORIA_MOCK -= tamanio;
+}
 
 void* manejar_cliente(void* arg) {
     int* fd = (int*)arg;
@@ -58,7 +65,7 @@ void atender_kernel(int fd_cliente){
         switch (cop_op){
             /********** ACA VAN TODAS LAS OPERACIONES PARA KERNEL ************/
             case SOLICITUD_NUEVO_PROCESO:
-                log_error(memoria_log,"El cliente Kernel con el fd : %d solicita crear un nuevo proceso",fd_cliente);
+                log_info(memoria_log,"El cliente Kernel con el fd : %d solicita crear un nuevo proceso",fd_cliente);
                 recibir_proceso(fd_cliente);
                 break;
             case ERROR:
@@ -73,28 +80,23 @@ void atender_kernel(int fd_cliente){
 }
 
 void recibir_proceso (int fd_cliente) {
-	int size;
-	int desplazamiento = 0;
-	void * buffer;
-	// t_list* valores = list_create();
+	void * buffer = recibir_buffer(fd_cliente);
 
-	buffer = recibir_buffer(&size, fd_cliente);
-    int pid = 0;
-    memcpy(&pid, buffer + desplazamiento, sizeof(int));
-    desplazamiento+=sizeof(int);
+    uint32_t pid = buffer_read_uint32(buffer);
     log_info(memoria_log, "Recibido proceso con PID %d", pid);
 	
-    int tamanio_proceso = 0;
-    memcpy(&tamanio_proceso, buffer + desplazamiento, sizeof(int));
-	+=sizeof(int);
+    uint32_t tamanio_proceso = buffer_read_uint32(buffer);
     log_info(memoria_log, "Recibido proceso con PID %d, tamanio %d", pid, tamanio_proceso);
 
     if(memoria_disponible() < tamanio_proceso) {
-        log_info(memoria_log, "No hay suficiente memoria para almacenar PID %d. Memoria actual: %d", pid, memoria_disponible());
+        log_debug(memoria_log, "No hay memoria suficiente para PID %d. Requiere %u, disponible %u", pid, tamanio_proceso, memoria_disponible());
+        enviar_respuesta_error(fd_cliente);
+    }
+    else {
+        cargar_en_memoria(pid, tamanio_proceso);
+        log_debug(memoria_log, "Memoria asignada a PID %d. Memoria restante: %u", pid, memoria_disponible());
+        enviar_respuesta_ok(fd_cliente);
     }
 
-    log_info(memoria_log, "Deserializo el resto del proceso ... TO BE CONTINUED BRO");
-
 	free(buffer);
-	return valores;
 }

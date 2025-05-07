@@ -78,6 +78,27 @@ void enviar_respuesta_handshake_error(t_log* log, int fd_cliente){
     liberar_conexion(fd_cliente);
 }
 
+void enviar_respuesta_ok(int fd_cliente) {
+    op_code respuesta_ok = OK;
+    send(fd_cliente,&respuesta_ok,sizeof(op_code),0);
+}
+
+void enviar_respuesta_error(int fd_cliente) {
+    op_code respuesta_error = ERROR;
+    send(fd_cliente,&respuesta_error,sizeof(op_code),0);
+}
+
+bool recibir_respuesta_ok(int fd_cliente) {
+    op_code respuesta;
+    recv(fd_cliente, &respuesta, sizeof(op_code), MSG_WAITALL);
+    if(respuesta == OK) {
+        return true;
+    }
+    else {
+        return false;
+    }
+}
+
 /******************************** SOLICITUD IO ***************************/
 
 t_paquete* crear_solicitud_io(uint32_t pid, uint32_t tiempo){
@@ -122,10 +143,10 @@ uint32_t recibir_finalizacion_io(int fd_cliente){
     return pid;
 }
 
-
-
-
-
-
-
-
+t_paquete* crear_solicitud_proceso_memoria(uint32_t pid, uint32_t tamanio, char* fileName){
+    t_paquete * paquete = crear_paquete(SOLICITUD_NUEVO_PROCESO);
+    buffer_add_uint32(paquete->buffer, pid);
+    buffer_add_uint32(paquete->buffer, tamanio);
+    buffer_add_string(paquete->buffer, fileName);
+    return paquete;
+}

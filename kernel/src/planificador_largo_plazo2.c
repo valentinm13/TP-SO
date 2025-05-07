@@ -68,11 +68,15 @@ bool es_el_proceso_mas_chico(t_pcb* pcb, t_list* lista) {
     return (pcb->pid == primero->pid);
 }
 bool intentar_transicionar_a_ready(t_pcb* proceso, t_list* lista) {
-    if (solicitar_memoria_para_proceso(proceso)) {
+    // if (solicitar_memoria_para_proceso(proceso)) {
+    pthread_mutex_lock(&mutex_conexion_kernel_memoria);
+    if (enviar_proceso_a_memoria(proceso)) {
         list_remove(lista, 0); // remover de la lista correcta
         agregar_proceso_a_ready(proceso); // pasar a READY
+        pthread_mutex_unlock(&mutex_conexion_kernel_memoria);
         return true;
-    } 
+    }
+    pthread_mutex_unlock(&mutex_conexion_kernel_memoria);
     return false;
 }
 
@@ -256,6 +260,7 @@ t_pcb* crear_proceso(char* archivo, uint32_t tamanio) {
 
 bool solicitar_memoria_para_proceso(t_pcb* proceso){
     pthread_mutex_lock(&mutex_memoria);
+    
     if (proceso->tamanio <= memoria_disponible) {
         memoria_disponible -= proceso->tamanio;
         pthread_mutex_unlock(&mutex_memoria);

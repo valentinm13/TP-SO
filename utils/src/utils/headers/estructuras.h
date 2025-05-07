@@ -1,7 +1,6 @@
 #ifndef UTILS_ESTRUCTURAS_H
 #define UTILS_ESTRUCTURAS_H
 
-
 #include "serializacion.h"
 
 /**************************** HANDSHAKE + ID ****************************/
@@ -18,6 +17,9 @@ void enviar_respuesta_handshake_ok(t_log* log, int fd_cliente, char* nombre_puer
 void enviar_respuesta_handshake_error(t_log* log, int fd_cliente);
 bool realizar_handshake(int fd_cliente,op_code cod_op,t_log* log, char* nombre_puerto);
 
+void enviar_respuesta_ok(int fd_cliente);
+void enviar_respuesta_error(int fd_cliente);
+bool recibir_respuesta_ok(int fd_cliente);
 
 /******************************** SOLICITUD IO - FINALIZACION IO ***************************/
 typedef struct {
@@ -33,4 +35,7 @@ t_paquete* crear_finalizacion_io(uint32_t pid);
 void enviar_finalizacion_io(uint32_t pid,int fd_cliente);
 uint32_t recibir_finalizacion_io(int fd_cliente);
 
+/******************************** SOLICITUD MEMORIA ***************************/
+
+t_paquete* crear_solicitud_proceso_memoria(uint32_t pid, uint32_t tamanio, char* fileName);
 #endif
