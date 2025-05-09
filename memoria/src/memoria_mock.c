@@ -27,8 +27,8 @@ void cargar_en_memoria(int pid, int tamanio, char* archivo) {
     p->tamanio = tamanio;
     p->archivo = archivo;
     
-    log_info(memoria_log, "Cargando en memoria pid %d, tamanio %d, archivo %s", pid, tamanio, archivo);
     list_add(MEMORIA_MOCK, p);
+    log_info(memoria_log, "PID %d cargado en memoria. Memoria en uso %d, memoria disponible %d", pid, memoria_en_uso(), memoria_disponible());
 }
 
 void sacar_de_memoria(int pid) {
@@ -36,8 +36,11 @@ void sacar_de_memoria(int pid) {
         t_proceso* p = (t_proceso*) elem;
         return p->pid == pid;
     }
+
+    void destroy(void* elem) {
+        free(elem);
+    }
     
-    t_proceso* p = list_find(MEMORIA_MOCK, _match_pid);
-    // free(p->archivo);
-    free(p);
+    list_remove_and_destroy_by_condition(MEMORIA_MOCK, _match_pid, destroy);
+    log_info(memoria_log, "PID %d eliminado de memoria. Memoria en uso %d, memoria disponible %d", pid, memoria_en_uso(), memoria_disponible());
 }

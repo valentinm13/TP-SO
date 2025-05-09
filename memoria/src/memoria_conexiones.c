@@ -81,14 +81,14 @@ void recibir_proceso (int fd_cliente) {
     uint32_t pid = buffer_read_uint32(buffer);
     uint32_t tamanio_proceso = buffer_read_uint32(buffer);
     if(memoria_disponible() < tamanio_proceso) {
-        log_debug(memoria_log, "No hay memoria suficiente para PID %d. Requiere %u, disponible %u", pid, tamanio_proceso, memoria_disponible());
+        log_error(memoria_log, "No hay memoria suficiente para PID %d. Requiere %u, disponible %u", pid, tamanio_proceso, memoria_disponible());
         enviar_respuesta_error(fd_cliente);
     }
     else {
         char* archivo = buffer_read_string(buffer);
 
         cargar_en_memoria(pid, tamanio_proceso, archivo);
-        log_debug(memoria_log, "Memoria asignada a PID %d. Memoria restante: %u", pid, memoria_disponible());
+        // log_debug(memoria_log, "Memoria asignada a PID %d. Memoria restante: %u", pid, memoria_disponible());
         enviar_respuesta_ok(fd_cliente);
     }
 
@@ -99,10 +99,7 @@ void finalizar_proceso (int fd_cliente) {
 	void * buffer = recibir_buffer(fd_cliente);
 
     uint32_t pid = buffer_read_uint32(buffer);
-    log_info(memoria_log, "Recibido PID %d", pid);
-	
     sacar_de_memoria(pid);
     enviar_respuesta_ok(fd_cliente);
-
 	free(buffer);
 }

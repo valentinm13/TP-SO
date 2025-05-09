@@ -4,21 +4,24 @@ pthread_mutex_t mutex_memoria = PTHREAD_MUTEX_INITIALIZER;
 uint32_t memoria_disponible = 1124; 
 
 void probar_planificar_lp(){ // Para probar las funciones del planificador
-    syscall_INIT_PROC("archivo1",500);
-    syscall_INIT_PROC("archivo2",1000);
-    probar_susp_ready("archivoSUSP1",250);
-    syscall_INIT_PROC("archivo3",100);
-    probar_susp_ready("archivoSUSP2",1550);
-    syscall_INIT_PROC("archvivo4",900);
-    syscall_INIT_PROC("archvivo5",100);
-    probar_susp_ready("archivoSUSP3",50);
-    probar_susp_ready("archivoSUSP4",1050);
-    t_pcb* proceso = crear_proceso("eliminado",1000);
-    syscall_EXIT(proceso);
-    syscall_INIT_PROC("archvivo5",20);
-    syscall_INIT_PROC("archvivo5",30);
-    t_pcb* proceso2 = crear_proceso("eliminado",4000);
-    syscall_EXIT(proceso2);
+    t_pcb* p1 = syscall_INIT_PROC("archivo1",500);
+    t_pcb* p2 = syscall_INIT_PROC("archivo2",1000);
+    // probar_susp_ready("archivoSUSP1",250);
+    syscall_EXIT(p1);
+    t_pcb* p3 = syscall_INIT_PROC("archivo3",300);
+    t_pcb* p4 = syscall_INIT_PROC("archivo3",100);
+    syscall_EXIT(p4);
+    syscall_EXIT(p2);
+    syscall_EXIT(p3);
+    // probar_susp_ready("archivoSUSP2",1550);
+    // syscall_INIT_PROC("archvivo4",900);
+    // syscall_INIT_PROC("archvivo5",100);
+    // // probar_susp_ready("archivoSUSP3",50);
+    // // probar_susp_ready("archivoSUSP4",1050);
+    // // t_pcb* proceso = crear_proceso("eliminado",1000);
+    // syscall_INIT_PROC("archvivo5",20);
+    // syscall_INIT_PROC("archvivo5",30);
+    // t_pcb* proceso2 = crear_proceso("eliminado",4000);
     
 }
 
@@ -26,9 +29,10 @@ void probar_planificar_lp(){ // Para probar las funciones del planificador
 /***************** INIT PROC **************************/
 
 
-void syscall_INIT_PROC(char* archivo, uint32_t tamanio){
+t_pcb* syscall_INIT_PROC(char* archivo, uint32_t tamanio){
     t_pcb* proceso = crear_proceso(archivo,tamanio);
     agregar_proceso_a_new(proceso);
+    return proceso;
 }
 
 void agregar_proceso_a_new(t_pcb* proceso){

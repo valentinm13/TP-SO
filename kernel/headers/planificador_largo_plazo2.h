@@ -7,7 +7,7 @@
 void probar_planificar_lp(void);
 void probar_susp_ready(char* archivo,uint32_t tamanio);
 
-void syscall_INIT_PROC(char* archivo, uint32_t tamanio);
+t_pcb* syscall_INIT_PROC(char* archivo, uint32_t tamanio);
 void syscall_EXIT(t_pcb* proceso);
 
 // Funciones para manipular procesos
