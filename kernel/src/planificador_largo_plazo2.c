@@ -125,8 +125,10 @@ void agregar_proceso_a_susp_ready(t_pcb* proceso){
 /******************** EXIT **************************/
 
 void syscall_EXIT(t_pcb* proceso){
-    solicitar_liberacion_memoria(proceso);
+    // solicitar_liberacion_memoria(proceso);
+    solicitar_liberar_memoria(proceso);
     cambiar_de_estado(proceso,EXIT);
+    // free(proceso);
     intentar_iniciar_procesos();
 }
 
@@ -173,7 +175,6 @@ void solicitar_liberacion_memoria(t_pcb* proceso){
     memoria_disponible += proceso->tamanio;
     log_trace(kernel_log,"Eliminacion de proceso, la memoria dispoible es %d:",memoria_disponible);
     pthread_mutex_unlock(&mutex_memoria);
-
 }
 
 /********************* FUNCIONES AUXILIARES ***************************/
@@ -236,8 +237,6 @@ void actualizar_metricas_estado(t_pcb* pcb, estado_pcb nuevo_estado) { // FALTA 
     pcb->temporizador_estado_actual = temporal_create();
 }
 
-
-
 t_pcb* crear_proceso(char* archivo, uint32_t tamanio) {
     t_pcb* pcb = malloc(sizeof(t_pcb));
     if (!pcb) {
@@ -258,18 +257,18 @@ t_pcb* crear_proceso(char* archivo, uint32_t tamanio) {
     return pcb;
 }
 
-bool solicitar_memoria_para_proceso(t_pcb* proceso){
-    pthread_mutex_lock(&mutex_memoria);
+// bool solicitar_memoria_para_proceso(t_pcb* proceso){
+//     pthread_mutex_lock(&mutex_memoria);
     
-    if (proceso->tamanio <= memoria_disponible) {
-        memoria_disponible -= proceso->tamanio;
-        pthread_mutex_unlock(&mutex_memoria);
-        log_debug(kernel_log, "Memoria asignada a PID %d. Memoria restante: %u", proceso->pid, memoria_disponible);
-        return true;
-    } else {
-        pthread_mutex_unlock(&mutex_memoria);
-        log_debug(kernel_log, "No hay memoria suficiente para PID %d. Requiere %u, disponible %u", proceso->pid, proceso->tamanio, memoria_disponible);
-        return false;
-    }
-}
+//     if (proceso->tamanio <= memoria_disponible) {
+//         memoria_disponible -= proceso->tamanio;
+//         pthread_mutex_unlock(&mutex_memoria);
+//         log_debug(kernel_log, "Memoria asignada a PID %d. Memoria restante: %u", proceso->pid, memoria_disponible);
+//         return true;
+//     } else {
+//         pthread_mutex_unlock(&mutex_memoria);
+//         log_debug(kernel_log, "No hay memoria suficiente para PID %d. Requiere %u, disponible %u", proceso->pid, proceso->tamanio, memoria_disponible);
+//         return false;
+//     }
+// }
 

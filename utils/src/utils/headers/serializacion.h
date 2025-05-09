@@ -25,6 +25,7 @@ typedef enum{
 	FINALIZACION_IO,
 	/**Memoria**/
 	SOLICITUD_NUEVO_PROCESO,
+	SOLICITUD_FINALIZAR_PROCESO,
 
 
 	/*************** SYSCALLS ***********************/

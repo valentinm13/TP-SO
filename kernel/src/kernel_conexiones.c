@@ -172,3 +172,15 @@ bool enviar_proceso_a_memoria(t_pcb* p){
         return false;
     }
 }
+
+void solicitar_liberar_memoria(t_pcb* proceso){
+    int fd_memoria = conectar_a_memoria();
+    if(fd_memoria == -1)
+        log_error(kernel_log, "No se pudo conectar a memoria para finalizar el proceso %d", proceso->pid);
+    
+    t_paquete* paquete = crear_solicitud_finalizar_proceso_memoria(proceso->pid);
+    enviar_paquete(paquete, fd_memoria);
+    recibir_respuesta_ok(fd_memoria);
+    log_info(kernel_log, "Se pudo finalizar el proceso con pid %d", proceso->pid);
+    liberar_conexion(fd_memoria);
+}

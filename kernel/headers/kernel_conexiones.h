@@ -16,6 +16,7 @@ void atender_cpu_interrupt(int fd_cliente, char* id_cpu);
 
 int conectar_a_memoria();
 bool enviar_proceso_a_memoria(t_pcb* p);
+void solicitar_liberar_memoria(t_pcb* proceso);
 
 #endif
 

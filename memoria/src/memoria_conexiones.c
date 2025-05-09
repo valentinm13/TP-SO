@@ -1,13 +1,5 @@
 #include "../headers/memoria_conexiones.h"
 
-int memoria_disponible() {
-    return MEMORIA_MOCK;
-}
-
-void cargar_en_memoria(int pid, int tamanio) {
-    MEMORIA_MOCK -= tamanio;
-}
-
 void* manejar_cliente(void* arg) {
     int* fd = (int*)arg;
     log_debug(memoria_log,"Atendiendo cliente con fd %d", *fd);
@@ -68,6 +60,10 @@ void atender_kernel(int fd_cliente){
                 log_info(memoria_log,"El cliente Kernel con el fd : %d solicita crear un nuevo proceso",fd_cliente);
                 recibir_proceso(fd_cliente);
                 break;
+            case SOLICITUD_FINALIZAR_PROCESO:
+                log_info(memoria_log,"El cliente Kernel con el fd : %d solicita finalizar proceso",fd_cliente);
+                finalizar_proceso(fd_cliente);
+                break;
             case ERROR:
                 log_error(memoria_log,"El cliente Kernel con el fd : %d se ha desconectado ....",fd_cliente);
                 return;
@@ -83,20 +79,30 @@ void recibir_proceso (int fd_cliente) {
 	void * buffer = recibir_buffer(fd_cliente);
 
     uint32_t pid = buffer_read_uint32(buffer);
-    log_info(memoria_log, "Recibido proceso con PID %d", pid);
-	
     uint32_t tamanio_proceso = buffer_read_uint32(buffer);
-    log_info(memoria_log, "Recibido proceso con PID %d, tamanio %d", pid, tamanio_proceso);
-
     if(memoria_disponible() < tamanio_proceso) {
         log_debug(memoria_log, "No hay memoria suficiente para PID %d. Requiere %u, disponible %u", pid, tamanio_proceso, memoria_disponible());
         enviar_respuesta_error(fd_cliente);
     }
     else {
-        cargar_en_memoria(pid, tamanio_proceso);
+        char* archivo = buffer_read_string(buffer);
+
+        cargar_en_memoria(pid, tamanio_proceso, archivo);
         log_debug(memoria_log, "Memoria asignada a PID %d. Memoria restante: %u", pid, memoria_disponible());
         enviar_respuesta_ok(fd_cliente);
     }
+
+	free(buffer);
+}
+
+void finalizar_proceso (int fd_cliente) {
+	void * buffer = recibir_buffer(fd_cliente);
+
+    uint32_t pid = buffer_read_uint32(buffer);
+    log_info(memoria_log, "Recibido PID %d", pid);
+	
+    sacar_de_memoria(pid);
+    enviar_respuesta_ok(fd_cliente);
 
 	free(buffer);
 }

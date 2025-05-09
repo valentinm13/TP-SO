@@ -38,4 +38,5 @@ uint32_t recibir_finalizacion_io(int fd_cliente);
 /******************************** SOLICITUD MEMORIA ***************************/
 
 t_paquete* crear_solicitud_proceso_memoria(uint32_t pid, uint32_t tamanio, char* fileName);
+t_paquete* crear_solicitud_finalizar_proceso_memoria(uint32_t pid);
 #endif
