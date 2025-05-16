@@ -26,7 +26,7 @@ t_pcb* crear_proceso(char* archivo, uint32_t tamanio) {
 
 void agregar_proceso(t_pcb* proceso){
     pthread_mutex_lock(&mutex_pcbs);
-    list_add(lista_CPUs,proceso);
+    list_add(lista_PCBs,proceso);
     pthread_mutex_unlock(&mutex_pcbs);
 }
 
@@ -73,7 +73,6 @@ void cambiar_de_estado(t_pcb* proceso,estado_pcb estado){
     actualizar_metricas_estado(proceso,estado);
 }
 
-
 const char* estado_to_string(estado_pcb estado) {
     switch (estado) {
         case NEW: return "NEW";
@@ -85,6 +84,33 @@ const char* estado_to_string(estado_pcb estado) {
         case EXIT: return "EXIT";
         default: return "DESCONOCIDO";
     }
+}
+/**********************BLOQUEADO IO************************/
+
+bloqueado_io* crear_bloqueado_io(t_pcb* proceso,char* nombre_io,uint32_t tiempo){
+    bloqueado_io* bloqueado_io = malloc(sizeof(bloqueado_io));
+    bloqueado_io->nombre_io = string_duplicate(nombre_io);
+    bloqueado_io->proceso = proceso;
+    bloqueado_io->tiempo = tiempo;
+    return bloqueado_io;
+}
+
+void remover_proceso_blocked_io(t_pcb* proceso) {
+    pthread_mutex_lock(&mutex_cola_blocked_io);
+    for (int i = 0; i < list_size(cola_blocked_io); i++) {
+        bloqueado_io* bloqueado = list_get(cola_blocked_io, i);
+        if (bloqueado->proceso == proceso) {
+            list_remove_and_destroy_element(cola_blocked_io, i, destruir_bloqueado_io);
+            break;
+        }
+    }
+    pthread_mutex_unlock(&mutex_cola_blocked_io);
+}
+
+void destruir_bloqueado_io(void* elem) {
+    bloqueado_io* bloqueado = (bloqueado_io*) elem;
+    free(bloqueado->nombre_io);  // Libera el string
+    free(bloqueado);             // Libera la estructura
 }
 /******************** PLANIFICACION **********************/
 
@@ -99,12 +125,6 @@ bool comparar_por_tamanio(void* a, void* b) {
     return pcb_a->tamanio < pcb_b->tamanio;
 }
 
-void algoritmo_PMCP(t_pcb* proceso,t_list* lista){
-    ordenar_cola_PMCP(lista);
-    if(es_el_proceso_mas_chico(proceso,lista)){
-        intentar_transicionar_a_ready(proceso,lista);
-    }
-}
 
 bool es_el_proceso_mas_chico(t_pcb* pcb, t_list* lista) {
     t_pcb* primero = list_get(lista, 0);
@@ -128,13 +148,42 @@ t_cpu* crear_cpu(char* id,int fd_dispatch,int fd_interrupt){
     return cpu;
 }
 
-void agregar_cpu(char* id,int fd_dispatch,int fd_interrupt){
-    t_cpu* cpu = crear_cpu(id,fd_dispatch,fd_interrupt);
+
+t_cpu* registar_cpu(char* id_cpu, int fd, bool es_dispatch) {
     pthread_mutex_lock(&mutex_cpus);
-    list_add(lista_CPUs,cpu);
+
+    t_cpu* cpu = dictionary_get(CPUs, id_cpu);
+
+    if (cpu == NULL) { // Si no se registro ninguna con ese id
+        if(es_dispatch){
+            cpu = crear_cpu(id_cpu,fd,-1);
+            log_debug(kernel_log, "CPU [%s] se conectó por DISPATCH (fd=%d)", id_cpu, fd);
+        }
+        else{
+            cpu = crear_cpu(id_cpu,-1,fd);
+            log_debug(kernel_log, "CPU [%s] se conectó por INTERRUPT (fd=%d)", id_cpu, fd);
+        }
+        dictionary_put(CPUs,cpu->id, cpu);
+    }
+    else{ // Si habia una registrada
+        if (es_dispatch) {
+            cpu->fd_dispatch = fd;
+            log_debug(kernel_log, "CPU [%s] se registro por DISPATCH (fd=%d)", id_cpu, fd);
+        } 
+        else {
+            cpu->fd_interrupt = fd;
+            log_debug(kernel_log, "CPU [%s] se registro por INTERRUPT (fd=%d)", id_cpu, fd);
+        }    
+    }
+    if(cpu->fd_dispatch != -1 && cpu->fd_interrupt != -1){
+        log_debug(kernel_log,"CPU[%s] libre",cpu->id);
+        sem_post(&sem_cpus_libres);
+    }
     pthread_mutex_unlock(&mutex_cpus);
-    sem_post(&sem_cpus_libres);
+    
+    return cpu;
 }
+
 
 
 /******************* IO *****************************/
@@ -146,16 +195,15 @@ t_io* crear_io(char* nombre,int fd){
         return NULL;
     }
     io->nombre = nombre;
-    cpu->estado = LIBRE;
-    cpu->fd = fd;
-    cpu->proceso_actual = NULL;
-
-    agregar_io(io);
+    io->estado = LIBRE;
+    io->fd = fd;
+    io->proceso_actual = NULL;
 
     return io;
 }
 
-void agregar_io(t_io* io){
+t_io* registrar_io(char* nombre,int fd){
+    t_io* io = crear_io(nombre,fd);
     // Obtener la lista de IOs para ese nombre
     pthread_mutex_lock(&mutex_ios);
     t_list* lista_por_nombre = dictionary_get(IOs,io->nombre);
@@ -168,25 +216,7 @@ void agregar_io(t_io* io){
     list_add(lista_por_nombre, io);
     log_info(kernel_log, "Registrada IO con nombre '%s' y fd %d",io->nombre,io->fd);
     pthread_mutex_unlock(&mutex_ios);
-}
-
-void remover_proceso_blocked_io(t_pcb* proceso) {
-    pthread_mutex_lock(&mutex_cola_blocked_io);
-    for (int i = 0; i < list_size(cola_blocked_io); i++) {
-        bloqueado_io* bloqueado = list_get(cola_blocked_io, i);
-        if (bloqueado->proceso == proceso) {
-            list_remove_and_destroy_element(cola_blocked_io, i, destruir_bloqueado_io);
-            pthread_mutex_unlock(&mutex_cola_blocked_io);
-            break;
-        }
-    }
-    pthread_mutex_unlock(&mutex_cola_blocked_io);
-}
-
-void destruir_bloqueado_io(void* elem) {
-    bloqueado_io* bloqueado = (bloqueado_io*) elem;
-    free(bloqueado->nombre_io);  // Libera el string
-    free(bloqueado);             // Libera la estructura
+    return io;
 }
 
 t_io* encontrar_io_libre(t_list* lista_ios) {
@@ -198,5 +228,37 @@ bool io_esta_libre(void* elem) {
     return io->estado == LIBRE;
 }
 
+void remover_io(t_io* io){
+    t_list* lista_io = dictionary_get(IOs,io->nombre);
+    list_remove_element(lista_io, io);
+    eliminar_io(io);
+    
+}
 
+void eliminar_io(t_io* io){
+    if(io != NULL){
+        free(io->nombre);
+        free(io);
+    }
+}
+
+
+/**************** FUNCIONES AUXILIARES **************/
+
+void esperar_enter() {
+    int c;
+
+    printf("Presioná Enter para continuar...\n");
+
+    // Leer el primer carácter
+    c = getchar();
+
+    // Si no es '\n', limpiar el buffer y pedir de nuevo
+    while (c != '\n') {
+        // Limpiar caracteres hasta el próximo '\n'
+        while ((c = getchar()) != '\n' && c != EOF);
+        printf("Por favor, presioná Enter para continuar...\n");
+        c = getchar();
+    }
+}
 

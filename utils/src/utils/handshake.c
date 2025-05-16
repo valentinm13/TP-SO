@@ -17,6 +17,7 @@ t_paquete* crear_handshake_id(char* identificador,op_code op_code){
     buffer_add_string(paquete->buffer,identificador);
     return paquete;
 }
+
 // Para el servidor
 char* recibir_handshake_id(int fd_cliente, op_code codigo, t_log* log, char* nombre_puerto){ // Falta evaluar si el id esta repetido. Deberia pasarle una lista con los IDs registrados.
     if(recibir_operacion(fd_cliente) == codigo){
@@ -38,7 +39,6 @@ char* recibir_handshake_id(int fd_cliente, op_code codigo, t_log* log, char* nom
         return NULL;
     }
 }
-
 
 /******************************* HANDSHAKE ******************************/
 

@@ -5,13 +5,16 @@
 #include "kernel_inicializacion.h"
 #include "kernel_conexiones.h"
 #include "inicializacion_estructuras_planificacion.h"
-#include "planificador_largo_plazo2.h"
-#include "planificador_corto.h"
+#include "syscalls.h"
+#include "planificador_a_corto_plazo.h"
 
 
 t_log* kernel_log;
 t_config* kernel_config;
 
+uint32_t PID_GLOBAL;
+
+/************** PARAMETROS DE CONFIG *****************/
 char* IP_MEMORIA;
 char* PUERTO_MEMORIA;
 char* PUERTO_ESCUCHA_DISPATCH;
@@ -24,11 +27,11 @@ double ALFA;
 double TIEMPO_SUSPENSION;
 t_log_level LOG_LEVEL;
 
-uint32_t PID_GLOBAL;
 
+/***************** ALMACENAMIENTO *******************/
 t_list* lista_PCBs;
 t_dictionary* IOs;
-t_list* lista_CPUs; 
+t_dictionary* CPUs;
 
 /****************** COLAS DE ESTADO ***********************/
 t_list* cola_new;

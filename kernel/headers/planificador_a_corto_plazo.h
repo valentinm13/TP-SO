@@ -10,4 +10,6 @@ bool comparar_por_rafaga(void* a, void* b);
 void enviar_proceso_a_cpu(t_cpu* cpu, t_pcb* proceso);
 t_cpu* obtener_cpu_libre();
 
+void* planificador_corto_plazo_proxima_version(void* _);
+
 #endif

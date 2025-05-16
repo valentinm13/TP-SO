@@ -2,11 +2,9 @@
 
 void iniciar_conexiones(){
     conectar_a_kernel();
-    fd_memoria = conectar_a_memoria();
+    //fd_memoria = conectar_a_memoria();
     sleep(200000); // Solo para probar y no se termine el programa.
 }
-
-
 
 /**************************** CONEXION A KERNEL **********************************/
 
@@ -88,35 +86,20 @@ void* atender_interrupt(void* arg) {
 
     while (1) {
         int codigo = recibir_operacion(fd); // Libera la conexion si recibe error.
-        log_debug(cpu_log,"El codigo por interrupt recibido es : %d",codigo);
         switch (codigo) {
             // case INTERRUPCION: // Ejemplo.
             //     log_info(cpu_log, "Recibida interrupción");
             //     // marcar que debe interrumpirse
-                break;
             case ERROR:
                 log_error(cpu_log, "Se desconectó el Kernel (interrupt) en el fd: %d ", fd);
                 return NULL;
             default:
                 log_warning(cpu_log, "Código desconocido en interrupt: %d", codigo);
+                break;
         }
     }
 }
 
-
-/**************************** CONEXION A MEMORIA **********************************/
-
-// Conexion a memoria - PERMANENTE
-
-int conectar_a_memoria(){
-    int fd= crear_conexion(IP_MEMORIA,PUERTO_MEMORIA,cpu_log);
-    if(fd>= 0){
-        if(realizar_handshake(fd,HANDSHAKE_CPU_MEMORIA,cpu_log,"Memoria")){
-            return fd_memoria;
-            }
-        }
-    return -1;
-}
 
 
 

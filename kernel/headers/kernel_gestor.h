@@ -6,6 +6,7 @@
 #include <utils/headers/cliente.h>
 #include <utils/headers/handshake.h>
 #include <utils/headers/kernel-io.h>
+#include <commons/string.h>
 #include <commons/temporal.h>
 #include <commons/collections/list.h>
 #include <semaphore.h>
@@ -28,7 +29,8 @@ extern t_log_level LOG_LEVEL;
 
 extern t_list* lista_PCBs;
 extern t_dictionary* IOs;
-extern t_list* lista_CPUs; 
+extern t_dictionary* CPUs;
+
 
 /******************** SEMAFOROS ****************************/
 extern pthread_mutex_t mutex_cola_new;

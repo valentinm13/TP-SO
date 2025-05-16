@@ -5,6 +5,7 @@
 #include <utils/headers/configuracion.h>
 #include <utils/headers/cliente.h>
 #include <utils/headers/handshake.h>
+#include <utils/headers/kernel-io.h>
 
 extern t_log* io_log;
 extern t_config* io_config;

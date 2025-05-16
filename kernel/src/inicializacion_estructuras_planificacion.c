@@ -8,17 +8,17 @@ void inicializar_estructuras_planificadores(){
     sem_init(&sem_cpus_libres,0,0);
 
     lista_PCBs = list_create();
-    lista_CPUs = list_create();
+    CPUs = dictionary_create();
     IOs = dictionary_create();
 
-    // PRUEBA PARA PROBAR EL PLANIFICADOR A LARGO PLAZO
-    agregar_cpu("CPU1",1,2);
-    agregar_cpu("CPU2",3,4);
-    agregar_cpu("CPU3",5,6);
+    // PRUEBA PARA PROBAR EL PLANIFICADOR A CORTO PLAZO
+    // agregar_cpu("CPU1",1,2);
+    // agregar_cpu("CPU2",3,4);
+    // agregar_cpu("CPU3",5,6);
 
     cola_new = list_create();
     cola_ready = list_create();
-    cola_blocked = list_create();
+    cola_blocked_io = list_create();
     cola_susp_blocked = list_create();
     cola_susp_ready = list_create();
 

@@ -1,4 +1,4 @@
-#include "../headers/planificador_corto.h"
+#include "../headers/planificador_a_corto_plazo.h"
 
 void iniciar_planificador_corto_plazo(){
     pthread_t hilo_planificador;
@@ -9,14 +9,14 @@ void iniciar_planificador_corto_plazo(){
 void* planificador_corto_plazo(void* _) {
     while (1) {
         sem_wait(&sem_procesos_ready);
+        //log_warning(kernel_log,"Paso semaforo ready");
         sem_wait(&sem_cpus_libres);
+        //log_warning(kernel_log,"Paso semaforo cpu");
 
         pthread_mutex_lock(&mutex_cola_ready);
         t_pcb* proceso = elegir_proceso_ready();
 
-        pthread_mutex_lock(&mutex_cpus);
         t_cpu* cpu = obtener_cpu_libre();
-        pthread_mutex_unlock(&mutex_cpus);
 
         enviar_proceso_a_cpu(cpu, proceso);
         pthread_mutex_unlock(&mutex_cola_ready);
@@ -40,29 +40,53 @@ bool comparar_por_rafaga(void* a, void* b) {
     return pcb_a->rafaga_estimada < pcb_b->rafaga_estimada;
 }
 
-void enviar_proceso_a_cpu(t_cpu* cpu, t_pcb* proceso){
+void enviar_proceso_a_cpu(t_cpu* cpu, t_pcb* proceso){ // Falta implementar el envio de PID Y PC a CPU.
     list_remove_element(cola_ready, proceso); // remueve el puntero exacto
-    //pthread_mutex_lock(&mutex_cpus);
+    pthread_mutex_lock(&mutex_cpus);
     cpu->estado = OCUPADO;
     cpu->proceso_actual = proceso;
-    //pthread_mutex_unlock(&mutex_cpus);
-
+    pthread_mutex_unlock(&mutex_cpus);
     cambiar_de_estado(proceso, EXEC);
-    log_debug(kernel_log, "Proceso <%d> asignado a CPU [%s]", proceso->pid, cpu->id);
+    log_trace(kernel_log, "Proceso <%d> asignado a CPU [%s]", proceso->pid, cpu->id);
     // enviar a CPU por socket (por ahora omitido en esta prueba)
 }
 
-t_cpu* obtener_cpu_libre(){
-    for (int i = 0; i < list_size(lista_CPUs); i++) {
-        t_cpu* cpu = list_get(lista_CPUs, i);
+t_cpu* obtener_cpu_libre() {
+    pthread_mutex_lock(&mutex_cpus);
+
+    t_list* cpus = dictionary_elements(CPUs);
+    for (int i = 0; i < list_size(cpus); i++) {
+        t_cpu* cpu = list_get(cpus, i);
         if (cpu->estado == LIBRE) {
+            pthread_mutex_unlock(&mutex_cpus);
             return cpu;
         }
     }
-    return NULL;
+    pthread_mutex_unlock(&mutex_cpus);
+
+    return NULL; // Puede ser NULL si no hay CPU libre
 }
 
 
+
+
+
+
+
+
+void* planificador_corto_plazo_proxima_version(void* _) {
+    while (1) {
+        sem_wait(&sem_procesos_ready);
+        //log_warning(kernel_log,"Paso semaforo ready");
+        if(strcmp(ALGORITMO_PLANIFICACION, "STR") == 0) sem_wait(&sem_cpus_libres);
+        //log_warning(kernel_log,"Paso semaforo cpu");
+        pthread_mutex_lock(&mutex_cola_ready);
+        t_pcb* proceso = elegir_proceso_ready();
+        t_cpu* cpu = obtener_cpu_libre();
+        enviar_proceso_a_cpu(cpu, proceso);
+        pthread_mutex_unlock(&mutex_cola_ready);
+    }
+} 
 
 
 // void iniciar_planificador_a_corto_plazo_SRT(){
