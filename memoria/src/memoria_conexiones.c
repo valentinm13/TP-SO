@@ -36,11 +36,17 @@ op_code recibir_handshake(int fd_cliente){
      }
 }
 
-void atender_CPU(int fd_cliente){
+void atender_CPU(int fd_cliente){ //Escucha hasta que recibe algo
     while(1){
-        int cop_op = recibir_operacion(fd_cliente);
+        int cop_op = recibir_operacion(fd_cliente); // Esperando
         switch (cop_op){
             /********** ACA VAN TODAS LAS OPERACIONES PARA CPU ************/
+            case SOLICITUD_MEMORIA:
+
+                recibir_solicitud_de_instruccion(fd_cliente);
+                return;
+                break;
+
             case ERROR:
                 log_error(memoria_log,"El cliente CPU con el fd : %d se ha desconectado ....",fd_cliente);
                 return;
@@ -66,4 +72,12 @@ void atender_kernel(int fd_cliente){
                 break;
         }
     }
+}
+
+void recibir_solicitud_de_instruccion(int fd_cliente){
+    log_debug(memoria_log,"CPU pide instrucción");
+    solicitud_memoria* solicitud = recibir_solicitud_memoria(fd_cliente);
+    log_debug(memoria_log,"Recibida la solicitud PC %d, y PID %d", solicitud->pc, solicitud->pid);
+
+
 }

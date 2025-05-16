@@ -34,4 +34,18 @@ t_paquete* crear_finalizacion_io(uint32_t pid);
 void enviar_finalizacion_io(uint32_t pid,int fd_cliente);
 uint32_t recibir_finalizacion_io(int fd_cliente);
 
+
+/******************** SOLICITUD CPU - MEMORIA ***************/
+
+typedef struct {
+    uint32_t pid;
+    uint32_t pc;
+}solicitud_memoria;
+
+t_paquete* crear_solicitud_memoria(uint32_t pid, uint32_t pc);
+void enviar_solicitud_memoria(uint32_t pid,uint32_t pc, int fd_cliente);
+solicitud_memoria* recibir_solicitud_memoria(int fd_cliente);
+
+bool recibir_respuesta_ok(int fd_cliente);
+void enviar_respuesta_ok(int fd_cliente);
 #endif

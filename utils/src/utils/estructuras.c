@@ -59,6 +59,18 @@ bool recibir_respuesta_handshake(int fd_cliente,t_log* log, char* nombre_puerto)
     }
 }
 
+bool recibir_respuesta_ok(int fd_cliente){
+    op_code respuesta;
+    recv(fd_cliente,&respuesta,sizeof(op_code),MSG_WAITALL);
+    if(respuesta == OK){
+        return true;
+    }
+    else{
+        liberar_conexion(fd_cliente);
+        return false;
+    }
+}
+
 bool realizar_handshake(int fd_cliente,op_code cod_op,t_log* log, char* nombre_puerto){
     send(fd_cliente,&cod_op,sizeof(op_code),0);
     return recibir_respuesta_handshake(fd_cliente,log,nombre_puerto);
@@ -68,6 +80,11 @@ bool realizar_handshake(int fd_cliente,op_code cod_op,t_log* log, char* nombre_p
 void enviar_respuesta_handshake_ok(t_log* log, int fd_cliente, char* nombre_puerto){
     op_code respuesta_ok = OK;
     log_debug(log,"El handshake con %s ha sido exitoso en el fd:%d.",nombre_puerto, fd_cliente); 
+    send(fd_cliente,&respuesta_ok,sizeof(op_code),0);
+}
+
+void enviar_respuesta_ok(int fd_cliente){
+    op_code respuesta_ok = OK;    
     send(fd_cliente,&respuesta_ok,sizeof(op_code),0);
 }
 
@@ -122,10 +139,31 @@ uint32_t recibir_finalizacion_io(int fd_cliente){
     return pid;
 }
 
+/***************** SOLICITUD CPU - MEMORIA************************/
 
 
+t_paquete* crear_solicitud_memoria(uint32_t pid, uint32_t pc){
+    t_paquete * paquete = crear_paquete(SOLICITUD_MEMORIA);    
+    buffer_add_uint32(paquete->buffer,pid);
+    buffer_add_uint32(paquete->buffer,pc);
+    return paquete;   //Paquete creado
+}
 
+void enviar_solicitud_memoria(uint32_t pid,uint32_t pc, int fd_cliente){
+    t_paquete* paquete = crear_solicitud_memoria(pid,pc);
+    enviar_paquete(paquete,fd_cliente);
+    recibir_respuesta_ok(fd_cliente);
+}
 
+solicitud_memoria* recibir_solicitud_memoria(int fd_cliente){
+    t_buffer* buffer = recibir_buffer(fd_cliente);
+    solicitud_memoria* solicitud = malloc(sizeof(solicitud_memoria));
+    solicitud -> pid= buffer_read_uint32(buffer);
+    solicitud -> pc = buffer_read_uint32(buffer);
+    
+    eliminar_buffer(buffer);
+    enviar_respuesta_ok(fd_cliente);
 
-
+    return solicitud;
+}
 

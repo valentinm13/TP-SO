@@ -3,7 +3,13 @@
 void iniciar_conexiones(){
     conectar_a_kernel();
     fd_memoria = conectar_a_memoria();
-    sleep(200000); // Solo para probar y no se termine el programa.
+     
+    int pc = 2;
+    int pid = 1;
+    t_paquete* paquete = crear_solicitud_memoria(pid, pc);
+    
+    enviar_paquete (paquete, fd_memoria);
+    sleep(200000);// Solo para probar y no se termine el programa.
 }
 
 
@@ -14,7 +20,7 @@ void conectar_a_kernel(){
     fd_interrupt = crear_conexion(IP_KERNEL,PUERTO_KERNEL_INTERRUPT,cpu_log);
     fd_dispatch = crear_conexion(IP_KERNEL, PUERTO_KERNEL_DISPATCH,cpu_log);
     if(fd_interrupt >=0 && fd_dispatch >=0){
-        if(realizar_handshake_kernel(fd_dispatch,fd_interrupt)){
+        if(realizar_handshake_kernel(fd_dispatch,fd_interrupt)){ 
            atender_conexiones_kernel(fd_dispatch,fd_interrupt);  
         }
     }
@@ -112,7 +118,7 @@ int conectar_a_memoria(){
     int fd= crear_conexion(IP_MEMORIA,PUERTO_MEMORIA,cpu_log);
     if(fd>= 0){
         if(realizar_handshake(fd,HANDSHAKE_CPU_MEMORIA,cpu_log,"Memoria")){
-            return fd_memoria;
+            return fd;
             }
         }
     return -1;
