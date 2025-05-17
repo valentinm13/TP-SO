@@ -22,11 +22,16 @@ typedef enum{
 	/************* CODIGOS DE OPERACION ************/
 	SOLICITUD_IO,
 	FINALIZACION_IO,
+	CPU_KERNEL_DISPATCH,
+	CPU_KERNEL_INTERRUPT,
 
 
 
-	/*************** SYSCALLS ***********************/
-	IO
+	// /*************** SYSCALLS ***********************/
+	// IO,
+	// INIT_PROC,
+	// DUMP_MEMORY,
+	// EXIT,
 }op_code;
 
 

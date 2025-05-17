@@ -6,8 +6,6 @@ void iniciar_conexiones(){
     sleep(200000); // Solo para probar y no se termine el programa.
 }
 
-
-
 /**************************** CONEXION A KERNEL **********************************/
 
 void conectar_a_kernel(){
@@ -41,7 +39,6 @@ bool realizar_handshake_kernel(int fd_dispatch, int fd_interrupt){
     return false;
 }
 
-
 void atender_conexiones_kernel(int fd_dispatch, int fd_interrupt) {
     pthread_t hilo_dispatch, hilo_interrupt;
 
@@ -56,9 +53,6 @@ void atender_conexiones_kernel(int fd_dispatch, int fd_interrupt) {
 
     pthread_create(&hilo_dispatch, NULL, (void*)atender_dispatch, (void*)fd_dispatch_ptr);
     pthread_detach(hilo_dispatch);
-
-
-
 }
 
 void* atender_dispatch(void* arg) {
@@ -69,10 +63,14 @@ void* atender_dispatch(void* arg) {
         int codigo = recibir_operacion(fd); // Libera la conexion si recibe error.
         log_debug(cpu_log,"El codigo por dispatch recibido es : %d",codigo);
         switch (codigo) {
-            // case NUEVO_PROCESO: // Ejemplo.
-            //     log_info(cpu_log, "Recibido NUEVO_PROCESO por dispatch");
-            //     // ejecutar_proceso();
-            //     break;
+            case CPU_KERNEL_DISPATCH: // Ejemplo.
+                log_info(cpu_log, "Recibido CPU_KERNEL_DISPATCH por dispatch");
+                kernel_dispatch* dispatch = recibir_dispatch(fd);
+                PID = dispatch->pid;
+                PC = dispatch->pc;
+                free(dispatch);
+                ciclo_instruccion();
+                break;
             case ERROR:
                 log_error(cpu_log, "Se desconectó el Kernel (dispatch) en el fd: %d ", fd);
                 return NULL;
@@ -103,7 +101,6 @@ void* atender_interrupt(void* arg) {
     }
 }
 
-
 /**************************** CONEXION A MEMORIA **********************************/
 
 // Conexion a memoria - PERMANENTE
@@ -117,7 +114,3 @@ int conectar_a_memoria(){
         }
     return -1;
 }
-
-
-
-

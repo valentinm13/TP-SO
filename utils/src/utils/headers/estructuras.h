@@ -34,4 +34,13 @@ t_paquete* crear_finalizacion_io(uint32_t pid);
 void enviar_finalizacion_io(uint32_t pid,int fd_cliente);
 uint32_t recibir_finalizacion_io(int fd_cliente);
 
+/******************************** KERNEL - CPU ***************************/
+typedef struct {
+    uint32_t pid;
+    uint32_t pc;
+} kernel_dispatch;
+
+kernel_dispatch* recibir_dispatch(int fd_cliente);
+void enviar_dispatch(int fd_cliente, int pid, int pc);
+
 #endif
