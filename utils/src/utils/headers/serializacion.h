@@ -23,13 +23,17 @@ typedef enum{
 	/**IO**/
 	SOLICITUD_IO,
 	FINALIZACION_IO,
+	CPU_KERNEL_DISPATCH,
+	CPU_KERNEL_INTERRUPT,
 	/**Memoria**/
 	SOLICITUD_NUEVO_PROCESO,
 	SOLICITUD_FINALIZAR_PROCESO,
 
-
-	/*************** SYSCALLS ***********************/
-	IO
+	// /*************** SYSCALLS ***********************/
+	// IO,
+	// INIT_PROC,
+	// DUMP_MEMORY,
+	// EXIT,
 }op_code;
 
 

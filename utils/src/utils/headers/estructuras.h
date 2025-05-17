@@ -39,4 +39,13 @@ uint32_t recibir_finalizacion_io(int fd_cliente);
 
 t_paquete* crear_solicitud_proceso_memoria(uint32_t pid, uint32_t tamanio, char* fileName);
 t_paquete* crear_solicitud_finalizar_proceso_memoria(uint32_t pid);
+/******************************** KERNEL - CPU ***************************/
+typedef struct {
+    uint32_t pid;
+    uint32_t pc;
+} kernel_dispatch;
+
+kernel_dispatch* recibir_dispatch(int fd_cliente);
+void enviar_dispatch(int fd_cliente, int pid, int pc);
+
 #endif

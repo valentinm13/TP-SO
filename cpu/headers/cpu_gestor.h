@@ -22,6 +22,9 @@ extern t_log_level LOG_LEVEL;
 
 extern char* identificador;
 
+extern uint32_t PID;
+extern uint32_t PC;
+
 extern int fd_dispatch;
 extern int fd_interrupt;
 extern int fd_memoria;

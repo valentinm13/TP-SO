@@ -14,5 +14,4 @@ void conectar_a_kernel();
 
 int conectar_a_memoria();
 
-
 #endif
