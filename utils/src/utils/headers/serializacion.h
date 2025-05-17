@@ -28,12 +28,14 @@ typedef enum{
 	/**Memoria**/
 	SOLICITUD_NUEVO_PROCESO,
 	SOLICITUD_FINALIZAR_PROCESO,
+	/**CPU**/
+	SOLICITAR_INSTRUCCION,
 
 	// /*************** SYSCALLS ***********************/
-	// IO,
-	// INIT_PROC,
-	// DUMP_MEMORY,
-	// EXIT,
+	SYSCALL_IO,
+	SYSCALL_INIT_PROC,
+	SYSCALL_DUMP_MEMORY,
+	SYSCALL_EXIT,
 }op_code;
 
 

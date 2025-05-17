@@ -25,9 +25,7 @@ void probar_planificar_lp(){ // Para probar las funciones del planificador
     
 }
 
-
 /***************** INIT PROC **************************/
-
 
 t_pcb* syscall_INIT_PROC(char* archivo, uint32_t tamanio){
     t_pcb* proceso = crear_proceso(archivo,tamanio);
@@ -37,28 +35,30 @@ t_pcb* syscall_INIT_PROC(char* archivo, uint32_t tamanio){
 
 void agregar_proceso_a_new(t_pcb* proceso){
     pthread_mutex_lock(&mutex_cola_new);
-    log_info(kernel_log, "## (<%d>) Se crea el proceso - Estado: NEW", proceso->pid);
-    log_debug(kernel_log,"Proceso <%d> - archivo: %s", proceso->pid, proceso->path_archivo);
-    bool estaba_vacia = list_is_empty(cola_new);
-    list_add(cola_new, proceso);
-    pthread_mutex_lock(&mutex_cola_susp_ready);
-    if(list_is_empty(cola_susp_ready)){
-        if (strcmp(ALGORITMO_COLA_NEW, "PMCP") == 0) {
-            algoritmo_PMCP(proceso,cola_new);
-        } 
-        else if (strcmp(ALGORITMO_COLA_NEW, "FIFO") == 0 && estaba_vacia){
-            intentar_transicionar_a_ready(proceso,cola_new);        
-        }
-    }
-    else{
-        if (strcmp(ALGORITMO_COLA_NEW, "PMCP") == 0) {
-            ordenar_cola_PMCP(cola_new);
-        } 
-    }
-    pthread_mutex_unlock(&mutex_cola_susp_ready);
+        log_info(kernel_log, "## (<%d>) Se crea el proceso - Estado: NEW", proceso->pid);
+        log_debug(kernel_log,"Proceso <%d> - archivo: %s", proceso->pid, proceso->path_archivo);
+        
+        bool estaba_vacia = list_is_empty(cola_new);
+        list_add(cola_new, proceso);
+
+        pthread_mutex_lock(&mutex_cola_susp_ready);
+            if(list_is_empty(cola_susp_ready)){
+                if (strcmp(ALGORITMO_COLA_NEW, "PMCP") == 0) {
+                    algoritmo_PMCP(proceso,cola_new);
+                } 
+                else if (strcmp(ALGORITMO_COLA_NEW, "FIFO") == 0 && estaba_vacia){
+                    intentar_transicionar_a_ready(proceso,cola_new);        
+                }
+            }
+            else{
+                if (strcmp(ALGORITMO_COLA_NEW, "PMCP") == 0) {
+                    ordenar_cola_PMCP(cola_new);
+                } 
+            }
+        pthread_mutex_unlock(&mutex_cola_susp_ready);
+        
     pthread_mutex_unlock(&mutex_cola_new);
 }
-
 
 void algoritmo_PMCP(t_pcb* proceso,t_list* lista){
     ordenar_cola_PMCP(lista);
@@ -74,12 +74,12 @@ bool es_el_proceso_mas_chico(t_pcb* pcb, t_list* lista) {
 bool intentar_transicionar_a_ready(t_pcb* proceso, t_list* lista) {
     // if (solicitar_memoria_para_proceso(proceso)) {
     pthread_mutex_lock(&mutex_conexion_kernel_memoria);
-    if (enviar_proceso_a_memoria(proceso)) {
-        list_remove(lista, 0); // remover de la lista correcta
-        agregar_proceso_a_ready(proceso); // pasar a READY
-        pthread_mutex_unlock(&mutex_conexion_kernel_memoria);
-        return true;
-    }
+        if (enviar_proceso_a_memoria(proceso)) {
+            list_remove(lista, 0); // remover de la lista correcta
+            agregar_proceso_a_ready(proceso); // pasar a READY
+            pthread_mutex_unlock(&mutex_conexion_kernel_memoria);
+            return true;
+        }
     pthread_mutex_unlock(&mutex_conexion_kernel_memoria);
     return false;
 }
@@ -101,7 +101,6 @@ bool comparar_por_tamanio(void* a, void* b) {
 
     return pcb_a->tamanio < pcb_b->tamanio;
 }
-
 
 /********************** PRUEBA PARA SUSP. READY *********************/
 void probar_susp_ready(char* archivo,uint32_t tamanio){
@@ -125,12 +124,11 @@ void agregar_proceso_a_susp_ready(t_pcb* proceso){
     pthread_mutex_unlock(&mutex_cola_susp_ready);
 }
 
-
 /******************** EXIT **************************/
 
 void syscall_EXIT(t_pcb* proceso){
     // solicitar_liberacion_memoria(proceso);
-    solicitar_liberar_memoria(proceso);
+    solicitar_eliminar_memoria(proceso);
     cambiar_de_estado(proceso,EXIT);
     // free(proceso);
     intentar_iniciar_procesos();
@@ -173,7 +171,6 @@ void intentar_iniciar_procesos(){
     }
 }
 
-
 void solicitar_liberacion_memoria(t_pcb* proceso){
     pthread_mutex_lock(&mutex_memoria);
     memoria_disponible += proceso->tamanio;
@@ -183,12 +180,10 @@ void solicitar_liberacion_memoria(t_pcb* proceso){
 
 /********************* FUNCIONES AUXILIARES ***************************/
 
-
 void cambiar_de_estado(t_pcb* proceso,estado_pcb estado){
     log_info(kernel_log, "## (<%d>) Pasa del estado <%s> al estado <%s>",proceso->pid,estado_to_string(proceso->estado_actual),estado_to_string(estado));
     actualizar_metricas_estado(proceso,estado);
 }
-
 
 const char* estado_to_string(estado_pcb estado) {
     switch (estado) {
@@ -275,4 +270,3 @@ t_pcb* crear_proceso(char* archivo, uint32_t tamanio) {
 //         return false;
 //     }
 // }
-

@@ -1,5 +1,12 @@
 #include "../headers/kernel.h"
 
+int mygetch ( void ) {
+    printf("Press any key to continue.\n");
+    int ch;
+    ch = getchar();
+    return ch;
+}
+
 int main(int argc, char* argv[]) {
     inicializacion_kernel();
     inicializar_estructuras_planificadores();
@@ -8,6 +15,9 @@ int main(int argc, char* argv[]) {
     // pthread_create(&hilo_planificador_largo_plazo, NULL, (void*)iniciar_planificador_a_largo_plazo, NULL);
     // pthread_detach(hilo_planificador_largo_plazo);
     // sem_wait(&sem_planificador_listo);
+
+    mygetch();
+
     probar_planificar_lp();
 
     // Comentado para probar planificador 

@@ -29,4 +29,6 @@ extern int fd_dispatch;
 extern int fd_interrupt;
 extern int fd_memoria;
 
+extern void ciclo_instruccion();
+
 #endif

@@ -7,7 +7,6 @@ bool realizar_handshake_id(int fd_cliente,char* identificador,op_code op_code,t_
     return recibir_respuesta_handshake(fd_cliente,log,nombre_puerto);
 }
 
-
 void enviar_handshake_id(int fd_cliente,char* identificador,op_code op_code){
     t_paquete* paquete = crear_handshake_id(identificador,op_code);
     enviar_paquete(paquete,fd_cliente);

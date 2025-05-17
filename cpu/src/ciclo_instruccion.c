@@ -3,18 +3,29 @@
 #include "../headers/ciclo_instruccion.h"
 
 void ciclo_instruccion(){
-    t_instruccion* instruccion = fetch();
+    t_buffer* instruccion_serializada = fetch();
+    t_instruccion* instruccion = decode(instruccion_serializada);
     ejecutar_instruccion(instruccion);
     chequear_interrupcion();
 }
 
-t_instruccion* fetch(){
+t_buffer* fetch(){
     // traer instruccion de memoria
     log_debug(cpu_log, "Traer instruccion para PID %d PC %d", PID, PC);
-    t_instruccion* instruccion = malloc(sizeof(t_instruccion));
-    instruccion->codigo = NOOP;
+
+    // enviar solicitud instruccion de memoria
+    // espero recibir instruccion de memoria
+    // devuelvo buffer
     log_debug(cpu_log, "Recibida instruccion %d", instruccion->codigo);
     return instruccion;
+}
+
+t_instruccion* decode(t_buffer* buffer){
+    log_debug(cpu_log, "Decodifico instruccion");
+
+
+    t_instruccion* instruccion = malloc(sizeof(t_instruccion));
+    instruccion->codigo = NOOP;
 }
 
 void ejecutar_instruccion(t_instruccion* instruccion) {

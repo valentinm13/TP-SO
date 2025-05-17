@@ -77,13 +77,11 @@ void* manejar_cliente_cpu_dispatch(void* arg) {
     return NULL;
 }
 
-
-
 void atender_cpu_dispatch(int fd_cliente, char* id_cpu) {
     while (1) {
         int cop_op = recibir_operacion(fd_cliente);
         switch (cop_op) {
-            case IO:
+            case SYSCALL_IO:
                 //recibir_syscall_IO(); Recibir parametro PID - DISPOSITIVO_IO - Tiempo
                 log_info(kernel_log,"## (<PID>) - Bloqueado por IO: <DISPOSITIVO_IO>");
                 // fd_io = buscar_io_libre(dispositivo_io)
@@ -140,7 +138,6 @@ void atender_cpu_interrupt(int fd_cliente, char* id_cpu) {
 /**************************** CONEXION A MEMORIA **********************************/
 
 // Conexion a memoria - EFIMERA
-
 int conectar_a_memoria(){ 
     int fd_memoria = crear_conexion(IP_MEMORIA,PUERTO_MEMORIA,kernel_log);
     if(fd_memoria >= 0){
@@ -156,6 +153,7 @@ bool enviar_proceso_a_memoria(t_pcb* p){
     int fd_memoria = conectar_a_memoria();
     if(fd_memoria == -1) {
         log_error(kernel_log, "No se pudo conectar a memoria para enviar el proceso %d", p->pid);
+        return false;
     }
 
     t_paquete* paquete = crear_solicitud_proceso_memoria(p->pid, p->tamanio, p->path_archivo);
@@ -167,20 +165,28 @@ bool enviar_proceso_a_memoria(t_pcb* p){
         return true;
     }
     else {
-        log_error(kernel_log, "No se pudo agregar a memoria el proceso con pid %d", p->pid);
+        log_info(kernel_log, "No se pudo agregar a memoria el proceso con pid %d", p->pid);
         liberar_conexion(fd_memoria);
         return false;
     }
 }
 
-void solicitar_liberar_memoria(t_pcb* proceso){
+bool solicitar_eliminar_memoria(t_pcb* proceso){
     int fd_memoria = conectar_a_memoria();
-    if(fd_memoria == -1)
+    if(fd_memoria == -1) {
         log_error(kernel_log, "No se pudo conectar a memoria para finalizar el proceso %d", proceso->pid);
+        return false;
+    }
     
     t_paquete* paquete = crear_solicitud_finalizar_proceso_memoria(proceso->pid);
     enviar_paquete(paquete, fd_memoria);
-    recibir_respuesta_ok(fd_memoria);
-    log_info(kernel_log, "Se pudo finalizar el proceso con pid %d", proceso->pid);
+    if(recibir_respuesta_ok(fd_memoria)) {
+        log_info(kernel_log, "Se pudo finalizar el proceso con pid %d", proceso->pid);
+        liberar_conexion(fd_memoria);
+        return true;
+    }
+
+    log_error(kernel_log, "No se pudo finalizar el proceso con pid %d", proceso->pid);
     liberar_conexion(fd_memoria);
+    return false;
 }

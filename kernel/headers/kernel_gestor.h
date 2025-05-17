@@ -45,11 +45,9 @@ extern t_list* cola_blocked;
 extern t_list* cola_susp_blocked;
 extern t_list* cola_susp_ready;
 
-
 /****************** PCB ***********************/
 
 extern uint32_t PID_GLOBAL;
-
 
 typedef enum{
     NEW,
