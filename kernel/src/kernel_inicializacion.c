@@ -1,6 +1,5 @@
 #include "../headers/kernel_inicializacion.h"
 
-
 void inicializar_config_kernel(){
    kernel_config = crear_config("kernel");
    IP_MEMORIA = config_get_string_value(kernel_config,"IP_MEMORIA");
@@ -14,16 +13,16 @@ void inicializar_config_kernel(){
    ESTIMACION_INICIAL = config_get_int_value(kernel_config,"ESTIMACION_INICIAL");
    TIEMPO_SUSPENSION = config_get_double_value(kernel_config,"TIEMPO_SUSPENSION");
    LOG_LEVEL = log_level_from_string(config_get_string_value(kernel_config,"LOG_LEVEL"));
-
 }
 
 void inicializar_log_kernel(){
     kernel_log = iniciar_logger("kernel.log","KERNEL",LOG_LEVEL);
 }
 
-
 void inicializacion_kernel(){
      inicializar_config_kernel();
      inicializar_log_kernel();
+     CPUs = dictionary_create();
+     IOs = dictionary_create();
+     lista_PCBs = list_create();
 }
-

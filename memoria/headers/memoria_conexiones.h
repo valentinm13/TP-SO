@@ -2,6 +2,7 @@
 #define MEMORIA_CONEXIONES_H
 
 #include "memoria_gestor.h"
+#include "memoria_mock.h"
 
 void atender_CPU(int fd_cliente);
 void atender_kernel(int fd_cliente);
@@ -9,6 +10,7 @@ void atender_kernel(int fd_cliente);
 void* manejar_cliente(void* arg);
 void iniciar_conexiones();
 op_code recibir_handshake(int fd_cliente);
-
+void recibir_proceso (int fd_cliente);
+void finalizar_proceso (int fd_cliente);
 
 #endif

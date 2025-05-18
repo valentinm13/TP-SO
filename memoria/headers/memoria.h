@@ -4,6 +4,7 @@
 #include "memoria_gestor.h"
 #include "memoria_inicializacion.h"
 #include "memoria_conexiones.h"
+#include "memoria_mock.h"
 
 t_log* memoria_log;
 t_config* memoria_config;
@@ -19,5 +20,7 @@ int RETARDO_SWAP;
 t_log_level LOG_LEVEL;
 char* DUMP_PATH;
 
+int MAX_MEMORIA_MOCK;
+t_list* MEMORIA_MOCK;
 
 #endif

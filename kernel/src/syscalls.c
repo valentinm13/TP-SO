@@ -5,13 +5,12 @@ uint32_t memoria_disponible = 1502;
 
 void probar_planificar_lp(){ // Para probar las funciones del planificador
     esperar_enter();
-    probar_susp_ready("archivoSUSP1",250);
+    // probar_susp_ready("archivoSUSP1",250);
     syscall_INIT_PROC("archivo1",1500);
     syscall_INIT_PROC("archivo3",100);
-    probar_susp_ready("archivoSUSP2",1550);
+    // probar_susp_ready("archivoSUSP2",1550);
     syscall_INIT_PROC("archivo3",200);
-    probar_susp_ready("archivoSUSP2",100);
-    
+    // probar_susp_ready("archivoSUSP2",100);
 }
 
 void probar_io(){ // Para probar las la syscall io
@@ -50,7 +49,6 @@ void agregar_proceso_a_new(t_pcb* proceso){
     pthread_mutex_unlock(&mutex_cola_new);
 }
 
-
 void probar_transicionar_por_algoritmo(t_list* lista,t_pcb* proceso){
     if (strcmp(ALGORITMO_COLA_NEW, "PMCP") == 0) {
             algoritmo_PMCP(proceso,lista);
@@ -58,7 +56,6 @@ void probar_transicionar_por_algoritmo(t_list* lista,t_pcb* proceso){
     else if (strcmp(ALGORITMO_COLA_NEW, "FIFO") == 0 && list_size(lista) == 1){
             intentar_transicionar_a_ready(proceso,lista);
     }
-
 }
 
 void algoritmo_PMCP(t_pcb* proceso,t_list* lista){
@@ -69,7 +66,8 @@ void algoritmo_PMCP(t_pcb* proceso,t_list* lista){
 }
 
 bool intentar_transicionar_a_ready(t_pcb* proceso, t_list* lista) {
-    if (solicitar_memoria_para_proceso(proceso)) {
+    if (enviar_proceso_a_memoria(proceso)) {
+    // if (solicitar_memoria_para_proceso(proceso)) {
         list_remove(lista, 0); // remover de la lista correcta
         agregar_proceso_a_ready(proceso); // pasar a READY
         return true;
@@ -85,12 +83,11 @@ void agregar_proceso_a_ready(t_pcb* proceso){
     pthread_mutex_unlock(&mutex_cola_ready);
 }
 
-
-
 /**************************** EXIT ****************************/
 
 void syscall_EXIT(t_pcb* proceso){ /// FALTA IMPLEMENTAR MEMORIA
-    //solicitar_liberacion_memoria(proceso);
+    if(!solicitar_eliminar_memoria(proceso))
+        log_error(kernel_log,"Error al intentar eliminar de memoria al proceso %d", proceso->pid);
     cambiar_de_estado(proceso,EXIT);
     intentar_iniciar_procesos();
 }
@@ -132,7 +129,6 @@ void intentar_iniciar_procesos(){
     }
 }
 
-
 /**************************** SYSCALL IO ************************/
 
 void syscall_IO(t_pcb* proceso,char* nombre_io,uint32_t tiempo) {
@@ -168,11 +164,9 @@ void agregar_proceso_a_blocked_io(t_pcb* proceso,char* nombre_io, uint32_t tiemp
     pthread_mutex_lock(&mutex_cola_blocked_io);
     cambiar_de_estado(proceso,BLOCKED);
     bloqueado_io* bloqueado_io = crear_bloqueado_io(proceso,nombre_io,tiempo);
-    list_add(cola_blocked_io,bloqueado_io);
+    list_add(cola_blocked,bloqueado_io);
     pthread_mutex_unlock(&mutex_cola_blocked_io);
 }
-
-
 
 /********************** PRUEBA PARA SUSP. READY *********************/
 void probar_susp_ready(char* archivo,uint32_t tamanio){
@@ -190,9 +184,7 @@ void agregar_proceso_a_susp_ready(t_pcb* proceso){
     pthread_mutex_unlock(&mutex_cola_susp_ready);
 }
 
-
 /********************* FUNCIONES AUXILIARES ***************************/
-
 
 bool solicitar_memoria_para_proceso(t_pcb* proceso){
     pthread_mutex_lock(&mutex_memoria);
@@ -207,4 +199,3 @@ bool solicitar_memoria_para_proceso(t_pcb* proceso){
         return false;
     }
 }
-

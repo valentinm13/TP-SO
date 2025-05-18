@@ -18,4 +18,3 @@ void enviar_finalizacion_io(uint32_t pid,int fd_cliente);
 uint32_t recibir_finalizacion_io(int fd_cliente);
 
 #endif
-

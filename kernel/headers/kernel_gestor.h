@@ -43,6 +43,7 @@ extern pthread_mutex_t mutex_cola_susp_ready;
 extern pthread_mutex_t mutex_cpus;
 extern pthread_mutex_t mutex_ios;
 extern pthread_mutex_t mutex_pcbs;
+extern pthread_mutex_t mutex_conexion_kernel_memoria;
 extern sem_t sem_planificador_listo;
 extern sem_t sem_procesos_pendientes;
 extern sem_t sem_procesos_ready;
@@ -51,13 +52,13 @@ extern sem_t sem_cpus_libres;
 /****************** COLAS DE ESTADO ***********************/
 extern t_list* cola_new;
 extern t_list* cola_ready;
-extern t_list* cola_blocked_io;
+extern t_list* cola_blocked;
 extern t_list* cola_susp_blocked;
 extern t_list* cola_susp_ready;
 
-
 /****************** PCB ***********************/
 extern uint32_t PID_GLOBAL;
+
 typedef enum{
     NEW,
     READY,

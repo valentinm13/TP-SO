@@ -7,5 +7,4 @@ void inicializacion_cpu();
 void inicializar_config_cpu();
 void inicializar_log_cpu();
 
-
 #endif

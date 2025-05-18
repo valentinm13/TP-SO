@@ -76,10 +76,58 @@ void enviar_respuesta_handshake_error(t_log* log, int fd_cliente){
     liberar_conexion(fd_cliente);
 }
 
+void enviar_respuesta_ok(int fd_cliente){
+    op_code respuesta_ok = OK;
+    send(fd_cliente,&respuesta_ok,sizeof(op_code),0);
+}
 
+void enviar_respuesta_error(int fd_cliente){
+    op_code respuesta_error = ERROR;
+    send(fd_cliente,&respuesta_error,sizeof(op_code),0);
+    liberar_conexion(fd_cliente);
+}
 
+bool recibir_respuesta_ok(int fd_cliente){
+    op_code respuesta;
+    recv(fd_cliente,&respuesta,sizeof(op_code),MSG_WAITALL);
+    if(respuesta == OK){
+        return true;
+    }
+    return false;
+}
 
+/******************************** SOLICITUD IO ***************************/
 
+t_paquete* crear_solicitud_proceso_memoria(uint32_t pid, uint32_t tamanio, char* fileName){
+    t_paquete * paquete = crear_paquete(SOLICITUD_NUEVO_PROCESO);
+    buffer_add_uint32(paquete->buffer, pid);
+    buffer_add_uint32(paquete->buffer, tamanio);
+    buffer_add_string(paquete->buffer, fileName);
+    return paquete;
+}
 
+t_paquete* crear_solicitud_finalizar_proceso_memoria(uint32_t pid){
+    t_paquete * paquete = crear_paquete(SOLICITUD_FINALIZAR_PROCESO);
+    buffer_add_uint32(paquete->buffer, pid);
+    return paquete;
+}
 
+kernel_dispatch* recibir_dispatch(int fd_cliente){
+    t_buffer* buffer = recibir_buffer(fd_cliente);
+    
+    kernel_dispatch* result = malloc(sizeof(kernel_dispatch));
+    
+    uint32_t pid = buffer_read_uint32(buffer);
+    uint32_t pc = buffer_read_uint32(buffer);
 
+    result->pid = pid;
+    result->pc = pc;
+    return result;
+}
+
+void enviar_dispatch(int fd_cliente, int pid, int pc){
+    t_paquete* paquete = crear_paquete(CPU_KERNEL_DISPATCH);
+    buffer_add_uint32(paquete->buffer, pid);
+    buffer_add_uint32(paquete->buffer, pc);
+    enviar_paquete(paquete, fd_cliente);
+}

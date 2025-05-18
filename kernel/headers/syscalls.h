@@ -2,6 +2,7 @@
 #define SYSCALLS_H
 
 #include "kernel_funciones.h"
+#include "kernel_conexiones.h"
 
 // Funciones para probar planificacion
 void probar_planificar_lp(void);

@@ -5,5 +5,4 @@
 
 void inicializar_estructuras_planificadores();
 
-
 #endif

@@ -22,11 +22,13 @@ t_log_level LOG_LEVEL;
 
 char* identificador;
 
+uint32_t PID;
+uint32_t PC;
+
 /************* FD - CONEXIONES *****************/
 
 int fd_dispatch;
 int fd_interrupt;
 int fd_memoria;
-
 
 #endif

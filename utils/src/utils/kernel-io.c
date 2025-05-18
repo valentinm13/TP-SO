@@ -43,4 +43,3 @@ uint32_t recibir_finalizacion_io(int fd_cliente){
     eliminar_buffer(buffer);
     return pid;
 }
-

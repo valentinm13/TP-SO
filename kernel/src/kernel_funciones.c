@@ -2,14 +2,16 @@
 
 /******************* PCB *****************************/
 
-t_pcb* crear_proceso(char* archivo, uint32_t tamanio) {
-    t_pcb* pcb = malloc(sizeof(t_pcb));
-    if (!pcb) {
+t_pcb *crear_proceso(char *archivo, uint32_t tamanio)
+{
+    t_pcb *pcb = malloc(sizeof(t_pcb));
+    if (!pcb)
+    {
         log_error(kernel_log, "Error al asignar memoria para el proceso.");
         return NULL;
     }
-    pcb->pid = PID_GLOBAL;  // usar el valor actual
-    PID_GLOBAL++;           // actualizar la variable global
+    pcb->pid = PID_GLOBAL; // usar el valor actual
+    PID_GLOBAL++;          // actualizar la variable global
 
     pcb->pc = 0;
     pcb->path_archivo = strdup(archivo);
@@ -24,20 +26,24 @@ t_pcb* crear_proceso(char* archivo, uint32_t tamanio) {
     return pcb;
 }
 
-void agregar_proceso(t_pcb* proceso){
+void agregar_proceso(t_pcb *proceso)
+{
     pthread_mutex_lock(&mutex_pcbs);
-    list_add(lista_PCBs,proceso);
+    list_add(lista_PCBs, proceso);
     pthread_mutex_unlock(&mutex_pcbs);
 }
 
-void actualizar_metricas_estado(t_pcb* pcb, estado_pcb nuevo_estado) { // FALTA CONTROLAR SI ES EXIT EL NUEVO ESTADO PARA NO CREAR EL TEMPORIZADOR
-    if (pcb->temporizador_estado_actual != NULL) {
+void actualizar_metricas_estado(t_pcb *pcb, estado_pcb nuevo_estado)
+{ // FALTA CONTROLAR SI ES EXIT EL NUEVO ESTADO PARA NO CREAR EL TEMPORIZADOR
+    if (pcb->temporizador_estado_actual != NULL)
+    {
         long ms = temporal_gettime(pcb->temporizador_estado_actual);
 
-        const char* estado_anterior_str = estado_to_string(pcb->estado_actual);
+        const char *estado_anterior_str = estado_to_string(pcb->estado_actual);
 
-        t_estado_metricas* metricas = dictionary_get(pcb->metricas, (char*)estado_anterior_str);
-        if (metricas == NULL) {
+        t_estado_metricas *metricas = dictionary_get(pcb->metricas, (char *)estado_anterior_str);
+        if (metricas == NULL)
+        {
             metricas = malloc(sizeof(t_estado_metricas));
             metricas->cantidad_transiciones = 0;
             metricas->tiempo_acumulado_ms = 0;
@@ -51,10 +57,11 @@ void actualizar_metricas_estado(t_pcb* pcb, estado_pcb nuevo_estado) { // FALTA 
     }
 
     // Registrar transición al nuevo estado
-    const char* nuevo_estado_str = estado_to_string(nuevo_estado);
-    t_estado_metricas* metricas_nuevo = dictionary_get(pcb->metricas, (char*)nuevo_estado_str);
+    const char *nuevo_estado_str = estado_to_string(nuevo_estado);
+    t_estado_metricas *metricas_nuevo = dictionary_get(pcb->metricas, (char *)nuevo_estado_str);
 
-    if (metricas_nuevo == NULL) {
+    if (metricas_nuevo == NULL)
+    {
         metricas_nuevo = malloc(sizeof(t_estado_metricas));
         metricas_nuevo->cantidad_transiciones = 0;
         metricas_nuevo->tiempo_acumulado_ms = 0;
@@ -68,74 +75,94 @@ void actualizar_metricas_estado(t_pcb* pcb, estado_pcb nuevo_estado) { // FALTA 
     pcb->temporizador_estado_actual = temporal_create();
 }
 
-void cambiar_de_estado(t_pcb* proceso,estado_pcb estado){
-    log_info(kernel_log, "## (<%d>) Pasa del estado <%s> al estado <%s>",proceso->pid,estado_to_string(proceso->estado_actual),estado_to_string(estado));
-    actualizar_metricas_estado(proceso,estado);
+void cambiar_de_estado(t_pcb *proceso, estado_pcb estado)
+{
+    log_info(kernel_log, "## (<%d>) Pasa del estado <%s> al estado <%s>", proceso->pid, estado_to_string(proceso->estado_actual), estado_to_string(estado));
+    actualizar_metricas_estado(proceso, estado);
 }
 
-const char* estado_to_string(estado_pcb estado) {
-    switch (estado) {
-        case NEW: return "NEW";
-        case READY: return "READY";
-        case EXEC: return "EXEC";
-        case BLOCKED: return "BLOCKED";
-        case SUSP_READY: return "SUSP_READY";
-        case SUSP_BLOCKED: return "SUSP_BLOCKED";
-        case EXIT: return "EXIT";
-        default: return "DESCONOCIDO";
+const char *estado_to_string(estado_pcb estado)
+{
+    switch (estado)
+    {
+    case NEW:
+        return "NEW";
+    case READY:
+        return "READY";
+    case EXEC:
+        return "EXEC";
+    case BLOCKED:
+        return "BLOCKED";
+    case SUSP_READY:
+        return "SUSP_READY";
+    case SUSP_BLOCKED:
+        return "SUSP_BLOCKED";
+    case EXIT:
+        return "EXIT";
+    default:
+        return "DESCONOCIDO";
     }
 }
 /**********************BLOQUEADO IO************************/
 
-bloqueado_io* crear_bloqueado_io(t_pcb* proceso,char* nombre_io,uint32_t tiempo){
-    bloqueado_io* bloqueado_io = malloc(sizeof(bloqueado_io));
+bloqueado_io *crear_bloqueado_io(t_pcb *proceso, char *nombre_io, uint32_t tiempo)
+{
+    bloqueado_io *bloqueado_io = malloc(sizeof(bloqueado_io));
     bloqueado_io->nombre_io = string_duplicate(nombre_io);
     bloqueado_io->proceso = proceso;
     bloqueado_io->tiempo = tiempo;
     return bloqueado_io;
 }
 
-void remover_proceso_blocked_io(t_pcb* proceso) {
+void remover_proceso_blocked_io(t_pcb *proceso)
+{
     pthread_mutex_lock(&mutex_cola_blocked_io);
-    for (int i = 0; i < list_size(cola_blocked_io); i++) {
-        bloqueado_io* bloqueado = list_get(cola_blocked_io, i);
-        if (bloqueado->proceso == proceso) {
-            list_remove_and_destroy_element(cola_blocked_io, i, destruir_bloqueado_io);
+    for (int i = 0; i < list_size(cola_blocked); i++)
+    {
+        bloqueado_io *bloqueado = list_get(cola_blocked, i);
+        if (bloqueado->proceso == proceso)
+        {
+            list_remove_and_destroy_element(cola_blocked, i, destruir_bloqueado_io);
             break;
         }
     }
     pthread_mutex_unlock(&mutex_cola_blocked_io);
 }
 
-void destruir_bloqueado_io(void* elem) {
-    bloqueado_io* bloqueado = (bloqueado_io*) elem;
-    free(bloqueado->nombre_io);  // Libera el string
-    free(bloqueado);             // Libera la estructura
+void destruir_bloqueado_io(void *elem)
+{
+    bloqueado_io *bloqueado = (bloqueado_io *)elem;
+    free(bloqueado->nombre_io); // Libera el string
+    free(bloqueado);            // Libera la estructura
 }
 /******************** PLANIFICACION **********************/
 
-void ordenar_cola_PMCP(t_list* lista){
-    list_sort(lista,comparar_por_tamanio);
+void ordenar_cola_PMCP(t_list *lista)
+{
+    list_sort(lista, comparar_por_tamanio);
 }
 
-bool comparar_por_tamanio(void* a, void* b) {
-    t_pcb* pcb_a = (t_pcb*)a;
-    t_pcb* pcb_b = (t_pcb*)b;
+bool comparar_por_tamanio(void *a, void *b)
+{
+    t_pcb *pcb_a = (t_pcb *)a;
+    t_pcb *pcb_b = (t_pcb *)b;
 
     return pcb_a->tamanio < pcb_b->tamanio;
 }
 
-
-bool es_el_proceso_mas_chico(t_pcb* pcb, t_list* lista) {
-    t_pcb* primero = list_get(lista, 0);
+bool es_el_proceso_mas_chico(t_pcb *pcb, t_list *lista)
+{
+    t_pcb *primero = list_get(lista, 0);
     return (pcb->pid == primero->pid);
 }
 
 /******************* CPU *****************************/
 
-t_cpu* crear_cpu(char* id,int fd_dispatch,int fd_interrupt){
-    t_cpu* cpu = malloc(sizeof(t_cpu));
-    if (!cpu) {
+t_cpu *crear_cpu(char *id, int fd_dispatch, int fd_interrupt)
+{
+    t_cpu *cpu = malloc(sizeof(t_cpu));
+    if (!cpu)
+    {
         log_error(kernel_log, "Error al asignar memoria para el cpu.");
         return NULL;
     }
@@ -144,53 +171,60 @@ t_cpu* crear_cpu(char* id,int fd_dispatch,int fd_interrupt){
     cpu->fd_dispatch = fd_dispatch;
     cpu->fd_interrupt = fd_interrupt;
     cpu->proceso_actual = NULL;
-    
+
     return cpu;
 }
 
-
-t_cpu* registar_cpu(char* id_cpu, int fd, bool es_dispatch) {
+t_cpu *registar_cpu(char *id_cpu, int fd, bool es_dispatch)
+{
     pthread_mutex_lock(&mutex_cpus);
 
-    t_cpu* cpu = dictionary_get(CPUs, id_cpu);
+    t_cpu *cpu = dictionary_get(CPUs, id_cpu);
 
-    if (cpu == NULL) { // Si no se registro ninguna con ese id
-        if(es_dispatch){
-            cpu = crear_cpu(id_cpu,fd,-1);
+    if (cpu == NULL)
+    { // Si no se registro ninguna con ese id
+        if (es_dispatch)
+        {
+            cpu = crear_cpu(id_cpu, fd, -1);
             log_debug(kernel_log, "CPU [%s] se conectó por DISPATCH (fd=%d)", id_cpu, fd);
         }
-        else{
-            cpu = crear_cpu(id_cpu,-1,fd);
+        else
+        {
+            cpu = crear_cpu(id_cpu, -1, fd);
             log_debug(kernel_log, "CPU [%s] se conectó por INTERRUPT (fd=%d)", id_cpu, fd);
         }
-        dictionary_put(CPUs,cpu->id, cpu);
+        dictionary_put(CPUs, cpu->id, cpu);
     }
-    else{ // Si habia una registrada
-        if (es_dispatch) {
+    else
+    { // Si habia una registrada
+        if (es_dispatch)
+        {
             cpu->fd_dispatch = fd;
             log_debug(kernel_log, "CPU [%s] se registro por DISPATCH (fd=%d)", id_cpu, fd);
-        } 
-        else {
+        }
+        else
+        {
             cpu->fd_interrupt = fd;
             log_debug(kernel_log, "CPU [%s] se registro por INTERRUPT (fd=%d)", id_cpu, fd);
-        }    
+        }
     }
-    if(cpu->fd_dispatch != -1 && cpu->fd_interrupt != -1){
-        log_debug(kernel_log,"CPU[%s] libre",cpu->id);
+    if (cpu->fd_dispatch != -1 && cpu->fd_interrupt != -1)
+    {
+        log_debug(kernel_log, "CPU[%s] libre", cpu->id);
         sem_post(&sem_cpus_libres);
     }
     pthread_mutex_unlock(&mutex_cpus);
-    
+
     return cpu;
 }
 
-
-
 /******************* IO *****************************/
 
-t_io* crear_io(char* nombre,int fd){
-    t_io* io = malloc(sizeof(t_io));
-    if (!io) {
+t_io *crear_io(char *nombre, int fd)
+{
+    t_io *io = malloc(sizeof(t_io));
+    if (!io)
+    {
         log_error(kernel_log, "Error al asignar memoria para el io.");
         return NULL;
     }
@@ -202,63 +236,70 @@ t_io* crear_io(char* nombre,int fd){
     return io;
 }
 
-t_io* registrar_io(char* nombre,int fd){
-    t_io* io = crear_io(nombre,fd);
+t_io *registrar_io(char *nombre, int fd)
+{
+    t_io *io = crear_io(nombre, fd);
     // Obtener la lista de IOs para ese nombre
     pthread_mutex_lock(&mutex_ios);
-    t_list* lista_por_nombre = dictionary_get(IOs,io->nombre);
-    if (!lista_por_nombre) {
+    t_list *lista_por_nombre = dictionary_get(IOs, io->nombre);
+    if (!lista_por_nombre)
+    {
         lista_por_nombre = list_create();
-        dictionary_put(IOs,io->nombre, lista_por_nombre);
-        log_debug(kernel_log, "Creada nueva lista de IOs para nombre: %s",io->nombre);
+        dictionary_put(IOs, io->nombre, lista_por_nombre);
+        log_debug(kernel_log, "Creada nueva lista de IOs para nombre: %s", io->nombre);
     }
     // Agregar la nueva IO a esa lista
     list_add(lista_por_nombre, io);
-    log_info(kernel_log, "Registrada IO con nombre '%s' y fd %d",io->nombre,io->fd);
+    log_info(kernel_log, "Registrada IO con nombre '%s' y fd %d", io->nombre, io->fd);
     pthread_mutex_unlock(&mutex_ios);
     return io;
 }
 
-t_io* encontrar_io_libre(t_list* lista_ios) {
+t_io *encontrar_io_libre(t_list *lista_ios)
+{
     return list_find(lista_ios, io_esta_libre);
 }
 
-bool io_esta_libre(void* elem) {
-    t_io* io = (t_io*)elem;
+bool io_esta_libre(void *elem)
+{
+    t_io *io = (t_io *)elem;
     return io->estado == LIBRE;
 }
 
-void remover_io(t_io* io){
-    t_list* lista_io = dictionary_get(IOs,io->nombre);
+void remover_io(t_io *io)
+{
+    t_list *lista_io = dictionary_get(IOs, io->nombre);
     list_remove_element(lista_io, io);
     eliminar_io(io);
-    
 }
 
-void eliminar_io(t_io* io){
-    if(io != NULL){
+void eliminar_io(t_io *io)
+{
+    if (io != NULL)
+    {
         free(io->nombre);
         free(io);
     }
 }
 
-
 /**************** FUNCIONES AUXILIARES **************/
 
-void esperar_enter() {
+void esperar_enter()
+{
+    esperar_char('\n');
+}
+
+void esperar_char(char _char)
+{
     int c;
-
     printf("Presioná Enter para continuar...\n");
-
-    // Leer el primer carácter
     c = getchar();
-
-    // Si no es '\n', limpiar el buffer y pedir de nuevo
-    while (c != '\n') {
+    while (c != _char)
+    {
         // Limpiar caracteres hasta el próximo '\n'
-        while ((c = getchar()) != '\n' && c != EOF);
+        while ((c = getchar()) != _char && c != EOF)
+            ;
         printf("Por favor, presioná Enter para continuar...\n");
         c = getchar();
     }
 }
-

@@ -3,7 +3,6 @@
 
 #include "kernel_gestor.h"
 
-
 /******************* PCB *****************************/
 t_pcb* crear_proceso(char* archivo, uint32_t tamanio);
 void agregar_proceso(t_pcb* proceso);
@@ -35,5 +34,6 @@ void eliminar_io();
 
 /**************** FUNCIONES AUXILIARES **************/
 void esperar_enter();
+void esperar_char(char _char);
 
 #endif
