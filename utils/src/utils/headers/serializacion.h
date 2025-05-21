@@ -28,6 +28,7 @@ typedef enum{
 	SOLICITUD_NUEVO_PROCESO,
 	SOLICITUD_FINALIZAR_PROCESO,
 	/**CPU**/
+	SOLICITUD_CPU,
 	SOLICITAR_INSTRUCCION,
 
 	// /*************** SYSCALLS ***********************/

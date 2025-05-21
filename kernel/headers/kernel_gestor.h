@@ -10,6 +10,7 @@
 #include <commons/temporal.h>
 #include <commons/collections/list.h>
 #include <semaphore.h>
+#include <utils/headers/kernel-cpu.h>
 
 /****************** VARIABLES GLOBALES *******************/
 extern t_log* kernel_log;

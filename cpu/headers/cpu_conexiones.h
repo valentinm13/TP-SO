@@ -2,6 +2,7 @@
 #define CPU_CONEXIONES_H
 
 #include "cpu_gestor.h"
+#include "utils/headers/kernel-cpu.h"
 
 void iniciar_conexiones();
 
@@ -11,7 +12,9 @@ void* atender_dispatch(void* arg);
 void* atender_interrupt(void* arg);
 
 void conectar_a_kernel();
+void realizar_solicitud_cpu(int fd_cliente);
 
 int conectar_a_memoria();
+
 
 #endif

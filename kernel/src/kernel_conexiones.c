@@ -31,10 +31,7 @@ void atender_io(t_io* io){
         switch (cop_op){
             case FINALIZACION_IO:
                 log_debug(kernel_log,"Ha sido finalizada la IO solicita al fd: %d",io->fd);
-                uint32_t pid = recibir_finalizacion_io(io->fd);
-                if(verificar_finalizacion_io(pid,io)){
-                    finalizar_uso_io(io);
-                }
+               //uint32_t pid = recibir_finalizacion_io(io->fd);                
                 break;
             case ERROR:
                 log_error(kernel_log,"La IO[%s] con fd[%d] se ha desconectado ....",io->nombre,io->fd);
@@ -126,8 +123,9 @@ void* manejar_cliente_cpu_dispatch(void* arg) {
 void atender_cpu_dispatch(t_cpu* cpu) {
     while (1) {
         int cop_op = recibir_operacion(cpu->fd_dispatch);
-        switch (cop_op) {
-            case ERROR:
+        switch (cop_op) {                
+            
+            case ERROR:      
                 log_error(kernel_log, "Desconexión de CPU_DISPATCH [%s]", cpu->id);
                 return; 
             default:
@@ -152,6 +150,8 @@ void* manejar_cliente_cpu_interrupt(void* arg) {
     return NULL;
 }
 
+
+
 void atender_cpu_interrupt(t_cpu* cpu) {
     while (1) {
         int cop_op = recibir_operacion(cpu->fd_interrupt);
@@ -165,6 +165,11 @@ void atender_cpu_interrupt(t_cpu* cpu) {
         }
     }
 }
+
+
+
+
+
 
 bool enviar_proceso_a_memoria(t_pcb* p){
     int fd_memoria = conectar_a_memoria();

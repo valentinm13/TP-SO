@@ -63,13 +63,18 @@ void* atender_dispatch(void* arg) {
         int codigo = recibir_operacion(fd); // Libera la conexion si recibe error.
         log_debug(cpu_log,"El codigo por dispatch recibido es : %d",codigo);
         switch (codigo) {
-            case CPU_KERNEL_DISPATCH: // Ejemplo.
+            case SOLICITUD_CPU: // Ejemplo.
                 log_info(cpu_log, "Recibido CPU_KERNEL_DISPATCH por dispatch");
-                kernel_dispatch* dispatch = recibir_dispatch(fd);
-                PID = dispatch->pid;
-                PC = dispatch->pc;
-                free(dispatch);
-                ciclo_instruccion();
+              solicitud_cpu* solicitud = recibir_solicitud_cpu(fd);
+                PID = solicitud->pid;
+                PC = solicitud->pc;
+                log_info(cpu_log, "Recibido de Kernel PID: %d y PC: %d",PID,PC);
+                enviar_respuesta_ok(fd);
+                 //kernel_dispatch* dispatch = recibir_dispatch(fd);
+                // PID = dispatch->pid;
+                 // PC = dispatch->pc;
+                // free(dispatch);
+               // ciclo_instruccion();
                 break;
             case ERROR:
                 log_error(cpu_log, "Se desconectó el Kernel (dispatch) en el fd: %d ", fd);
@@ -99,6 +104,14 @@ void* atender_interrupt(void* arg) {
         }
     }
 }
+
+void realizar_solicitud_cpu(int fd_cliente){
+    solicitud_cpu* solicitud_cpu = recibir_solicitud_cpu(fd_cliente);
+    log_info(cpu_log,"## PID: <%d> -  ## PC : <%d>.",solicitud_cpu->pid,solicitud_cpu->pc);
+    usleep(solicitud_cpu->pc);    
+//    enviar_finalizacion_cpu(solicitud_cpu.pid,fd_cliente);
+}
+
 
 /**************************** CONEXION A MEMORIA **********************************/
 
