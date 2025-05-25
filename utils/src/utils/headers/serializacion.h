@@ -72,6 +72,10 @@ char *buffer_read_string(t_buffer *buffer);
 
 void liberar_conexion(int socket_cliente);
 
+void enviar_respuesta_ok(int fd_cliente);
+void enviar_respuesta_error(int fd_cliente);
+bool recibir_respuesta_ok(int fd_cliente);
+
 #endif
 
 

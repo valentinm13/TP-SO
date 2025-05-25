@@ -2,6 +2,7 @@
 #define KERNEL_CONEXIONES_H
 
 #include "syscalls.h"
+#include "utils/headers/kernel-memoria.h"
 
 void iniciar_conexiones();
 
@@ -27,6 +28,3 @@ bool enviar_proceso_a_memoria(t_pcb* p);
 bool solicitar_eliminar_memoria(t_pcb* proceso);
 
 #endif
-
-
-

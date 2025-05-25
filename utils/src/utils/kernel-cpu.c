@@ -12,7 +12,6 @@ void enviar_solicitud_cpu(uint32_t pid,uint32_t pc, int fd_cliente){
     enviar_paquete(paquete,fd_cliente);
 }
 
-
 solicitud_cpu* recibir_solicitud_cpu(int fd_cliente){
     t_buffer* buffer = recibir_buffer(fd_cliente);
     solicitud_cpu* solicitud_de_cpu = malloc(sizeof(solicitud_cpu));

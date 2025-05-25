@@ -109,8 +109,6 @@ void buffer_add_string(t_buffer *buffer, char *string) {
     buffer_add(buffer, string, length);
 }
 
-
-
 char *buffer_read_string(t_buffer *buffer) {
     // Leemos la longitud del string
     uint32_t length = buffer_read_uint32(buffer);
@@ -126,8 +124,6 @@ char *buffer_read_string(t_buffer *buffer) {
 
     return string;
 }
-
-
 
 /*******************************************************************************************************/
 /*                                                                                                     */
@@ -170,4 +166,26 @@ void enviar_paquete(t_paquete* paquete, int fd_cliente){
 
 	free(a_enviar);
     eliminar_paquete(paquete);
+}
+
+//////////////////////////
+
+void enviar_respuesta_ok(int fd_cliente){
+    op_code respuesta_ok = OK;
+    send(fd_cliente,&respuesta_ok,sizeof(op_code),0);
+}
+
+void enviar_respuesta_error(int fd_cliente){
+    op_code respuesta_error = ERROR;
+    send(fd_cliente,&respuesta_error,sizeof(op_code),0);
+    liberar_conexion(fd_cliente);
+}
+
+bool recibir_respuesta_ok(int fd_cliente){
+    op_code respuesta;
+    recv(fd_cliente,&respuesta,sizeof(op_code),MSG_WAITALL);
+    if(respuesta == OK){
+        return true;
+    }
+    return false;
 }

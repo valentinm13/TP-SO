@@ -3,6 +3,7 @@
 
 #include "cpu_gestor.h"
 #include "utils/headers/kernel-cpu.h"
+#include "utils/headers/cpu-memoria.h"
 
 void iniciar_conexiones();
 

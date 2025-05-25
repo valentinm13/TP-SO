@@ -85,8 +85,6 @@ void recibir_solicitud_de_instruccion(int fd_cliente){
     log_debug(memoria_log,"CPU pide instrucción");
     solicitud_memoria* solicitud = recibir_solicitud_memoria(fd_cliente);
     log_debug(memoria_log,"Recibida la solicitud PC %d, y PID %d", solicitud->pc, solicitud->pid);
-
-
 }
 
 void recibir_proceso (int fd_cliente) {

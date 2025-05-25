@@ -3,6 +3,8 @@
 
 #include "memoria_gestor.h"
 #include "memoria_mock.h"
+#include "utils/headers/cpu-memoria.h"
+#include "utils/headers/kernel-memoria.h"
 
 void atender_CPU(int fd_cliente);
 void atender_kernel(int fd_cliente);
@@ -13,6 +15,5 @@ op_code recibir_handshake(int fd_cliente);
 void recibir_proceso (int fd_cliente);
 void finalizar_proceso (int fd_cliente);
 void recibir_solicitud_de_instruccion(int fd_cliente);
-
 
 #endif

@@ -101,8 +101,6 @@ void desconectar_io(t_io* io){
     pthread_mutex_unlock(&mutex_ios);
 }
 
-
-
 /****************************** CPU *********************************/
 
 void* manejar_cliente_cpu_dispatch(void* arg) {
@@ -150,8 +148,6 @@ void* manejar_cliente_cpu_interrupt(void* arg) {
     return NULL;
 }
 
-
-
 void atender_cpu_interrupt(t_cpu* cpu) {
     while (1) {
         int cop_op = recibir_operacion(cpu->fd_interrupt);
@@ -165,11 +161,6 @@ void atender_cpu_interrupt(t_cpu* cpu) {
         }
     }
 }
-
-
-
-
-
 
 bool enviar_proceso_a_memoria(t_pcb* p){
     int fd_memoria = conectar_a_memoria();
