@@ -7,15 +7,15 @@
 
 void iniciar_conexiones();
 
+void conectar_a_kernel();
 bool realizar_handshake_kernel(int fd_dispatch, int fd_interrupt);
 void atender_conexiones_kernel(int fd_dispatch,int fd_interrupt);
 void* atender_dispatch(void* arg);
 void* atender_interrupt(void* arg);
 
-void conectar_a_kernel();
-void realizar_solicitud_cpu(int fd_cliente);
+void notificar_finalizacion_cpu();
 
-int conectar_a_memoria();
-
+bool conectar_a_memoria();
+t_buffer* traer_instruccion();
 
 #endif

@@ -28,7 +28,7 @@ int iniciar_servidor(char *puerto, t_log* log, char* nombre_servidor) {
         close(socket_servidor);
         exit(EXIT_FAILURE);
     }
-
+    
     if (listen(socket_servidor, SOMAXCONN) == -1) {
         log_error(log, "Error en listen");
         freeaddrinfo(servinfo);
@@ -41,8 +41,6 @@ int iniciar_servidor(char *puerto, t_log* log, char* nombre_servidor) {
     return socket_servidor;
 }
 
-
-
 int esperar_cliente(int socket_servidor, t_log* log) {
     int socket_cliente = accept(socket_servidor, NULL, NULL);
     if (socket_cliente == -1) {
@@ -53,8 +51,6 @@ int esperar_cliente(int socket_servidor, t_log* log) {
     log_debug(log, "¡Se conectó un cliente! fd:%d", socket_cliente);
     return socket_cliente;
 }
-
-
 
 void iniciar_servidor_en_hilo(char* puerto, t_log* log, char* nombre_servidor, cliente_handler_fn handler) {
     int fd_escucha = iniciar_servidor(puerto, log, nombre_servidor);
@@ -113,5 +109,3 @@ args_servidor_t* crear_args_servidor(t_log* log, int fd_escucha, cliente_handler
     args->handler = handler;
     return args;
 }
-
-

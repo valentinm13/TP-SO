@@ -30,4 +30,9 @@ typedef struct {
     t_list* instrucciones;
 } t_proceso;
 
+typedef struct {
+    uint32_t codigo;
+    t_list* parametros;
+} t_instruccion;
+
 #endif

@@ -40,9 +40,8 @@ void atender_CPU(int fd_cliente){ //Escucha hasta que recibe algo
         int cop_op = recibir_operacion(fd_cliente); // Esperando
         switch (cop_op){
             /********** ACA VAN TODAS LAS OPERACIONES PARA CPU ************/
-            case SOLICITUD_MEMORIA:
-
-                recibir_solicitud_de_instruccion(fd_cliente);
+            case SOLICITUD_INSTRUCCION:
+                atender_solicitud_de_instruccion(fd_cliente);
                 return;
                 break;
 
@@ -81,10 +80,17 @@ void atender_kernel(int fd_cliente){
     }
 }
 
-void recibir_solicitud_de_instruccion(int fd_cliente){
+void atender_solicitud_de_instruccion(int fd_cliente){
     log_debug(memoria_log,"CPU pide instrucción");
-    solicitud_memoria* solicitud = recibir_solicitud_memoria(fd_cliente);
+    solicitud_memoria* solicitud = recibir_solicitud_instruccion(fd_cliente);
     log_debug(memoria_log,"Recibida la solicitud PC %d, y PID %d", solicitud->pc, solicitud->pid);
+
+    t_instruccion* instruccion_mock = malloc(sizeof(t_instruccion));
+    instruccion_mock->codigo = 0;
+    instruccion_mock->parametros = list_create();
+
+    log_debug(memoria_log,"Enviando la instruccion codigo %d", instruccion_mock->codigo);
+    enviar_instruccion(instruccion_mock->codigo, instruccion_mock->parametros, fd_cliente);
 }
 
 void recibir_proceso (int fd_cliente) {

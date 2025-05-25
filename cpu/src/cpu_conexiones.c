@@ -2,13 +2,7 @@
 
 void iniciar_conexiones(){
     conectar_a_kernel();
-    fd_memoria = conectar_a_memoria();
-     
-    int pc = 2;
-    int pid = 1;
-    t_paquete* paquete = crear_solicitud_memoria(pid, pc);
-    
-    enviar_paquete (paquete, fd_memoria);
+    conectar_a_memoria();
     sleep(200000);// Solo para probar y no se termine el programa.
 }
 
@@ -71,16 +65,13 @@ void* atender_dispatch(void* arg) {
         switch (codigo) {
             case SOLICITUD_CPU: // Ejemplo.
                 log_info(cpu_log, "Recibido CPU_KERNEL_DISPATCH por dispatch");
-              solicitud_cpu* solicitud = recibir_solicitud_cpu(fd);
+                solicitud_cpu* solicitud = recibir_solicitud_cpu(fd);
                 PID = solicitud->pid;
                 PC = solicitud->pc;
                 log_info(cpu_log, "Recibido de Kernel PID: %d y PC: %d",PID,PC);
                 enviar_respuesta_ok(fd);
-                 //kernel_dispatch* dispatch = recibir_dispatch(fd);
-                // PID = dispatch->pid;
-                 // PC = dispatch->pc;
-                // free(dispatch);
-               // ciclo_instruccion();
+                free(solicitud);
+                ciclo_instruccion();
                 break;
             case ERROR:
                 log_error(cpu_log, "Se desconectó el Kernel (dispatch) en el fd: %d ", fd);
@@ -111,24 +102,35 @@ void* atender_interrupt(void* arg) {
     }
 }
 
-void realizar_solicitud_cpu(int fd_cliente){
-    solicitud_cpu* solicitud_cpu = recibir_solicitud_cpu(fd_cliente);
-    log_info(cpu_log,"## PID: <%d> -  ## PC : <%d>.",solicitud_cpu->pid,solicitud_cpu->pc);
-    usleep(solicitud_cpu->pc);    
-//    enviar_finalizacion_cpu(solicitud_cpu.pid,fd_cliente);
+void notificar_finalizacion_cpu(){
+    enviar_finalizacion_cpu(PID, fd_dispatch);
 }
-
 
 /**************************** CONEXION A MEMORIA **********************************/
 
 // Conexion a memoria - PERMANENTE
 
-int conectar_a_memoria(){
-    int fd= crear_conexion(IP_MEMORIA,PUERTO_MEMORIA,cpu_log);
-    if(fd>= 0){
-        if(realizar_handshake(fd,HANDSHAKE_CPU_MEMORIA,cpu_log,"Memoria")){
-            return fd;
-            }
-        }
-    return -1;
+bool conectar_a_memoria(){
+    int fd = crear_conexion(IP_MEMORIA,PUERTO_MEMORIA,cpu_log);
+    if (fd<0) {
+        log_error(cpu_log, "No se pudo conectar a memoria");
+        return false;
+    }
+    if(!realizar_handshake(fd,HANDSHAKE_CPU_MEMORIA,cpu_log,"Memoria")) {
+        log_error(cpu_log, "No se pudo realizar handshake con Memoria");
+        return false;
+    }
+
+    fd_memoria = fd;
+    return true;
+}
+
+t_buffer* traer_instruccion(){
+    enviar_solicitud_instruccion(PID, PC, fd_memoria);
+    t_buffer* result = recibir_instruccion(fd_memoria);
+
+    if(NULL == result)
+        log_error(cpu_log, "Error al intentar obtener solicitud de memoria para PID %d, PC %d",PID, PC);
+
+    return result;
 }

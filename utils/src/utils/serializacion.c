@@ -15,7 +15,6 @@ void liberar_conexion(int fd_cliente){
     }
 }
 
-
 /*******************************************************************************************************/
 /*                                                                                                     */
 /*                                       ⬤ BUFFER ⬤                                                  */
@@ -97,7 +96,6 @@ uint32_t buffer_read_uint32(t_buffer *buffer) {
     return data;
 }
 
-
 void buffer_add_string(t_buffer *buffer, char *string) {
     // Calculamos la longitud del string (incluyendo el '\0')
     uint32_t length = strlen(string) + 1;
@@ -137,6 +135,7 @@ t_paquete* crear_paquete(op_code op_code){
 	paquete->buffer = crear_buffer();
 	return paquete;
 }
+
 void eliminar_paquete(t_paquete* paquete) {
     if (paquete == NULL) return;
 

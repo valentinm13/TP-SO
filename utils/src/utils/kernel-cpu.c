@@ -1,7 +1,7 @@
 #include <utils/headers/kernel-cpu.h>
 
 t_paquete* crear_solicitud_cpu(uint32_t pid, uint32_t pc){
-    t_paquete * paquete = crear_paquete(SOLICITUD_CPU);    
+    t_paquete * paquete = crear_paquete(SOLICITUD_CPU);
     buffer_add_uint32(paquete->buffer,pid);
     buffer_add_uint32(paquete->buffer,pc);
     return paquete;
@@ -22,7 +22,7 @@ solicitud_cpu* recibir_solicitud_cpu(int fd_cliente){
     return solicitud_de_cpu;
 }
 
-/*void enviar_finalizacion_cpu(uint32_t pid,int fd_cliente){
-    t_paquete* paquete = crear_finalizacion_cpu(pid);
+void enviar_finalizacion_cpu(uint32_t pid,int fd_cliente){
+    t_paquete* paquete = crear_paquete(FINALIZACION_CPU);
     enviar_paquete(paquete,fd_cliente);
-}*/
+}

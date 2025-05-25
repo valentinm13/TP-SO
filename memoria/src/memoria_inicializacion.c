@@ -12,15 +12,13 @@ void inicializar_config_memoria(){
    RETARDO_SWAP =  config_get_int_value(memoria_config,"RETARDO_SWAP");
    DUMP_PATH = config_get_string_value(memoria_config,"DUMP_PATH");
    LOG_LEVEL = log_level_from_string(config_get_string_value(memoria_config,"LOG_LEVEL"));
-
-   MAX_MEMORIA_MOCK = 1124;
+   MAX_MEMORIA_MOCK = config_get_int_value(memoria_config,"MEMORIA_MOCK");
    MEMORIA_MOCK = list_create();
 }
 
 void inicializar_log_memoria(){
     memoria_log = iniciar_logger("memoria.log","MEMORIA",LOG_LEVEL);
 }
-
 
 void inicializacion_memoria(){
     inicializar_config_memoria();
