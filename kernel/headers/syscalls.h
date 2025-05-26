@@ -8,6 +8,7 @@
 void probar_planificar_lp(void);
 void probar_susp_ready(char* archivo,uint32_t tamanio);
 void probar_io();
+void probar_como_la_gente();
 
 // Syscalls
 void syscall_INIT_PROC(char* archivo, uint32_t tamanio);

@@ -3,12 +3,13 @@
 #include "../headers/ciclo_instruccion.h"
 
 void ciclo_instruccion(){
-    if(PID>=0) {
-        t_buffer* instruccion_serializada = fetch();
-        t_instruccion* instruccion = decode(instruccion_serializada);
-        ejecutar_instruccion(instruccion);
-        chequear_interrupcion();
-    }
+    if(!ocupado)
+        return;
+
+    t_buffer* instruccion_serializada = fetch();
+    t_instruccion* instruccion = decode(instruccion_serializada);
+    ejecutar_instruccion(instruccion);
+    chequear_interrupcion();
 }
 
 t_buffer* fetch(){
@@ -97,33 +98,38 @@ t_instruccion* decode(t_buffer* buffer){
 
 void ejecutar_instruccion(t_instruccion* instruccion) {
     log_debug(cpu_log, "Ejecutando instruccion %d", instruccion->codigo);
-    PC++;
     switch (instruccion->codigo) {
         case NOOP:
             log_debug(cpu_log, "Se ejecuta instruccion NOOP");
             free(instruccion);
+            PC++;
         break;
         case READ:
             log_debug(cpu_log, "Se ejecuta instruccion READ");
             free(instruccion);
+            PC++;
         break;
         case WRITE:
             log_debug(cpu_log, "Se ejecuta instruccion WRITE");
             free(instruccion);
+            PC++;
         break;
         case GOTO:
             log_debug(cpu_log, "Se ejecuta instruccion GOTO");
             PC = *(uint32_t*)list_get(instruccion->parametros, 0);
+            PC++;
         break;
         case IO:
             log_debug(cpu_log, "Se ejecuta instruccion IO");
             free(instruccion);
             //avisar a kernel
+            PC++;
         break;
         case INIT_PROC:
             log_debug(cpu_log, "Se ejecuta instruccion INIT_PROC");
             free(instruccion);
             //avisar a kernel
+            PC++;
         break;
         case DUMP_MEMORY:
             log_debug(cpu_log, "Se ejecuta instruccion DUMP_MEMORY");
@@ -133,8 +139,7 @@ void ejecutar_instruccion(t_instruccion* instruccion) {
             log_debug(cpu_log, "Se ejecuta instruccion EXIT");
             free(instruccion);
             notificar_finalizacion_cpu();
-            PID = -1;
-            PC = -1;
+            ocupado = false;
         break;
         default:
             log_error(cpu_log, "Instruccion desconocida");
@@ -147,7 +152,7 @@ void chequear_interrupcion(){
     log_debug(cpu_log, "Chequeando si hay interrupciones para pid %d", PID);
     bool interrupcion = false;
     if(interrupcion) {
-        
+        log_debug(cpu_log, "INTERRUPCION");
     }
     else {
         ciclo_instruccion();

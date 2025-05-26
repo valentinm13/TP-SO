@@ -4,7 +4,6 @@ void iniciar_conexiones(){
     iniciar_servidor_en_hilo(PUERTO_ESCUCHA_IO, kernel_log, "IO", manejar_cliente_io);
     iniciar_servidor_en_hilo(PUERTO_ESCUCHA_DISPATCH, kernel_log, "CPU_DISPATCH", manejar_cliente_cpu_dispatch);
     iniciar_servidor_en_hilo(PUERTO_ESCUCHA_INTERRUPT, kernel_log, "CPU_INTERRUPT", manejar_cliente_cpu_interrupt);
-
 }
 
 /**********************IO******************************/
@@ -129,7 +128,9 @@ void atender_cpu_dispatch(t_cpu* cpu) {
         switch (cop_op) {
             case FINALIZACION_CPU:
                 log_info(kernel_log, "EXIT de cpu %s", cpu->id);
+                finalizacion_cpu* finalizacion = recibir_finalizacion_cpu(cpu->fd_dispatch);
                 cpu->estado = LIBRE;
+                free(finalizacion);
                 break;
             case ERROR:
                 log_error(kernel_log, "Desconexión de CPU_DISPATCH [%s]", cpu->id);

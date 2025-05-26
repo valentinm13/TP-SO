@@ -24,6 +24,7 @@ char* identificador;
 
 uint32_t PID;
 uint32_t PC;
+bool ocupado;
 
 /************* FD - CONEXIONES *****************/
 

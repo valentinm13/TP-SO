@@ -27,4 +27,5 @@ void inicializar_log_cpu(){
 void inicializacion_cpu(){
      inicializar_config_cpu();
      inicializar_log_cpu();
+     ocupado = false;
 }

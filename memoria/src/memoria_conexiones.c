@@ -42,7 +42,6 @@ void atender_CPU(int fd_cliente){ //Escucha hasta que recibe algo
             /********** ACA VAN TODAS LAS OPERACIONES PARA CPU ************/
             case SOLICITUD_INSTRUCCION:
                 atender_solicitud_de_instruccion(fd_cliente);
-                return;
                 break;
 
             case ERROR:

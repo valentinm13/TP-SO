@@ -24,6 +24,7 @@ extern char* identificador;
 
 extern uint32_t PID;
 extern uint32_t PC;
+extern bool ocupado;
 
 extern int fd_dispatch;
 extern int fd_interrupt;

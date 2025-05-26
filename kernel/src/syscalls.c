@@ -22,6 +22,18 @@ void probar_io(){ // Para probar las la syscall io
     syscall_IO(proceso3,"MOUSE",7654404);
     syscall_IO(proceso4,"TECLADO",8484654);
 }
+
+void probar_como_la_gente(){
+    esperar_enter();
+    syscall_INIT_PROC("archivo1",100);
+    syscall_INIT_PROC("archivo2",200);
+    syscall_INIT_PROC("archivo3",100);
+    syscall_INIT_PROC("archivo4",200);
+    // syscall_IO(proceso1,"MOUSE",99999);
+    // syscall_IO(proceso2,"TECLADO",5654404);
+    // syscall_IO(proceso3,"MOUSE",7654404);
+    // syscall_IO(proceso4,"TECLADO",8484654);
+}
 /************************** INIT PROC **************************/
 
 void syscall_INIT_PROC(char* archivo, uint32_t tamanio){
