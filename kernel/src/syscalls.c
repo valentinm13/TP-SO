@@ -6,9 +6,7 @@ uint32_t memoria_disponible = 1502;
 void probar_planificar_lp(){ // Para probar las funciones del planificador
     esperar_enter();
     probar_susp_ready("archivoSUSP1",250);
-    syscall_INIT_PROC("archivo1",1500);
     syscall_INIT_PROC("archivo3",100);
-    probar_susp_ready("archivoSUSP2",1550);
     syscall_INIT_PROC("archivo3",200);
     probar_susp_ready("archivoSUSP2",100);
     
@@ -152,6 +150,10 @@ void syscall_IO(t_pcb* proceso,char* nombre_io,uint32_t tiempo) {
     //Buscar una IO libre
     t_io* io = encontrar_io_libre(lista_ios);
     if (io != NULL) {
+        pthread_mutex_lock(&mutex_cola_blocked_io);
+        bloqueado_io* bloqueado = encontrar_bloqueado_io(proceso);
+        bloqueado->estado = OCUPADO;
+        pthread_mutex_unlock(&mutex_cola_blocked_io);
         io->estado = OCUPADO;
         io->proceso_actual = proceso;
         enviar_solicitud_io(proceso->pid,tiempo,io->fd);

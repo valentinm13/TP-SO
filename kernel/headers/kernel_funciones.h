@@ -14,7 +14,8 @@ const char* estado_to_string(estado_pcb estado);
 /**********************BLOQUEADO IO************************/
 bloqueado_io* crear_bloqueado_io(t_pcb* proceso,char* nombre_io,uint32_t tiempo);
 void remover_proceso_blocked_io(t_pcb* proceso);
-void destruir_bloqueado_io(void* elem);
+void destruir_bloqueado_io(bloqueado_io* bloqueado);
+bloqueado_io* encontrar_bloqueado_io(t_pcb* proceso);
 
 /***************** PLANIFICACION *************************/
 void ordenar_cola_PMCP(t_list* lista);

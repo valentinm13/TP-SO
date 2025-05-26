@@ -90,6 +90,7 @@ const char* estado_to_string(estado_pcb estado) {
 bloqueado_io* crear_bloqueado_io(t_pcb* proceso,char* nombre_io,uint32_t tiempo){
     bloqueado_io* bloqueado_io = malloc(sizeof(bloqueado_io));
     bloqueado_io->nombre_io = string_duplicate(nombre_io);
+    bloqueado_io->estado = LIBRE;
     bloqueado_io->proceso = proceso;
     bloqueado_io->tiempo = tiempo;
     return bloqueado_io;
@@ -97,18 +98,32 @@ bloqueado_io* crear_bloqueado_io(t_pcb* proceso,char* nombre_io,uint32_t tiempo)
 
 void remover_proceso_blocked_io(t_pcb* proceso) {
     pthread_mutex_lock(&mutex_cola_blocked_io);
-    for (int i = 0; i < list_size(cola_blocked_io); i++) {
-        bloqueado_io* bloqueado = list_get(cola_blocked_io, i);
-        if (bloqueado->proceso == proceso) {
-            list_remove_and_destroy_element(cola_blocked_io, i, destruir_bloqueado_io);
-            break;
-        }
+    bloqueado_io* bloqueado_io = encontrar_bloqueado_io(proceso);
+    if (list_remove_element(cola_blocked_io, bloqueado_io)) {
+        log_trace(kernel_log, "Se encontró el bloqueado_io, %p en la cola. Se elimina", bloqueado_io);
+        destruir_bloqueado_io(bloqueado_io);
+    } else {
+        log_trace(kernel_log, "NO se encontró el bloqueado_io, %p en la cola.NO se elimina", bloqueado_io);
     }
     pthread_mutex_unlock(&mutex_cola_blocked_io);
+
 }
 
-void destruir_bloqueado_io(void* elem) {
-    bloqueado_io* bloqueado = (bloqueado_io*) elem;
+
+
+bloqueado_io* encontrar_bloqueado_io(t_pcb* proceso){
+    if (proceso != NULL){
+        for (int i = 0; i < list_size(cola_blocked_io); i++) {
+            bloqueado_io* bloqueado = list_get(cola_blocked_io, i);
+            if (bloqueado->proceso == proceso) {
+                return bloqueado;
+            }
+        }
+    }
+    return NULL;
+}
+
+void destruir_bloqueado_io(bloqueado_io* bloqueado) {
     free(bloqueado->nombre_io);  // Libera el string
     free(bloqueado);             // Libera la estructura
 }

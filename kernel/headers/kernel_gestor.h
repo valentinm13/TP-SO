@@ -111,6 +111,7 @@ typedef struct{
 typedef struct{
     t_pcb* proceso;
     char* nombre_io;
+    estado estado;
     uint32_t tiempo;
 }bloqueado_io;
 

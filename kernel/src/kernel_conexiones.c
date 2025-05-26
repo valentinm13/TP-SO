@@ -73,10 +73,13 @@ void finalizar_uso_io(t_io* io) {
 
 void buscar_proceso_bloqueado(t_io* io){
     pthread_mutex_lock(&mutex_ios);
+    pthread_mutex_lock(&mutex_cola_blocked_io);
     for (int i = 0; i < list_size(cola_blocked_io); i++) {
         bloqueado_io* bloqueado = list_get(cola_blocked_io, i);
-        log_trace(kernel_log,"Proceso [%d] y nombre %s", bloqueado->proceso->pid,bloqueado->nombre_io);
-        if (strcmp(bloqueado->nombre_io, io->nombre) == 0) {
+        log_trace(kernel_log,"BLOQUEADO_IO :%p - PROCESO: %d - NOMBRE_IO:%s ",bloqueado,bloqueado->proceso->pid,bloqueado->nombre_io);
+        if (strcmp(bloqueado->nombre_io, io->nombre) == 0  && bloqueado->estado == LIBRE) {
+            bloqueado->estado = OCUPADO;
+            pthread_mutex_unlock(&mutex_cola_blocked_io);
             io->estado = OCUPADO;
             io->proceso_actual = bloqueado->proceso;
             log_debug(kernel_log, "IO %s [%d] se ocupa. Se encontro proceso[%d] en la cola blocked io.", io->nombre,io->fd,bloqueado->proceso->pid);
@@ -85,6 +88,7 @@ void buscar_proceso_bloqueado(t_io* io){
             return;
         }
     }
+    pthread_mutex_unlock(&mutex_cola_blocked_io);
     log_debug(kernel_log, "IO %s [%d] queda libre. No se encontro ningun proceso en la cola blocked io.", io->nombre,io->fd);
     pthread_mutex_unlock(&mutex_ios);
 
