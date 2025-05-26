@@ -127,6 +127,10 @@ void atender_cpu_dispatch(t_cpu* cpu) {
     while (1) {
         int cop_op = recibir_operacion(cpu->fd_dispatch);
         switch (cop_op) {
+            case FINALIZACION_CPU:
+                log_info(kernel_log, "EXIT de cpu %s", cpu->id);
+                cpu->estado = LIBRE;
+                break;
             case ERROR:
                 log_error(kernel_log, "Desconexión de CPU_DISPATCH [%s]", cpu->id);
                 return; 

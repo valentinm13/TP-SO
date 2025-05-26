@@ -102,7 +102,7 @@ void* atender_interrupt(void* arg) {
 }
 
 void notificar_finalizacion_cpu(){
-    enviar_finalizacion_cpu(PID, fd_dispatch);
+    enviar_finalizacion_cpu(PID, PC, fd_dispatch);
 }
 
 /**************************** CONEXION A MEMORIA **********************************/

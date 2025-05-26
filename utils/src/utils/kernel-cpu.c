@@ -22,7 +22,19 @@ solicitud_cpu* recibir_solicitud_cpu(int fd_cliente){
     return solicitud_de_cpu;
 }
 
-void enviar_finalizacion_cpu(uint32_t pid,int fd_cliente){
+void enviar_finalizacion_cpu(uint32_t pid,uint32_t pc, int fd_cliente){
     t_paquete* paquete = crear_paquete(FINALIZACION_CPU);
+    buffer_add_uint32(paquete->buffer, pid);
+    buffer_add_uint32(paquete->buffer, pc);
     enviar_paquete(paquete,fd_cliente);
+}
+
+finalizacion_cpu* recibir_finalizacion_cpu(int fd_cliente){
+    t_buffer* buffer = recibir_buffer(fd_cliente);
+    finalizacion_cpu* finalizacion = malloc(sizeof(finalizacion_cpu));
+
+    finalizacion->pid = buffer_read_uint32(buffer);
+    finalizacion->pc = buffer_read_uint32(buffer);
+    eliminar_buffer(buffer);
+    return finalizacion;
 }
