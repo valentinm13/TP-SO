@@ -86,8 +86,8 @@ void atender_solicitud_de_instruccion(int fd_cliente){
     log_debug(memoria_log,"Recibida la solicitud PC %d, y PID %d", solicitud->pc, solicitud->pid);
 
     t_instruccion* instruccion_mock = malloc(sizeof(t_instruccion));
-    instruccion_mock->codigo = 0;
     instruccion_mock->parametros = list_create();
+    instruccion_mock->codigo = solicitud->pc;
 
     log_debug(memoria_log,"Enviando la instruccion codigo %d", instruccion_mock->codigo);
     enviar_instruccion(instruccion_mock->codigo, instruccion_mock->parametros, fd_cliente);

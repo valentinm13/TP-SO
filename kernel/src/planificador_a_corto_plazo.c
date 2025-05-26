@@ -21,7 +21,7 @@ void* planificador_corto_plazo(void* _) {
         enviar_proceso_a_cpu(cpu, proceso);
         pthread_mutex_unlock(&mutex_cola_ready);
     }
-} 
+}
 
 t_pcb* elegir_proceso_ready() {
     if (strcmp(ALGORITMO_PLANIFICACION, "FIFO") == 0) {
@@ -47,7 +47,7 @@ void enviar_proceso_a_cpu(t_cpu* cpu, t_pcb* proceso){ // Falta implementar el e
     cpu->proceso_actual = proceso;
     pthread_mutex_unlock(&mutex_cpus);
     enviar_solicitud_cpu(proceso->pid,proceso->pc, cpu->fd_dispatch);
-    recibir_respuesta_ok(cpu->fd_dispatch);
+    // recibir_respuesta_ok(cpu->fd_dispatch);
     cambiar_de_estado(proceso, EXEC);
     log_trace(kernel_log, "Proceso <%d> asignado a CPU [%s]", proceso->pid, cpu->id);
     // enviar a CPU por socket (por ahora omitido en esta prueba)

@@ -31,7 +31,10 @@ void atender_io(t_io* io){
         switch (cop_op){
             case FINALIZACION_IO:
                 log_debug(kernel_log,"Ha sido finalizada la IO solicita al fd: %d",io->fd);
-               //uint32_t pid = recibir_finalizacion_io(io->fd);                
+                uint32_t pid = recibir_finalizacion_io(io->fd);
+                if(verificar_finalizacion_io(pid, io)){
+                    finalizar_uso_io(io);
+                }
                 break;
             case ERROR:
                 log_error(kernel_log,"La IO[%s] con fd[%d] se ha desconectado ....",io->nombre,io->fd);
@@ -65,15 +68,17 @@ void finalizar_uso_io(t_io* io) {
 
     // Buscar en la cola de bloqueados un proceso esperando por esta IO
     buscar_proceso_bloqueado(io);
-
 }
 
 void buscar_proceso_bloqueado(t_io* io){
     pthread_mutex_lock(&mutex_ios);
-    for (int i = 0; i < list_size(cola_blocked); i++) {
-        bloqueado_io* bloqueado = list_get(cola_blocked, i);
-        log_trace(kernel_log,"Proceso [%d] y nombre %s", bloqueado->proceso->pid,bloqueado->nombre_io);
-        if (strcmp(bloqueado->nombre_io, io->nombre) == 0) {
+    pthread_mutex_lock(&mutex_cola_blocked_io);
+    for (int i = 0; i < list_size(cola_blocked_io); i++) {
+        bloqueado_io* bloqueado = list_get(cola_blocked_io, i);
+        log_trace(kernel_log,"BLOQUEADO_IO :%p - PROCESO: %d - NOMBRE_IO:%s ",bloqueado,bloqueado->proceso->pid,bloqueado->nombre_io);
+        if (strcmp(bloqueado->nombre_io, io->nombre) == 0  && bloqueado->estado == LIBRE) {
+            bloqueado->estado = OCUPADO;
+            pthread_mutex_unlock(&mutex_cola_blocked_io);
             io->estado = OCUPADO;
             io->proceso_actual = bloqueado->proceso;
             log_debug(kernel_log, "IO %s [%d] se ocupa. Se encontro proceso[%d] en la cola blocked io.", io->nombre,io->fd,bloqueado->proceso->pid);
@@ -82,9 +87,9 @@ void buscar_proceso_bloqueado(t_io* io){
             return;
         }
     }
+    pthread_mutex_unlock(&mutex_cola_blocked_io);
     log_debug(kernel_log, "IO %s [%d] queda libre. No se encontro ningun proceso en la cola blocked io.", io->nombre,io->fd);
     pthread_mutex_unlock(&mutex_ios);
-
 }
 
 void desconectar_io(t_io* io){
@@ -121,9 +126,8 @@ void* manejar_cliente_cpu_dispatch(void* arg) {
 void atender_cpu_dispatch(t_cpu* cpu) {
     while (1) {
         int cop_op = recibir_operacion(cpu->fd_dispatch);
-        switch (cop_op) {                
-            
-            case ERROR:      
+        switch (cop_op) {
+            case ERROR:
                 log_error(kernel_log, "Desconexión de CPU_DISPATCH [%s]", cpu->id);
                 return; 
             default:

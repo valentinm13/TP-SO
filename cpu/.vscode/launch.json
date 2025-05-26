@@ -6,7 +6,7 @@
       "type": "cppdbg",
       "request": "launch",
       "program": "${workspaceFolder}/bin/${workspaceFolderBasename}",
-      "args": ["CPU1"], // Aqui va el nombre del identificador.
+      "args": ["CPU2"], // Aqui va el nombre del identificador.
       "stopAtEntry": false,
       "cwd": "${workspaceFolder}",
       "environment": [],

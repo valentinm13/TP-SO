@@ -3,7 +3,7 @@
 #include "../headers/ciclo_instruccion.h"
 
 void ciclo_instruccion(){
-    if(0 != PID) {
+    if(PID>=0) {
         t_buffer* instruccion_serializada = fetch();
         t_instruccion* instruccion = decode(instruccion_serializada);
         ejecutar_instruccion(instruccion);
@@ -133,8 +133,8 @@ void ejecutar_instruccion(t_instruccion* instruccion) {
             log_debug(cpu_log, "Se ejecuta instruccion EXIT");
             free(instruccion);
             notificar_finalizacion_cpu();
-            PID = 0;
-            PC = 0;
+            PID = -1;
+            PC = -1;
         break;
         default:
             log_error(cpu_log, "Instruccion desconocida");

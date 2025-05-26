@@ -1,6 +1,5 @@
 #include "../headers/io_conexion.h"
 
-
 void iniciar_conexion(){
     int fd = crear_conexion(IP_KERNEL,PUERTO_KERNEL,io_log);
     if(fd >= 0){
@@ -12,7 +11,6 @@ void iniciar_conexion(){
         }
     }
 }
-
 
 void atender_kernel(int fd_cliente){
     while(1){
@@ -29,7 +27,6 @@ void atender_kernel(int fd_cliente){
                 break;
         }
     }
-
 }
 
 void realizar_solicitud_io(int fd_cliente){

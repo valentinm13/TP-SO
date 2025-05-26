@@ -4,9 +4,9 @@
 #include "kernel_gestor.h"
 #include "kernel_inicializacion.h"
 #include "kernel_conexiones.h"
-#include "kernel_estructuras_planificacion.h"
 #include "syscalls.h"
 #include "planificador_a_corto_plazo.h"
+#include "inicializacion_estructuras_planificacion.h"
 
 t_log* kernel_log;
 t_config* kernel_config;
@@ -34,7 +34,7 @@ t_dictionary* CPUs;
 /****************** COLAS DE ESTADO ***********************/
 t_list* cola_new;
 t_list* cola_ready;
-t_list* cola_blocked;
+t_list* cola_blocked_io;
 t_list* cola_susp_blocked;
 t_list* cola_susp_ready;
 

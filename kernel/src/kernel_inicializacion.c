@@ -22,7 +22,4 @@ void inicializar_log_kernel(){
 void inicializacion_kernel(){
      inicializar_config_kernel();
      inicializar_log_kernel();
-     CPUs = dictionary_create();
-     IOs = dictionary_create();
-     lista_PCBs = list_create();
 }

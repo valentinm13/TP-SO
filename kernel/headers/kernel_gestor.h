@@ -32,7 +32,6 @@ extern t_list* lista_PCBs;
 extern t_dictionary* IOs;
 extern t_dictionary* CPUs;
 
-
 /******************** SEMAFOROS ****************************/
 extern pthread_mutex_t mutex_cola_new;
 extern pthread_mutex_t mutex_cola_ready;
@@ -53,13 +52,12 @@ extern sem_t sem_cpus_libres;
 /****************** COLAS DE ESTADO ***********************/
 extern t_list* cola_new;
 extern t_list* cola_ready;
-extern t_list* cola_blocked;
+extern t_list* cola_blocked_io;
 extern t_list* cola_susp_blocked;
 extern t_list* cola_susp_ready;
 
 /****************** PCB ***********************/
 extern uint32_t PID_GLOBAL;
-
 typedef enum{
     NEW,
     READY,
@@ -113,9 +111,8 @@ typedef struct{
 typedef struct{
     t_pcb* proceso;
     char* nombre_io;
+    estado estado;
     uint32_t tiempo;
 }bloqueado_io;
-
-
 
 #endif

@@ -69,7 +69,6 @@ void* atender_dispatch(void* arg) {
                 PID = solicitud->pid;
                 PC = solicitud->pc;
                 log_info(cpu_log, "Recibido de Kernel PID: %d y PC: %d",PID,PC);
-                enviar_respuesta_ok(fd);
                 free(solicitud);
                 ciclo_instruccion();
                 break;
@@ -126,6 +125,7 @@ bool conectar_a_memoria(){
 }
 
 t_buffer* traer_instruccion(){
+    conectar_a_memoria();
     enviar_solicitud_instruccion(PID, PC, fd_memoria);
     t_buffer* result = recibir_instruccion(fd_memoria);
 
