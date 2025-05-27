@@ -12,36 +12,33 @@
 typedef enum{
 	OK,
 	ERROR,
-	/*************HANDSHAKE (Cliente_Servidor)*******/
+	/*************HANDSHAKE (Cliente-Servidor)*******/
 	HANDSHAKE_IO_KERNEL,
 	HANDSHAKE_CPU_KERNEL_DISPATCH,
 	HANDSHAKE_CPU_KERNEL_INTERRUPT,
 	HANDSHAKE_KERNEL_MEMORIA,
 	HANDSHAKE_CPU_MEMORIA,
 	/************* CODIGOS DE OPERACION ************/
-	/**IO**/
+	/**** Kernel - IO ****/
 	SOLICITUD_IO,
 	FINALIZACION_IO,
 	
-	/**Memoria**/
+	/**** Kernel - Memoria ****/
 	SOLICITUD_NUEVO_PROCESO,
 	SOLICITUD_FINALIZAR_PROCESO,
 
-	/**CPU**/
-	// CPU_KERNEL_DISPATCH,
-	// CPU_KERNEL_INTERRUPT,
-	
-	SOLICITUD_CPU,
-	FINALIZACION_CPU,
+	/**** CPU - Kernel ****/
+	PROCESO_A_EXEC,
 
-	SOLICITUD_INSTRUCCION,
-	INSTRUCCION,
-
-	// /*************** SYSCALLS ***********************/
+	/**** SYSCALLS - CPU - Kernel ****/
 	SYSCALL_IO,
 	SYSCALL_INIT_PROC,
 	SYSCALL_DUMP_MEMORY,
 	SYSCALL_EXIT,
+
+	/**** CPU - Memoria****/
+	SOLICITUD_INSTRUCCION,
+	INSTRUCCION,
 }op_code;
 
 typedef struct {

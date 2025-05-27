@@ -103,6 +103,22 @@ const char *estado_to_string(estado_pcb estado)
         return "DESCONOCIDO";
     }
 }
+
+t_pcb* buscar_proceso_por_PID(uint32_t pid){
+    for(int i = 0; i < list_size(lista_PCBs);i++){
+        t_pcb* proceso = list_get(lista_PCBs,i);
+        if(proceso->pid == pid) return proceso;
+    }
+    return NULL;
+}
+
+bool actualizar_pc_de_proceso(t_pcb* proceso, uint32_t pc){
+    if(proceso){
+        proceso->pc = pc;
+        return true;
+    }
+    return false;
+}
 /**********************BLOQUEADO IO************************/
 
 bloqueado_io *crear_bloqueado_io(t_pcb *proceso, char *nombre_io, uint32_t tiempo)
@@ -225,6 +241,14 @@ t_cpu *registar_cpu(char *id_cpu, int fd, bool es_dispatch)
     pthread_mutex_unlock(&mutex_cpus);
 
     return cpu;
+}
+
+void liberar_cpu(t_cpu* cpu){
+    if(cpu){
+        cpu->estado = LIBRE;
+        cpu->proceso_actual = NULL;
+        sem_post(&sem_cpus_libres);
+    }
 }
 
 /******************* IO *****************************/

@@ -63,14 +63,14 @@ void* atender_dispatch(void* arg) {
         int codigo = recibir_operacion(fd); // Libera la conexion si recibe error.
         log_debug(cpu_log,"El codigo por dispatch recibido es : %d",codigo);
         switch (codigo) {
-            case SOLICITUD_CPU: // Ejemplo.
+            case PROCESO_A_EXEC: // Ejemplo.
                 log_info(cpu_log, "Recibido CPU_KERNEL_DISPATCH por dispatch");
-                solicitud_cpu* solicitud = recibir_solicitud_cpu(fd);
-                PID = solicitud->pid;
-                PC = solicitud->pc;
+                proceso_a_ejecucion* proceso_a_ejecucion = recibir_proceso_a_ejecucion(fd);
+                PID = proceso_a_ejecucion->pid;
+                PC = proceso_a_ejecucion->pc;
                 ocupado = true;
                 log_info(cpu_log, "Recibido de Kernel PID: %d y PC: %d",PID,PC);
-                free(solicitud);
+                free(proceso_a_ejecucion);
                 ciclo_instruccion();
                 break;
             case ERROR:
@@ -102,9 +102,6 @@ void* atender_interrupt(void* arg) {
     }
 }
 
-void notificar_finalizacion_cpu(){
-    enviar_finalizacion_cpu(PID, PC, fd_dispatch);
-}
 
 /**************************** CONEXION A MEMORIA **********************************/
 

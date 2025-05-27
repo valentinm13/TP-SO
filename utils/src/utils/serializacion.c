@@ -149,16 +149,18 @@ void* serializar_paquete(t_paquete* paquete, int bytes){
 
 	memcpy(paquete_serializado + desplazamiento, &(paquete->codigo_operacion), sizeof(uint32_t));
 	desplazamiento+= sizeof(uint32_t);
-	memcpy(paquete_serializado + desplazamiento, &(paquete->buffer->size), sizeof(uint32_t));
-	desplazamiento+= sizeof(uint32_t);
-	memcpy(paquete_serializado + desplazamiento, paquete->buffer->stream, paquete->buffer->size);
-	desplazamiento+= paquete->buffer->size;
-
+	if(paquete->buffer->size > 0){
+        memcpy(paquete_serializado + desplazamiento, &(paquete->buffer->size), sizeof(uint32_t));
+	    desplazamiento+= sizeof(uint32_t);
+	    memcpy(paquete_serializado + desplazamiento, paquete->buffer->stream, paquete->buffer->size);
+	    desplazamiento+= paquete->buffer->size;
+    }
 	return paquete_serializado;
 }
 
 void enviar_paquete(t_paquete* paquete, int fd_cliente){
-	int bytes = paquete->buffer->size + 2*sizeof(uint32_t);
+    int bytes = sizeof(uint32_t); // bytes del OP-CODE
+    if(paquete->buffer->size > 0) bytes +=  sizeof(uint32_t) + paquete->buffer->size; // bytes del tamaño del buffer y bytes del contenido
 	void* a_enviar = serializar_paquete(paquete, bytes);
 
 	send(fd_cliente, a_enviar, bytes, 0);

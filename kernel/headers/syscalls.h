@@ -2,13 +2,12 @@
 #define SYSCALLS_H
 
 #include "kernel_funciones.h"
-#include "kernel_conexiones.h"
+#include "conexion_memoria.h"
 
 // Funciones para probar planificacion
 void probar_planificar_lp(void);
 void probar_susp_ready(char* archivo,uint32_t tamanio);
 void probar_io();
-void probar_como_la_gente();
 
 // Syscalls
 void syscall_INIT_PROC(char* archivo, uint32_t tamanio);
@@ -28,8 +27,6 @@ bool intentar_transicionar_a_ready(t_pcb* proceso, t_list* lista);
 void probar_transicionar_por_algoritmo(t_list* lista,t_pcb* proceso);
 void algoritmo_PMCP(t_pcb* proceso,t_list* lista);
 
-// Funciones de memoria
-bool solicitar_memoria_para_proceso(t_pcb* proceso);
 
 
 

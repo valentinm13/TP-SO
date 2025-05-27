@@ -105,7 +105,7 @@ void desconectar_io(t_io* io){
     pthread_mutex_unlock(&mutex_ios);
 }
 
-/****************************** CPU *********************************/
+/****************************** CPU - DISPATCH *********************************/
 
 void* manejar_cliente_cpu_dispatch(void* arg) {
     int fd = *(int*)arg;
@@ -126,12 +126,38 @@ void atender_cpu_dispatch(t_cpu* cpu) {
     while (1) {
         int cop_op = recibir_operacion(cpu->fd_dispatch);
         switch (cop_op) {
-            case FINALIZACION_CPU:
-                log_info(kernel_log, "EXIT de cpu %s", cpu->id);
-                finalizacion_cpu* finalizacion = recibir_finalizacion_cpu(cpu->fd_dispatch);
-                cpu->estado = LIBRE;
-                free(finalizacion);
+            case SYSCALL_EXIT:
+                log_debug(kernel_log, "SYSCALL EXIT de cpu %s", cpu->id);
+                syscall_EXIT(cpu->proceso_actual);
+                liberar_cpu(cpu);
                 break;
+
+            case SYSCALL_INIT_PROC:
+                log_debug(kernel_log, "SYSCALL INIT_PROC de cpu %s", cpu->id);
+                syscall_init_proc* syscall_init_proc = recibir_syscall_INIT_PROC(cpu->fd_dispatch);
+                actualizar_pc_de_proceso(cpu->proceso_actual,syscall_init_proc->pc); 
+                syscall_INIT_PROC(syscall_init_proc->archivo,syscall_init_proc->tamanio);
+                liberar_cpu(cpu);
+                liberar_syscall_INIT_PROC(syscall_init_proc);
+                break;
+            
+
+            case SYSCALL_IO:
+                log_debug(kernel_log, "SYSCALL IO de cpu %s", cpu->id);
+                syscall_io* syscall_io = recibir_syscall_IO(cpu->fd_dispatch);
+                actualizar_pc_de_proceso(cpu->proceso_actual,syscall_io->pc); 
+                syscall_IO(cpu->proceso_actual,syscall_io->nombre_io,syscall_io->tiempo);
+                liberar_cpu(cpu);
+                liberar_syscall_IO(syscall_io);
+                break;
+
+            case SYSCALL_DUMP_MEMORY:
+                log_debug(kernel_log, "SYSCALL DUMP MEMORY de cpu %s", cpu->id);
+                actualizar_pc_de_proceso(cpu->proceso_actual,recibir_PC(cpu->fd_dispatch));  
+                //syscall_DUMP_MEMORY();  
+                liberar_cpu(cpu);
+                break;
+
             case ERROR:
                 log_error(kernel_log, "Desconexión de CPU_DISPATCH [%s]", cpu->id);
                 return; 
@@ -171,44 +197,3 @@ void atender_cpu_interrupt(t_cpu* cpu) {
     }
 }
 
-bool enviar_proceso_a_memoria(t_pcb* p){
-    int fd_memoria = conectar_a_memoria();
-    if(fd_memoria == -1) {
-        log_error(kernel_log, "No se pudo conectar a memoria para enviar el proceso %d", p->pid);
-        return false;
-    }
-
-    t_paquete* paquete = crear_solicitud_proceso_memoria(p->pid, p->tamanio, p->path_archivo);
-    enviar_paquete(paquete, fd_memoria);
-
-    if(recibir_respuesta_ok(fd_memoria)) {
-        log_info(kernel_log, "Se pudo agregar a memoria el proceso con pid %d", p->pid);
-        liberar_conexion(fd_memoria);
-        return true;
-    }
-    else {
-        log_info(kernel_log, "No se pudo agregar a memoria el proceso con pid %d", p->pid);
-        liberar_conexion(fd_memoria);
-        return false;
-    }
-}
-
-bool solicitar_eliminar_memoria(t_pcb* proceso){
-    int fd_memoria = conectar_a_memoria();
-    if(fd_memoria == -1) {
-        log_error(kernel_log, "No se pudo conectar a memoria para finalizar el proceso %d", proceso->pid);
-        return false;
-    }
-    
-    t_paquete* paquete = crear_solicitud_finalizar_proceso_memoria(proceso->pid);
-    enviar_paquete(paquete, fd_memoria);
-    if(recibir_respuesta_ok(fd_memoria)) {
-        log_info(kernel_log, "Se pudo finalizar el proceso con pid %d", proceso->pid);
-        liberar_conexion(fd_memoria);
-        return true;
-    }
-
-    log_error(kernel_log, "No se pudo finalizar el proceso con pid %d", proceso->pid);
-    liberar_conexion(fd_memoria);
-    return false;
-}

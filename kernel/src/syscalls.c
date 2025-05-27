@@ -6,8 +6,10 @@ uint32_t memoria_disponible = 1502;
 void probar_planificar_lp(){ // Para probar las funciones del planificador
     esperar_enter();
     // probar_susp_ready("archivoSUSP1",250);
-    syscall_INIT_PROC("archivo3",100);
-    syscall_INIT_PROC("archivo3",200);
+    syscall_INIT_PROC("archivo0",2800);
+    syscall_INIT_PROC("archivo1",100);
+    syscall_INIT_PROC("archivo2",200);
+    syscall_INIT_PROC("archivo3",2600);
     // probar_susp_ready("archivoSUSP2",100);
 }
 
@@ -23,17 +25,6 @@ void probar_io(){ // Para probar las la syscall io
     syscall_IO(proceso4,"TECLADO",8484654);
 }
 
-void probar_como_la_gente(){
-    esperar_enter();
-    syscall_INIT_PROC("archivo1",100);
-    syscall_INIT_PROC("archivo2",200);
-    syscall_INIT_PROC("archivo3",100);
-    syscall_INIT_PROC("archivo4",200);
-    // syscall_IO(proceso1,"MOUSE",99999);
-    // syscall_IO(proceso2,"TECLADO",5654404);
-    // syscall_IO(proceso3,"MOUSE",7654404);
-    // syscall_IO(proceso4,"TECLADO",8484654);
-}
 /************************** INIT PROC **************************/
 
 void syscall_INIT_PROC(char* archivo, uint32_t tamanio){
@@ -95,10 +86,10 @@ void agregar_proceso_a_ready(t_pcb* proceso){
 
 /**************************** EXIT ****************************/
 
-void syscall_EXIT(t_pcb* proceso){ /// FALTA IMPLEMENTAR MEMORIA
-    if(!solicitar_eliminar_memoria(proceso))
-        log_error(kernel_log,"Error al intentar eliminar de memoria al proceso %d", proceso->pid);
+void syscall_EXIT(t_pcb* proceso){ 
     cambiar_de_estado(proceso,EXIT);
+    log_info(kernel_log, "## (<%d>) - Finaliza el proceso",proceso->pid);
+    if(!solicitar_eliminar_memoria(proceso)) log_error(kernel_log,"Error al intentar eliminar de memoria al proceso %d", proceso->pid);
     intentar_iniciar_procesos();
 }
 
@@ -106,9 +97,9 @@ void intentar_iniciar_procesos(){
     while (1) {
         t_pcb* proceso = NULL; 
         t_list* lista = NULL;
-
+        log_info(kernel_log,"Se termino un proceso, se intenta iniciar procesos.");
         // 1. Intentar obtener de SUSP_READY
-        log_trace(kernel_log,"Probando con SUSP_READY");
+        log_trace(kernel_log,"Probando iniciar procesos en SUSP_READY");
         pthread_mutex_lock(&mutex_cola_susp_ready);
 
         if (!list_is_empty(cola_susp_ready)) {
@@ -116,12 +107,13 @@ void intentar_iniciar_procesos(){
             lista = cola_susp_ready;
         } else {
             // 2. Si SUSP_READY vacía, intentar obtener de NEW
-            log_trace(kernel_log,"Probando con NEW");
+            log_trace(kernel_log,"Probando iniciar procesos en NEW");
             pthread_mutex_lock(&mutex_cola_new);
             if (!list_is_empty(cola_new)) {
                 proceso = list_get(cola_new, 0);
                 lista = cola_new;
             } else {
+                log_trace(kernel_log,"NEW Y SUSP_READY VACIAS");
                 pthread_mutex_unlock(&mutex_cola_new);
                 pthread_mutex_unlock(&mutex_cola_susp_ready);
                 break; // ambas listas vacías → salir
@@ -196,20 +188,4 @@ void agregar_proceso_a_susp_ready(t_pcb* proceso){
     list_add(cola_susp_ready, proceso);
     probar_transicionar_por_algoritmo(cola_susp_ready,proceso);
     pthread_mutex_unlock(&mutex_cola_susp_ready);
-}
-
-/********************* FUNCIONES AUXILIARES ***************************/
-
-bool solicitar_memoria_para_proceso(t_pcb* proceso){
-    pthread_mutex_lock(&mutex_memoria);
-    if (proceso->tamanio <= memoria_disponible) {
-        memoria_disponible -= proceso->tamanio;
-        pthread_mutex_unlock(&mutex_memoria);
-        log_debug(kernel_log, "Memoria asignada a PID %d. Memoria restante: %u", proceso->pid, memoria_disponible);
-        return true;
-    } else {
-        pthread_mutex_unlock(&mutex_memoria);
-        log_debug(kernel_log, "No hay memoria suficiente para PID %d. Requiere %u, disponible %u", proceso->pid, proceso->tamanio, memoria_disponible);
-        return false;
-    }
 }

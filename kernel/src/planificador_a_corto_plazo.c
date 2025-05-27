@@ -40,17 +40,15 @@ bool comparar_por_rafaga(void* a, void* b) {
     return pcb_a->rafaga_estimada < pcb_b->rafaga_estimada;
 }
 
-void enviar_proceso_a_cpu(t_cpu* cpu, t_pcb* proceso){ // Falta implementar el envio de PID Y PC a CPU.
+void enviar_proceso_a_cpu(t_cpu* cpu, t_pcb* proceso){ 
     list_remove_element(cola_ready, proceso); // remueve el puntero exacto
     pthread_mutex_lock(&mutex_cpus);
     cpu->estado = OCUPADO;
     cpu->proceso_actual = proceso;
     pthread_mutex_unlock(&mutex_cpus);
-    enviar_solicitud_cpu(proceso->pid,proceso->pc, cpu->fd_dispatch);
-    // recibir_respuesta_ok(cpu->fd_dispatch);
+    enviar_proceso_a_ejecutar(proceso->pid,proceso->pc, cpu->fd_dispatch);
     cambiar_de_estado(proceso, EXEC);
     log_trace(kernel_log, "Proceso <%d> asignado a CPU [%s]", proceso->pid, cpu->id);
-    // enviar a CPU por socket (por ahora omitido en esta prueba)
 }
 
 t_cpu* obtener_cpu_libre() {

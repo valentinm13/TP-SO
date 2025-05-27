@@ -138,7 +138,7 @@ void ejecutar_instruccion(t_instruccion* instruccion) {
         case EXIT:
             log_debug(cpu_log, "Se ejecuta instruccion EXIT");
             free(instruccion);
-            notificar_finalizacion_cpu();
+            enviar_syscall_EXIT(fd_dispatch);
             ocupado = false;
         break;
         default:

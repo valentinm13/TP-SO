@@ -1,8 +1,7 @@
 #ifndef CICLO_INSTRUCCION_H_
 #define CICLO_INSTRUCCION_H_
 
-#include "commons/collections/list.h"
-#include "utils/headers/serializacion.h"
+#include "cpu_gestor.h"
 
 typedef enum {
     NOOP,

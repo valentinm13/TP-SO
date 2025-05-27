@@ -5,12 +5,13 @@
 #include <utils/headers/servidor.h>
 #include <utils/headers/cliente.h>
 #include <utils/headers/handshake.h>
-#include <utils/headers/kernel-io.h>
 #include <commons/string.h>
 #include <commons/temporal.h>
 #include <commons/collections/list.h>
 #include <semaphore.h>
 #include <utils/headers/kernel-cpu.h>
+#include <utils/headers/kernel-io.h>
+#include <utils/headers/kernel-memoria.h>
 
 /****************** VARIABLES GLOBALES *******************/
 extern t_log* kernel_log;
@@ -38,8 +39,6 @@ extern pthread_mutex_t mutex_cola_ready;
 extern pthread_mutex_t mutex_cola_blocked_io;
 extern pthread_mutex_t mutex_cola_susp_blocked;
 extern pthread_mutex_t mutex_cola_susp_ready;
-//extern pthread_mutex_t mutex_inicio_proceso;
-//extern pthread_cond_t cond_inicio_proceso;
 extern pthread_mutex_t mutex_cpus;
 extern pthread_mutex_t mutex_ios;
 extern pthread_mutex_t mutex_pcbs;
