@@ -4,6 +4,7 @@
 #include "serializacion.h"
 #include "commons/collections/list.h"
 
+/*************** SOLICITUD MEMORIA ********************/
 typedef struct {
     uint32_t pid;
     uint32_t pc;

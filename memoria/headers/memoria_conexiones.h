@@ -11,7 +11,7 @@ void atender_kernel(int fd_cliente);
 
 void* manejar_cliente(void* arg);
 void iniciar_conexiones();
-op_code recibir_handshake(int fd_cliente);
+op_code recibir_handshake_memoria(int fd_cliente);
 void recibir_proceso (int fd_cliente);
 void finalizar_proceso (int fd_cliente);
 void atender_solicitud_de_instruccion(int fd_cliente);

@@ -17,4 +17,15 @@ void enviar_respuesta_handshake_ok(t_log* log, int fd_cliente, char* nombre_puer
 void enviar_respuesta_handshake_error(t_log* log, int fd_cliente);
 bool realizar_handshake(int fd_cliente,op_code cod_op,t_log* log, char* nombre_puerto);
 
+/**************** HANDSHAKE CPU-MEMORIA ****************/
+typedef struct {
+    uint32_t tam_pagina;
+    uint32_t cant_niveles;
+}handshake_cpu_memoria;
+
+bool realizar_handshake_cpu_memoria(int fd,char* nombre_puerto, t_log* log,uint32_t* tam_pagina,uint32_t* cant_niveles);
+handshake_cpu_memoria* recibir_handshake_cpu_memoria(int fd);
+t_paquete* crear_handshake_cpu_memoria(uint32_t tam_pagina,uint32_t cant_niveles);
+void enviar_handshake_cpu_memoria(uint32_t tam_pagina,uint32_t cant_niveles,int fd,t_log* log);
+
 #endif

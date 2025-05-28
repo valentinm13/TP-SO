@@ -24,6 +24,9 @@ extern t_log_level LOG_LEVEL;
 
 extern char* identificador;
 
+extern uint32_t tam_pagina;
+extern uint32_t cant_niveles;
+
 extern uint32_t PID;
 extern uint32_t PC;
 extern bool ocupado;

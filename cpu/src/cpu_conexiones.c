@@ -61,7 +61,6 @@ void* atender_dispatch(void* arg) {
 
     while (1) {
         int codigo = recibir_operacion(fd); // Libera la conexion si recibe error.
-        log_debug(cpu_log,"El codigo por dispatch recibido es : %d",codigo);
         switch (codigo) {
             case PROCESO_A_EXEC: // Ejemplo.
                 log_info(cpu_log, "Recibido CPU_KERNEL_DISPATCH por dispatch");
@@ -89,9 +88,6 @@ void* atender_interrupt(void* arg) {
     while (1) {
         int codigo = recibir_operacion(fd); // Libera la conexion si recibe error.
         switch (codigo) {
-            // case INTERRUPCION: // Ejemplo.
-            //     log_info(cpu_log, "Recibida interrupción");
-            //     // marcar que debe interrumpirse
             case ERROR:
                 log_error(cpu_log, "Se desconectó el Kernel (interrupt) en el fd: %d ", fd);
                 return NULL;
@@ -112,7 +108,7 @@ bool conectar_a_memoria(){
         log_error(cpu_log, "No se pudo conectar a memoria");
         return false;
     }
-    if(!realizar_handshake(fd,HANDSHAKE_CPU_MEMORIA,cpu_log,"Memoria")) {
+    if(!realizar_handshake_cpu_memoria(fd,"Memoria",cpu_log,&tam_pagina,&cant_niveles)) {
         log_error(cpu_log, "No se pudo realizar handshake con Memoria");
         return false;
     }

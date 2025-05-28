@@ -75,3 +75,39 @@ void enviar_respuesta_handshake_error(t_log* log, int fd_cliente){
     send(fd_cliente,&respuesta_error,sizeof(op_code),0);
     liberar_conexion(fd_cliente);
 }
+
+/**************** HANDSHAKE CPU-MEMORIA ****************/
+
+bool realizar_handshake_cpu_memoria(int fd,char* nombre_puerto, t_log* log,uint32_t* tam_pagina,uint32_t* cant_niveles){
+    if(realizar_handshake(fd,HANDSHAKE_CPU_MEMORIA,log,nombre_puerto)){
+        handshake_cpu_memoria* handshake_cpu_memoria = recibir_handshake_cpu_memoria(fd);
+        *tam_pagina = handshake_cpu_memoria->tam_pagina;
+        *cant_niveles = handshake_cpu_memoria->cant_niveles;
+        log_trace(log,"Se recibieron correctamente de Memoria[fd:%d] -> Tamanio de pagina:%d - Cant_Niveles:%d",fd,*tam_pagina,*cant_niveles);
+        free(handshake_cpu_memoria);
+        return true;
+    }
+    return false;
+}
+
+handshake_cpu_memoria* recibir_handshake_cpu_memoria(int fd){
+    t_buffer* buffer = recibir_buffer(fd);
+    handshake_cpu_memoria* handshake_cpu_memoria = malloc(sizeof(handshake_cpu_memoria));
+    handshake_cpu_memoria->tam_pagina = buffer_read_uint32(buffer);
+    handshake_cpu_memoria->cant_niveles = buffer_read_uint32(buffer);
+    eliminar_buffer(buffer);
+    return handshake_cpu_memoria;    
+}
+
+t_paquete* crear_handshake_cpu_memoria(uint32_t tam_pagina,uint32_t cant_niveles){
+    t_paquete * paquete = crear_paquete(OK);
+    buffer_add_uint32(paquete->buffer,tam_pagina);
+    buffer_add_uint32(paquete->buffer,cant_niveles);
+    return paquete;
+}
+
+void enviar_handshake_cpu_memoria(uint32_t tam_pagina,uint32_t cant_niveles,int fd,t_log* log){
+    t_paquete* paquete = crear_handshake_cpu_memoria(tam_pagina,cant_niveles);
+    log_debug(log,"El handshake con CPU ha sido exitoso en el fd:%d.", fd); 
+    enviar_paquete(paquete,fd);
+}
