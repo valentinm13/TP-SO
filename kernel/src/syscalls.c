@@ -6,9 +6,11 @@ uint32_t memoria_disponible = 1502;
 void probar_planificar_lp(){ // Para probar las funciones del planificador
     esperar_enter();
     // probar_susp_ready("archivoSUSP1",250);
-    syscall_INIT_PROC("archivo0",2700);
+    syscall_INIT_PROC("archivo0",200);
     syscall_INIT_PROC("archivo1",100);
     syscall_INIT_PROC("archivo2",200);
+    syscall_INIT_PROC("archivo3",200);
+    syscall_INIT_PROC("archivo4",200);
     // syscall_INIT_PROC("archivo3",2600);
     // probar_susp_ready("archivoSUSP2",100);
 }

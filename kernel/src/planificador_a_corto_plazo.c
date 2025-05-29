@@ -28,17 +28,14 @@ t_pcb* elegir_proceso_ready() {
         return list_get(cola_ready, 0);
     }
     else if (strcmp(ALGORITMO_PLANIFICACION, "SJF") == 0) {
-        list_sort(cola_ready, comparar_por_rafaga);
-        return list_get(cola_ready, 0);
+        ordenar_cola_por_rafaga(cola_ready);
+        t_pcb* proceso = list_get(cola_ready,0);
+        log_info(kernel_log,"Proceso PID:%d - Rafaga:%f",proceso->pid,proceso->rafaga_estimada);
+        return proceso;
     }
     return NULL;
 }
 
-bool comparar_por_rafaga(void* a, void* b) {
-    t_pcb* pcb_a = (t_pcb*)a;
-    t_pcb* pcb_b = (t_pcb*)b;
-    return pcb_a->rafaga_estimada < pcb_b->rafaga_estimada;
-}
 
 void enviar_proceso_a_cpu(t_cpu* cpu, t_pcb* proceso){ 
     list_remove_element(cola_ready, proceso); // remueve el puntero exacto

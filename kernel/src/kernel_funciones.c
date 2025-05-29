@@ -8,8 +8,10 @@ t_pcb *crear_proceso(char* file_name, uint32_t tamanio){
         log_error(kernel_log, "Error al asignar memoria para el proceso.");
         return NULL;
     }
+    pthread_mutex_lock(&mutex_PID_GLOBAL);
     pcb->pid = PID_GLOBAL; // usar el valor actual
-    PID_GLOBAL++;          // actualizar la variable global
+    PID_GLOBAL++; // actualizar la variable global
+    pthread_mutex_unlock(&mutex_PID_GLOBAL);        
 
     pcb->pc = 0;
     pcb->file_name = strdup(file_name);
@@ -18,7 +20,6 @@ t_pcb *crear_proceso(char* file_name, uint32_t tamanio){
     pcb->temporizador_estado_actual = temporal_create();
     pcb->metricas = inicializar_metricas_estados();
     pcb->rafaga_estimada = ESTIMACION_INICIAL;
-
     agregar_proceso(pcb);
 
     return pcb;
@@ -46,9 +47,7 @@ void actualizar_metricas_estado(t_pcb *pcb, estado_pcb nuevo_estado){
     pcb->estado_actual = nuevo_estado;// Actualizo estado actual 
     t_estado_metricas *metricas_nueva = buscar_metricas_de_estado(pcb->metricas, nuevo_estado);
     metricas_nueva->cantidad_transiciones++; // Se cuenta cuando se entra al estado
-    if(nuevo_estado != EXIT) pcb->temporizador_estado_actual = temporal_create();
-
-        
+    if(nuevo_estado != EXIT) pcb->temporizador_estado_actual = temporal_create(); 
 }
 
 t_estado_metricas* buscar_metricas_de_estado(t_dictionary* metricas,estado_pcb estado_proceso){
@@ -101,8 +100,7 @@ void cambiar_de_estado(t_pcb *proceso, estado_pcb estado){
     actualizar_metricas_estado(proceso, estado);
 }
 
-const char *estado_to_string(estado_pcb estado)
-{
+const char *estado_to_string(estado_pcb estado){
     switch (estado)
     {
     case NEW:
@@ -198,7 +196,17 @@ bool es_el_proceso_mas_chico(t_pcb *pcb, t_list *lista){
     return (pcb->pid == primero->pid);
 }
 
-double estimar_siguiente_rafaga(double rafaga_anterior, double alfa, double rafaga_real_ms) {
+void ordenar_cola_por_rafaga(t_list* lista){
+    list_sort(cola_ready, comparar_por_rafaga);
+}
+
+bool comparar_por_rafaga(void* a, void* b) {
+    t_pcb* pcb_a = (t_pcb*)a;
+    t_pcb* pcb_b = (t_pcb*)b;
+    return pcb_a->rafaga_estimada < pcb_b->rafaga_estimada;
+}
+
+double estimar_siguiente_rafaga(double rafaga_anterior, double alfa, double rafaga_real_ms){
     return alfa * rafaga_real_ms + (1 - alfa) * rafaga_anterior;
 }
 

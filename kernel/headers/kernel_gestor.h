@@ -43,6 +43,7 @@ extern pthread_mutex_t mutex_cpus;
 extern pthread_mutex_t mutex_ios;
 extern pthread_mutex_t mutex_pcbs;
 extern pthread_mutex_t mutex_conexion_kernel_memoria;
+extern pthread_mutex_t mutex_PID_GLOBAL;
 extern sem_t sem_procesos_ready;
 extern sem_t sem_cpus_libres;
 

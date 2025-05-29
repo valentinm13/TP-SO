@@ -51,6 +51,7 @@ pthread_mutex_t mutex_conexion_kernel_memoria = PTHREAD_MUTEX_INITIALIZER;
 pthread_mutex_t mutex_cpus = PTHREAD_MUTEX_INITIALIZER;
 pthread_mutex_t mutex_ios = PTHREAD_MUTEX_INITIALIZER;
 pthread_mutex_t mutex_pcbs = PTHREAD_MUTEX_INITIALIZER;
+pthread_mutex_t mutex_PID_GLOBAL = PTHREAD_MUTEX_INITIALIZER;
 sem_t sem_procesos_ready;
 sem_t sem_cpus_libres;
 

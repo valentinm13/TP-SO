@@ -30,6 +30,10 @@ bloqueado_io* encontrar_bloqueado_io(t_pcb* proceso);
 void ordenar_cola_PMCP(t_list* lista);
 bool comparar_por_tamanio(void* a, void* b);
 bool es_el_proceso_mas_chico(t_pcb* pcb, t_list* lista);
+
+void ordenar_cola_por_rafaga(t_list* lista);
+bool comparar_por_rafaga(void* a, void* b);
+
 double estimar_siguiente_rafaga(double rafaga_anterior ,double alfa, double rafaga_real_ms);
 
 /******************* CPU *****************************/
