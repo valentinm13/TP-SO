@@ -1,0 +1,97 @@
+#include "../headers/conexion_cpu.h"
+
+
+void iniciar_conexion_cpu(){
+    iniciar_servidor_en_hilo(PUERTO_ESCUCHA_DISPATCH, kernel_log, "CPU_DISPATCH", manejar_cliente_cpu_dispatch);
+    iniciar_servidor_en_hilo(PUERTO_ESCUCHA_INTERRUPT, kernel_log, "CPU_INTERRUPT", manejar_cliente_cpu_interrupt);
+}
+
+void* manejar_cliente_cpu_dispatch(void* arg) {
+    int fd = *(int*)arg;
+    free(arg);
+    log_debug(kernel_log, "Atendiendo cliente CPU_DISPATCH fd[%d]", fd);
+    char* id = recibir_handshake_id(fd, HANDSHAKE_CPU_KERNEL_DISPATCH, kernel_log,"CPU-DISPATCH");
+    if (id != NULL) {
+        t_cpu* cpu = registar_cpu(id, fd, true);
+        atender_cpu_dispatch(cpu);
+    }
+    else{
+        free(id);
+    }
+    return NULL;
+}
+
+void atender_cpu_dispatch(t_cpu* cpu) {
+    while (1) {
+        int cop_op = recibir_operacion(cpu->fd_dispatch);
+        switch (cop_op) {
+            case SYSCALL_EXIT:
+                log_debug(kernel_log, "SYSCALL EXIT de cpu %s", cpu->id);
+                syscall_EXIT(cpu->proceso_actual);
+                liberar_cpu(cpu);
+                break;
+
+            case SYSCALL_INIT_PROC:
+                log_debug(kernel_log, "SYSCALL INIT_PROC de cpu %s", cpu->id);
+                syscall_init_proc* syscall_init_proc = recibir_syscall_INIT_PROC(cpu->fd_dispatch);
+                actualizar_pc_de_proceso(cpu->proceso_actual,syscall_init_proc->pc); 
+                syscall_INIT_PROC(syscall_init_proc->archivo,syscall_init_proc->tamanio);
+                liberar_cpu(cpu);
+                liberar_syscall_INIT_PROC(syscall_init_proc);
+                break;
+            
+
+            case SYSCALL_IO:
+                log_debug(kernel_log, "SYSCALL IO de cpu %s", cpu->id);
+                syscall_io* syscall_io = recibir_syscall_IO(cpu->fd_dispatch);
+                actualizar_pc_de_proceso(cpu->proceso_actual,syscall_io->pc); 
+                syscall_IO(cpu->proceso_actual,syscall_io->nombre_io,syscall_io->tiempo);
+                liberar_cpu(cpu);
+                liberar_syscall_IO(syscall_io);
+                break;
+
+            case SYSCALL_DUMP_MEMORY:
+                log_debug(kernel_log, "SYSCALL DUMP MEMORY de cpu %s", cpu->id);
+                actualizar_pc_de_proceso(cpu->proceso_actual,recibir_PC(cpu->fd_dispatch));  
+                //syscall_DUMP_MEMORY();  
+                liberar_cpu(cpu);
+                break;
+
+            case ERROR:
+                log_error(kernel_log, "Desconexión de CPU_DISPATCH [%s]", cpu->id);
+                return; 
+            default:
+                log_warning(kernel_log, "Código desconocido por dispatch [%s]: %d",cpu->id, cop_op);
+                break;
+        }
+    }
+}
+
+void* manejar_cliente_cpu_interrupt(void* arg) {
+    int fd = *(int*)arg;
+    free(arg);
+    log_debug(kernel_log, "Atendiendo cliente CPU_INTERRUPT fd[%d]", fd);
+    char* id = recibir_handshake_id(fd, HANDSHAKE_CPU_KERNEL_INTERRUPT, kernel_log,"CPU-INTERRUPT");
+    if (id!= NULL) {
+        t_cpu* cpu = registar_cpu(id, fd, false);
+        atender_cpu_interrupt(cpu);
+    }
+    else{
+        free(id);
+    }
+    return NULL;
+}
+
+void atender_cpu_interrupt(t_cpu* cpu) {
+    while (1) {
+        int cop_op = recibir_operacion(cpu->fd_interrupt);
+        switch (cop_op) {
+            case ERROR:
+                log_error(kernel_log, "Desconexión de CPU_INTERRUPT [%s]", cpu->id);
+                return;
+            default:
+                log_warning(kernel_log, "Código desconocido por interrupt [%s]: %d",cpu->id, cop_op);
+                break;
+        }
+    }
+}

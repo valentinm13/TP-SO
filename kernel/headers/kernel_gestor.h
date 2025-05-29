@@ -67,7 +67,7 @@ typedef enum{
 typedef struct{
     uint32_t pid;
     uint32_t pc;
-    char* path_archivo;
+    char* file_name;
     uint32_t tamanio;
     t_dictionary* metricas;
     estado_pcb estado_actual;

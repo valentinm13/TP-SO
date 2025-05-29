@@ -2,8 +2,7 @@
 
 /******************* PCB *****************************/
 
-t_pcb *crear_proceso(char *archivo, uint32_t tamanio)
-{
+t_pcb *crear_proceso(char* file_name, uint32_t tamanio){
     t_pcb *pcb = malloc(sizeof(t_pcb));
     if (!pcb){
         log_error(kernel_log, "Error al asignar memoria para el proceso.");
@@ -13,7 +12,7 @@ t_pcb *crear_proceso(char *archivo, uint32_t tamanio)
     PID_GLOBAL++;          // actualizar la variable global
 
     pcb->pc = 0;
-    pcb->path_archivo = strdup(archivo);
+    pcb->file_name = strdup(file_name);
     pcb->estado_actual = NEW;
     pcb->tamanio = tamanio;
     pcb->temporizador_estado_actual = temporal_create();
@@ -25,8 +24,7 @@ t_pcb *crear_proceso(char *archivo, uint32_t tamanio)
     return pcb;
 }
 
-void agregar_proceso(t_pcb *proceso)
-{
+void agregar_proceso(t_pcb *proceso){
     pthread_mutex_lock(&mutex_pcbs);
     list_add(lista_PCBs, proceso);
     pthread_mutex_unlock(&mutex_pcbs);

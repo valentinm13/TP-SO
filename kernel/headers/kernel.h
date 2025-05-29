@@ -3,10 +3,13 @@
 
 #include "kernel_gestor.h"
 #include "kernel_inicializacion.h"
-#include "kernel_conexiones.h"
+#include "conexion_cpu.h"
+#include "conexion_io.h"
 #include "syscalls.h"
 #include "planificador_a_corto_plazo.h"
 #include "inicializacion_estructuras_planificacion.h"
+
+void iniciar_conexiones();
 
 t_log* kernel_log;
 t_config* kernel_config;

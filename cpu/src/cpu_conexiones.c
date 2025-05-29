@@ -70,6 +70,7 @@ void* atender_dispatch(void* arg) {
                 ocupado = true;
                 log_info(cpu_log, "Recibido de Kernel PID: %d y PC: %d",PID,PC);
                 free(proceso_a_ejecucion);
+                sleep(10); // Esta para probar las metricas - Quitar despues
                 ciclo_instruccion();
                 break;
             case ERROR:

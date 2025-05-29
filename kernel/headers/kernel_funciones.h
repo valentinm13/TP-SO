@@ -4,7 +4,7 @@
 #include "kernel_gestor.h"
 
 /******************* PCB *****************************/
-t_pcb* crear_proceso(char* archivo, uint32_t tamanio);
+t_pcb* crear_proceso(char* file_name, uint32_t tamanio);
 void agregar_proceso(t_pcb* proceso);
 void actualizar_metricas_estado(t_pcb* pcb, estado_pcb nuevo_estado);
 void cambiar_de_estado(t_pcb* proceso,estado_pcb estado);

@@ -35,7 +35,7 @@ void syscall_INIT_PROC(char* archivo, uint32_t tamanio){
 
 void agregar_proceso_a_new(t_pcb* proceso){
     pthread_mutex_lock(&mutex_cola_new);
-    log_debug(kernel_log, "## (<%d>) Se crea el proceso - %s - Estado: NEW", proceso->pid,proceso->path_archivo);
+    log_debug(kernel_log, "## (<%d>) Se crea el proceso - %s - Estado: NEW", proceso->pid,proceso->file_name);
     list_add(cola_new, proceso);
     pthread_mutex_lock(&mutex_cola_susp_ready);
     if(list_is_empty(cola_susp_ready)){
@@ -178,7 +178,7 @@ void probar_susp_ready(char* archivo,uint32_t tamanio){
     t_pcb* proceso = crear_proceso(archivo,tamanio);
     proceso->estado_actual = SUSP_READY;
     log_info(kernel_log, "## (<%d>) Se crea el proceso - Estado: SUSP_READY ", proceso->pid);
-    log_debug(kernel_log,"Proceso <%d> - archivo: %s", proceso->pid, proceso->path_archivo);
+    log_debug(kernel_log,"Proceso <%d> - archivo: %s", proceso->pid, proceso->file_name);
     agregar_proceso_a_susp_ready(proceso);
 }
 
