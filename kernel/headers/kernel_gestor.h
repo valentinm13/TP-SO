@@ -25,8 +25,8 @@ extern char* PUERTO_ESCUCHA_IO;
 extern char* ALGORITMO_PLANIFICACION;
 extern char* ALGORITMO_COLA_NEW;
 extern double ALFA;
-extern uint32_t ESTIMACION_INICIAL;
-extern double TIEMPO_SUSPENSION;
+extern uint64_t ESTIMACION_INICIAL;
+extern uint64_t TIEMPO_SUSPENSION;
 extern t_log_level LOG_LEVEL;
 
 extern t_list* lista_PCBs;
@@ -43,8 +43,6 @@ extern pthread_mutex_t mutex_cpus;
 extern pthread_mutex_t mutex_ios;
 extern pthread_mutex_t mutex_pcbs;
 extern pthread_mutex_t mutex_conexion_kernel_memoria;
-extern sem_t sem_planificador_listo;
-extern sem_t sem_procesos_pendientes;
 extern sem_t sem_procesos_ready;
 extern sem_t sem_cpus_libres;
 
@@ -74,7 +72,7 @@ typedef struct{
     t_dictionary* metricas;
     estado_pcb estado_actual;
     t_temporal* temporizador_estado_actual;
-    uint32_t rafaga_estimada;
+    double rafaga_estimada;
 }t_pcb;
 
 typedef struct {

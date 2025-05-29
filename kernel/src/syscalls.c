@@ -6,10 +6,10 @@ uint32_t memoria_disponible = 1502;
 void probar_planificar_lp(){ // Para probar las funciones del planificador
     esperar_enter();
     // probar_susp_ready("archivoSUSP1",250);
-    syscall_INIT_PROC("archivo0",2800);
+    syscall_INIT_PROC("archivo0",2700);
     syscall_INIT_PROC("archivo1",100);
     syscall_INIT_PROC("archivo2",200);
-    syscall_INIT_PROC("archivo3",2600);
+    // syscall_INIT_PROC("archivo3",2600);
     // probar_susp_ready("archivoSUSP2",100);
 }
 
@@ -68,7 +68,6 @@ void algoritmo_PMCP(t_pcb* proceso,t_list* lista){
 
 bool intentar_transicionar_a_ready(t_pcb* proceso, t_list* lista) {
     if (enviar_proceso_a_memoria(proceso)) {
-    // if (solicitar_memoria_para_proceso(proceso)) {
         list_remove(lista, 0); // remover de la lista correcta
         agregar_proceso_a_ready(proceso); // pasar a READY
         return true;
@@ -90,6 +89,7 @@ void syscall_EXIT(t_pcb* proceso){
     cambiar_de_estado(proceso,EXIT);
     log_info(kernel_log, "## (<%d>) - Finaliza el proceso",proceso->pid);
     if(!solicitar_eliminar_memoria(proceso)) log_error(kernel_log,"Error al intentar eliminar de memoria al proceso %d", proceso->pid);
+    log_metricas_proceso(proceso);
     intentar_iniciar_procesos();
 }
 
@@ -97,7 +97,6 @@ void intentar_iniciar_procesos(){
     while (1) {
         t_pcb* proceso = NULL; 
         t_list* lista = NULL;
-        log_info(kernel_log,"Se termino un proceso, se intenta iniciar procesos.");
         // 1. Intentar obtener de SUSP_READY
         log_trace(kernel_log,"Probando iniciar procesos en SUSP_READY");
         pthread_mutex_lock(&mutex_cola_susp_ready);

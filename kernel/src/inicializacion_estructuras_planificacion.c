@@ -2,8 +2,6 @@
 #include "../headers/kernel_funciones.h"
 
 void inicializar_estructuras_planificadores(){
-    sem_init(&sem_planificador_listo, 0, 0); // 0 = inicialmente bloqueado
-    sem_init(&sem_procesos_pendientes,0,0);
     sem_init(&sem_procesos_ready,0,0);
     sem_init(&sem_cpus_libres,0,0);
 

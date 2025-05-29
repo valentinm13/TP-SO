@@ -5,8 +5,7 @@
 t_pcb *crear_proceso(char *archivo, uint32_t tamanio)
 {
     t_pcb *pcb = malloc(sizeof(t_pcb));
-    if (!pcb)
-    {
+    if (!pcb){
         log_error(kernel_log, "Error al asignar memoria para el proceso.");
         return NULL;
     }
@@ -18,7 +17,7 @@ t_pcb *crear_proceso(char *archivo, uint32_t tamanio)
     pcb->estado_actual = NEW;
     pcb->tamanio = tamanio;
     pcb->temporizador_estado_actual = temporal_create();
-    pcb->metricas = dictionary_create();
+    pcb->metricas = inicializar_metricas_estados();
     pcb->rafaga_estimada = ESTIMACION_INICIAL;
 
     agregar_proceso(pcb);
@@ -33,50 +32,73 @@ void agregar_proceso(t_pcb *proceso)
     pthread_mutex_unlock(&mutex_pcbs);
 }
 
-void actualizar_metricas_estado(t_pcb *pcb, estado_pcb nuevo_estado)
-{ // FALTA CONTROLAR SI ES EXIT EL NUEVO ESTADO PARA NO CREAR EL TEMPORIZADOR
-    if (pcb->temporizador_estado_actual != NULL)
-    {
-        long ms = temporal_gettime(pcb->temporizador_estado_actual);
-
-        const char *estado_anterior_str = estado_to_string(pcb->estado_actual);
-
-        t_estado_metricas *metricas = dictionary_get(pcb->metricas, (char *)estado_anterior_str);
-        if (metricas == NULL)
-        {
-            metricas = malloc(sizeof(t_estado_metricas));
-            metricas->cantidad_transiciones = 0;
-            metricas->tiempo_acumulado_ms = 0;
-            dictionary_put(pcb->metricas, strdup(estado_anterior_str), metricas);
-        }
-
-        metricas->tiempo_acumulado_ms += ms;
-
+void actualizar_metricas_estado(t_pcb *pcb, estado_pcb nuevo_estado){ 
+    if (pcb->temporizador_estado_actual != NULL){ 
+        long tiempo_ms = temporal_gettime(pcb->temporizador_estado_actual);
+        t_estado_metricas *metricas = buscar_metricas_de_estado(pcb->metricas,pcb->estado_actual);
+        metricas->tiempo_acumulado_ms += tiempo_ms;
         temporal_destroy(pcb->temporizador_estado_actual);
         pcb->temporizador_estado_actual = NULL;
+
+        if(pcb->estado_actual == EXEC){
+            pcb->rafaga_estimada = estimar_siguiente_rafaga(pcb->rafaga_estimada,ALFA,tiempo_ms);
+        }
+
     }
+    pcb->estado_actual = nuevo_estado;// Actualizo estado actual 
+    t_estado_metricas *metricas_nueva = buscar_metricas_de_estado(pcb->metricas, nuevo_estado);
+    metricas_nueva->cantidad_transiciones++; // Se cuenta cuando se entra al estado
+    if(nuevo_estado != EXIT) pcb->temporizador_estado_actual = temporal_create();
 
-    // Registrar transición al nuevo estado
-    const char *nuevo_estado_str = estado_to_string(nuevo_estado);
-    t_estado_metricas *metricas_nuevo = dictionary_get(pcb->metricas, (char *)nuevo_estado_str);
-
-    if (metricas_nuevo == NULL)
-    {
-        metricas_nuevo = malloc(sizeof(t_estado_metricas));
-        metricas_nuevo->cantidad_transiciones = 0;
-        metricas_nuevo->tiempo_acumulado_ms = 0;
-        dictionary_put(pcb->metricas, strdup(nuevo_estado_str), metricas_nuevo);
-    }
-
-    metricas_nuevo->cantidad_transiciones++;
-
-    // Actualizar estado actual y reiniciar temporizador
-    pcb->estado_actual = nuevo_estado;
-    pcb->temporizador_estado_actual = temporal_create();
+        
 }
 
-void cambiar_de_estado(t_pcb *proceso, estado_pcb estado)
-{
+t_estado_metricas* buscar_metricas_de_estado(t_dictionary* metricas,estado_pcb estado_proceso){
+    const char* estado = estado_to_string(estado_proceso);
+    t_estado_metricas* metricas_nueva = dictionary_get(metricas,(char *)estado);
+    if (metricas_nueva == NULL){ // Si no existe metrica para ese estado
+        metricas_nueva = crear_nueva_metrica(metricas,estado);
+    }
+    return metricas_nueva;
+}
+
+t_estado_metricas* crear_nueva_metrica(t_dictionary* metricas,const char* estado){
+        t_estado_metricas* metricas_nueva = malloc(sizeof(t_estado_metricas));
+        metricas_nueva->cantidad_transiciones = 0;
+        metricas_nueva->tiempo_acumulado_ms = 0;
+        dictionary_put(metricas,strdup(estado),metricas_nueva);
+        return metricas_nueva;
+}
+
+t_dictionary* inicializar_metricas_estados() {
+    t_dictionary* metricas = dictionary_create();
+    for (int i = 0; i < 7; i++) crear_nueva_metrica(metricas,estado_to_string(i));
+    t_estado_metricas* metrica_estado = buscar_metricas_de_estado(metricas,NEW);
+    metrica_estado->cantidad_transiciones++;
+    return metricas;
+}
+
+void log_metricas_proceso(t_pcb* pcb) {
+    char* log_line = string_from_format("## (%d) - Métricas de estado:", pcb->pid);
+    for (int i = 0; i < 7; i++) {
+        const char* estado = estado_to_string(i);
+        t_estado_metricas* metricas = dictionary_get(pcb->metricas, (char*)estado);
+        uint32_t transiciones = metricas->cantidad_transiciones;
+        uint64_t tiempo = metricas->tiempo_acumulado_ms;
+        char* linea_estado = string_from_format(" %s (%d) (%lu),", estado, transiciones, tiempo);
+        string_append(&log_line, linea_estado);
+        free(linea_estado);
+    }
+    // Eliminar la última coma
+    if (string_ends_with(log_line, ",")) {
+        log_line[strlen(log_line) - 1] = '\0';
+    }
+    log_info(kernel_log, "%s", log_line);
+    free(log_line);
+}
+
+
+void cambiar_de_estado(t_pcb *proceso, estado_pcb estado){
     log_info(kernel_log, "## (<%d>) Pasa del estado <%s> al estado <%s>", proceso->pid, estado_to_string(proceso->estado_actual), estado_to_string(estado));
     actualizar_metricas_estado(proceso, estado);
 }
@@ -94,9 +116,9 @@ const char *estado_to_string(estado_pcb estado)
     case BLOCKED:
         return "BLOCKED";
     case SUSP_READY:
-        return "SUSP_READY";
+        return "SUSP.READY";
     case SUSP_BLOCKED:
-        return "SUSP_BLOCKED";
+        return "SUSP.BLOCKED";
     case EXIT:
         return "EXIT";
     default:
@@ -162,29 +184,29 @@ void destruir_bloqueado_io(bloqueado_io* bloqueado) {
 }
 /******************** PLANIFICACION **********************/
 
-void ordenar_cola_PMCP(t_list *lista)
-{
+void ordenar_cola_PMCP(t_list *lista){
     list_sort(lista, comparar_por_tamanio);
 }
 
-bool comparar_por_tamanio(void *a, void *b)
-{
+bool comparar_por_tamanio(void *a, void *b){
     t_pcb *pcb_a = (t_pcb *)a;
     t_pcb *pcb_b = (t_pcb *)b;
 
     return pcb_a->tamanio < pcb_b->tamanio;
 }
 
-bool es_el_proceso_mas_chico(t_pcb *pcb, t_list *lista)
-{
+bool es_el_proceso_mas_chico(t_pcb *pcb, t_list *lista){
     t_pcb *primero = list_get(lista, 0);
     return (pcb->pid == primero->pid);
 }
 
+double estimar_siguiente_rafaga(double rafaga_anterior, double alfa, double rafaga_real_ms) {
+    return alfa * rafaga_real_ms + (1 - alfa) * rafaga_anterior;
+}
+
 /******************* CPU *****************************/
 
-t_cpu *crear_cpu(char *id, int fd_dispatch, int fd_interrupt)
-{
+t_cpu *crear_cpu(char *id, int fd_dispatch, int fd_interrupt){
     t_cpu *cpu = malloc(sizeof(t_cpu));
     if (!cpu)
     {
@@ -200,8 +222,7 @@ t_cpu *crear_cpu(char *id, int fd_dispatch, int fd_interrupt)
     return cpu;
 }
 
-t_cpu *registar_cpu(char *id_cpu, int fd, bool es_dispatch)
-{
+t_cpu *registar_cpu(char *id_cpu, int fd, bool es_dispatch){
     pthread_mutex_lock(&mutex_cpus);
 
     t_cpu *cpu = dictionary_get(CPUs, id_cpu);
@@ -253,8 +274,7 @@ void liberar_cpu(t_cpu* cpu){
 
 /******************* IO *****************************/
 
-t_io *crear_io(char *nombre, int fd)
-{
+t_io *crear_io(char *nombre, int fd){
     t_io *io = malloc(sizeof(t_io));
     if (!io)
     {
@@ -269,8 +289,7 @@ t_io *crear_io(char *nombre, int fd)
     return io;
 }
 
-t_io *registrar_io(char *nombre, int fd)
-{
+t_io *registrar_io(char *nombre, int fd){
     t_io *io = crear_io(nombre, fd);
     // Obtener la lista de IOs para ese nombre
     pthread_mutex_lock(&mutex_ios);
@@ -288,26 +307,22 @@ t_io *registrar_io(char *nombre, int fd)
     return io;
 }
 
-t_io *encontrar_io_libre(t_list *lista_ios)
-{
+t_io *encontrar_io_libre(t_list *lista_ios){
     return list_find(lista_ios, io_esta_libre);
 }
 
-bool io_esta_libre(void *elem)
-{
+bool io_esta_libre(void *elem){
     t_io *io = (t_io *)elem;
     return io->estado == LIBRE;
 }
 
-void remover_io(t_io *io)
-{
+void remover_io(t_io *io){
     t_list *lista_io = dictionary_get(IOs, io->nombre);
     list_remove_element(lista_io, io);
     eliminar_io(io);
 }
 
-void eliminar_io(t_io *io)
-{
+void eliminar_io(t_io *io){
     if (io != NULL)
     {
         free(io->nombre);
@@ -317,21 +332,14 @@ void eliminar_io(t_io *io)
 
 /**************** FUNCIONES AUXILIARES **************/
 
-void esperar_enter()
-{
-    esperar_char('\n');
-}
-
-void esperar_char(char _char)
-{
+void esperar_enter(){
     int c;
     printf("Presioná Enter para continuar...\n");
     c = getchar();
-    while (c != _char)
+    while (c != '\n')
     {
         // Limpiar caracteres hasta el próximo '\n'
-        while ((c = getchar()) != _char && c != EOF)
-            ;
+        while ((c = getchar()) != '\n' && c != EOF);
         printf("Por favor, presioná Enter para continuar...\n");
         c = getchar();
     }

@@ -10,7 +10,15 @@ void actualizar_metricas_estado(t_pcb* pcb, estado_pcb nuevo_estado);
 void cambiar_de_estado(t_pcb* proceso,estado_pcb estado);
 const char* estado_to_string(estado_pcb estado);
 t_pcb* buscar_proceso_por_PID(uint32_t PID);
+//Metricas
+t_dictionary* inicializar_metricas_estados();
+void actualizar_metricas_estado(t_pcb* pcb, estado_pcb nuevo_estado);
+t_estado_metricas* buscar_metricas_de_estado(t_dictionary* metricas,estado_pcb estado_proceso);
+t_estado_metricas* crear_nueva_metrica(t_dictionary* metricas,const char* estado);
+void cambiar_de_estado(t_pcb* proceso,estado_pcb estado);
+const char* estado_to_string(estado_pcb estado);
 bool actualizar_pc_de_proceso(t_pcb* proceso, uint32_t pc);
+void log_metricas_proceso(t_pcb* pcb);
 
 /**********************BLOQUEADO IO************************/
 bloqueado_io* crear_bloqueado_io(t_pcb* proceso,char* nombre_io,uint32_t tiempo);
@@ -22,6 +30,7 @@ bloqueado_io* encontrar_bloqueado_io(t_pcb* proceso);
 void ordenar_cola_PMCP(t_list* lista);
 bool comparar_por_tamanio(void* a, void* b);
 bool es_el_proceso_mas_chico(t_pcb* pcb, t_list* lista);
+double estimar_siguiente_rafaga(double rafaga_anterior ,double alfa, double rafaga_real_ms);
 
 /******************* CPU *****************************/
 t_cpu* crear_cpu(char* id,int fd_dispatch,int fd_interrupt);
@@ -38,6 +47,5 @@ void eliminar_io();
 
 /**************** FUNCIONES AUXILIARES **************/
 void esperar_enter();
-void esperar_char(char _char);
 
 #endif
