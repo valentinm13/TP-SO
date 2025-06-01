@@ -35,20 +35,20 @@ void liberar_solicitud_nuevo_proceso(solicitud_nuevo_proceso* solicitud_nuevo_pr
 
 /***************** SOLICITUD FINALIZACION PROCESO ******************/
 
-t_paquete* crear_solicitud_finalizacion_proceso(uint32_t pid){
-    t_paquete * paquete = crear_paquete(SOLICITUD_FINALIZAR_PROCESO);
-    buffer_add_uint32(paquete->buffer, pid);
-    return paquete;
-}
-
 void enviar_solicitud_finalizacion_proceso(uint32_t pid,int fd){
-    t_paquete* paquete = crear_solicitud_finalizacion_proceso(pid);
-    enviar_paquete(paquete,fd);
+    enviar_unit32_t(pid,SOLICITUD_FINALIZAR_PROCESO,fd);
 }
 
 uint32_t recibir_solicitud_finalizacion_proceso(int fd){
-    t_buffer* buffer = recibir_buffer(fd);
-    uint32_t pid = buffer_read_uint32(buffer);
-    eliminar_buffer(buffer);
-    return pid;
+    return recibir_unit32_t(fd);
+}
+
+/*********************** MEMORY DUMP *******************************/
+
+void enviar_solicitud_memory_dump(uint32_t pid,int fd){
+    enviar_unit32_t(pid,MEMORY_DUMP,fd);
+}
+
+uint32_t recibir_solicitud_memory_dump(int fd){
+    return recibir_unit32_t(fd);
 }

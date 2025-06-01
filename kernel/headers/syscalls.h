@@ -13,6 +13,7 @@ void probar_io();
 void syscall_INIT_PROC(char* archivo, uint32_t tamanio);
 void syscall_EXIT(t_pcb* proceso);
 void syscall_IO(t_pcb* proceso,char* nombre_io, uint32_t tiempo);
+void syscall_DUMP_MEMORY(t_pcb* proceso);
 
 // Funciones para agregar a lista
 void agregar_proceso_a_new(t_pcb* proceso);

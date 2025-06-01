@@ -1,6 +1,7 @@
 #ifndef KERNEL_GESTOR_H
 #define KERNEL_GESTOR_H
 
+#include <semaphore.h>
 #include <utils/headers/configuracion.h>
 #include <utils/headers/servidor.h>
 #include <utils/headers/cliente.h>
@@ -8,7 +9,6 @@
 #include <commons/string.h>
 #include <commons/temporal.h>
 #include <commons/collections/list.h>
-#include <semaphore.h>
 #include <utils/headers/kernel-cpu.h>
 #include <utils/headers/kernel-io.h>
 #include <utils/headers/kernel-memoria.h>

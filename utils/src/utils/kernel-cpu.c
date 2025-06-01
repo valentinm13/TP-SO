@@ -8,13 +8,13 @@ t_paquete* crear_proceso_a_ejecucion(uint32_t pid, uint32_t pc){
     return paquete;
 }
 
-void enviar_proceso_a_ejecutar(uint32_t pid,uint32_t pc, int fd_cliente){
+void enviar_proceso_a_ejecutar(uint32_t pid,uint32_t pc, int fd){
     t_paquete* paquete = crear_proceso_a_ejecucion(pid,pc);
-    enviar_paquete(paquete,fd_cliente);
+    enviar_paquete(paquete,fd);
 }
 
-proceso_a_ejecucion* recibir_proceso_a_ejecucion(int fd_cliente){
-    t_buffer* buffer = recibir_buffer(fd_cliente);
+proceso_a_ejecucion* recibir_proceso_a_ejecucion(int fd){
+    t_buffer* buffer = recibir_buffer(fd);
     proceso_a_ejecucion* proceso_a_ejecucion = malloc(sizeof(proceso_a_ejecucion));
     proceso_a_ejecucion->pid = buffer_read_uint32(buffer);
     proceso_a_ejecucion->pc = buffer_read_uint32(buffer);
@@ -23,9 +23,9 @@ proceso_a_ejecucion* recibir_proceso_a_ejecucion(int fd_cliente){
 }
 
 /************************* SYSCALL EXIT ************************/
-void enviar_syscall_EXIT(int fd_cliente){
+void enviar_syscall_EXIT(int fd){
     t_paquete* paquete = crear_paquete(SYSCALL_EXIT);
-    enviar_paquete(paquete, fd_cliente);
+    enviar_paquete(paquete, fd);
 }
 
 /************************* SYSCALL INIT_PROC ************************/
@@ -37,14 +37,14 @@ t_paquete* crear_syscall_INIT_PROC(char* archivo, uint32_t tamanio, uint32_t pc)
     return paquete;
 }
 
-void enviar_syscall_INIT_PROC(char* archivo, uint32_t tamanio, uint32_t pc,int fd_cliente){
+void enviar_syscall_INIT_PROC(char* archivo, uint32_t tamanio, uint32_t pc,int fd){
     t_paquete* paquete = crear_syscall_INIT_PROC(archivo,tamanio,pc);
-    enviar_paquete(paquete,fd_cliente);
+    enviar_paquete(paquete,fd);
 
 }
 
-syscall_init_proc* recibir_syscall_INIT_PROC(int fd_cliente){
-    t_buffer* buffer = recibir_buffer(fd_cliente);
+syscall_init_proc* recibir_syscall_INIT_PROC(int fd){
+    t_buffer* buffer = recibir_buffer(fd);
     syscall_init_proc* syscall_init_proc= malloc(sizeof(syscall_init_proc));
     syscall_init_proc->archivo = buffer_read_string(buffer);
     syscall_init_proc->tamanio = buffer_read_uint32(buffer);
@@ -69,13 +69,13 @@ t_paquete* crear_syscall_IO(char* nombre_io,uint32_t tiempo,uint32_t pc){
     return paquete;
 }
 
-void enviar_syscall_IO(char* nombre_io,uint32_t tiempo,uint32_t pc,int fd_cliente){
+void enviar_syscall_IO(char* nombre_io,uint32_t tiempo,uint32_t pc,int fd){
     t_paquete* paquete = crear_syscall_IO(nombre_io,tiempo,pc);
-    enviar_paquete(paquete,fd_cliente);
+    enviar_paquete(paquete,fd);
 }
 
-syscall_io* recibir_syscall_IO(int fd_cliente){
-    t_buffer* buffer = recibir_buffer(fd_cliente);
+syscall_io* recibir_syscall_IO(int fd){
+    t_buffer* buffer = recibir_buffer(fd);
     syscall_io* syscall_io = malloc(sizeof(syscall_io));
     syscall_io->nombre_io = buffer_read_string(buffer);
     syscall_io->tiempo = buffer_read_uint32(buffer);
@@ -93,22 +93,12 @@ void liberar_syscall_IO(syscall_io* syscall_io){
 
 /************************* SYSCALL DUMP MEMORY************************/
 
-t_paquete* crear_syscall_DUMP_MEMORY(uint32_t pc){
-    t_paquete * paquete = crear_paquete(SYSCALL_DUMP_MEMORY);
-    buffer_add_uint32(paquete->buffer,pc);
-    return paquete;
+void enviar_syscall_DUMP_MEMORY(uint32_t pc,int fd){
+    enviar_unit32_t(pc,SYSCALL_DUMP_MEMORY,fd);
 }
 
-void enviar_syscall_DUMP_MEMORY(uint32_t pc,int fd_cliente){
-    t_paquete* paquete = crear_syscall_DUMP_MEMORY(pc);
-    enviar_paquete(paquete,fd_cliente);
-}
-
-uint32_t recibir_PC(int fd_cliente){
-    t_buffer* buffer = recibir_buffer(fd_cliente);
-    uint32_t pc = buffer_read_uint32(buffer);
-    eliminar_buffer(buffer);
-    return pc;
+uint32_t recibir_PC(int fd){
+    return recibir_unit32_t(fd);
 }
 
 /**************************** DESALOJO ******************************/

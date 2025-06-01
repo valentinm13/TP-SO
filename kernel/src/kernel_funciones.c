@@ -11,6 +11,26 @@ t_pcb *crear_proceso(char* file_name, uint32_t tamanio){
     pthread_mutex_lock(&mutex_PID_GLOBAL);
     pcb->pid = PID_GLOBAL; // usar el valor actual
     PID_GLOBAL++; // actualizar la variable global
+    switch (pcb->pid){ //
+        case 0:
+            pcb->rafaga_estimada = 100;
+            break;
+        case 1:
+            pcb->rafaga_estimada = 100;
+            break;
+        case 2:
+            pcb->rafaga_estimada = 100;
+            break;
+        case 3:
+            pcb->rafaga_estimada = 100; 
+            break;
+        case 4:
+            pcb->rafaga_estimada = 100; 
+            break;
+        default:
+            pcb->rafaga_estimada =  60;
+            break;
+    }
     pthread_mutex_unlock(&mutex_PID_GLOBAL);        
 
     pcb->pc = 0;
@@ -19,7 +39,7 @@ t_pcb *crear_proceso(char* file_name, uint32_t tamanio){
     pcb->tamanio = tamanio;
     pcb->temporizador_estado_actual = temporal_create();
     pcb->metricas = inicializar_metricas_estados();
-    pcb->rafaga_estimada = ESTIMACION_INICIAL;
+    //pcb->rafaga_estimada = ESTIMACION_INICIAL;
     agregar_proceso(pcb);
 
     return pcb;
@@ -188,7 +208,7 @@ bool comparar_por_tamanio(void *a, void *b){
     t_pcb *pcb_a = (t_pcb *)a;
     t_pcb *pcb_b = (t_pcb *)b;
 
-    return pcb_a->tamanio < pcb_b->tamanio;
+    return pcb_a->tamanio <= pcb_b->tamanio;
 }
 
 bool es_el_proceso_mas_chico(t_pcb *pcb, t_list *lista){
@@ -198,13 +218,20 @@ bool es_el_proceso_mas_chico(t_pcb *pcb, t_list *lista){
 
 void ordenar_cola_por_rafaga(t_list* lista){
     list_sort(cola_ready, comparar_por_rafaga);
+    log_info(kernel_log,"*********LISTA READY*********");
+    for(int i=0; i < list_size(cola_ready);i++){
+        t_pcb* proceso = list_get(cola_ready,i);
+        log_info(kernel_log,"Proceso<%d> - Orden<%d>",proceso->pid,i);
+    }
 }
 
 bool comparar_por_rafaga(void* a, void* b) {
     t_pcb* pcb_a = (t_pcb*)a;
     t_pcb* pcb_b = (t_pcb*)b;
-    return pcb_a->rafaga_estimada < pcb_b->rafaga_estimada;
+
+    return pcb_a->rafaga_estimada <= pcb_b->rafaga_estimada;
 }
+
 
 double estimar_siguiente_rafaga(double rafaga_anterior, double alfa, double rafaga_real_ms){
     return alfa * rafaga_real_ms + (1 - alfa) * rafaga_anterior;

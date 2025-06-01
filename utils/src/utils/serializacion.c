@@ -169,7 +169,7 @@ void enviar_paquete(t_paquete* paquete, int fd_cliente){
     eliminar_paquete(paquete);
 }
 
-//////////////////////////
+/******************** RESPUESTA ************************/
 
 void enviar_respuesta_ok(int fd_cliente){
     op_code respuesta_ok = OK;
@@ -189,4 +189,24 @@ bool recibir_respuesta_ok(int fd_cliente){
         return true;
     }
     return false;
+}
+
+/****************** ENVIO DE unit32_t ******************/
+
+t_paquete* crear_paquete_unit32_t(uint32_t valor,op_code op_code){
+    t_paquete * paquete = crear_paquete(op_code);
+    buffer_add_uint32(paquete->buffer,valor);
+    return paquete;
+}
+
+void enviar_unit32_t(uint32_t valor,op_code op_code,int fd){
+    t_paquete* paquete = crear_paquete_unit32_t(valor,op_code);
+    enviar_paquete(paquete,fd);
+}
+
+uint32_t recibir_unit32_t(int fd){
+    t_buffer* buffer = recibir_buffer(fd);
+    uint32_t pid = buffer_read_uint32(buffer);
+    eliminar_buffer(buffer);
+    return pid;
 }

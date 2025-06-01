@@ -19,8 +19,13 @@ void liberar_solicitud_nuevo_proceso(solicitud_nuevo_proceso* solicitud_nuevo_pr
 
 /***************** SOLICITUD FINALIZACION PROCESO ******************/
 
-t_paquete* crear_solicitud_finalizacion_proceso(uint32_t pid);
 void enviar_solicitud_finalizacion_proceso(uint32_t pid,int fd);
 uint32_t recibir_solicitud_finalizacion_proceso(int fd);
+
+
+/*********************** MEMORY DUMP *******************************/
+
+void enviar_solicitud_memory_dump(uint32_t pid,int fd);
+uint32_t recibir_solicitud_memory_dump(int fd);
 
 #endif

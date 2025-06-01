@@ -7,10 +7,12 @@ void probar_planificar_lp(){ // Para probar las funciones del planificador
     esperar_enter();
     // probar_susp_ready("archivoSUSP1",250);
     syscall_INIT_PROC("archivo0",200);
+    t_pcb* proceso1 = crear_proceso("archivo1",500);
+    syscall_DUMP_MEMORY(proceso1);
     syscall_INIT_PROC("archivo1",100);
     syscall_INIT_PROC("archivo2",200);
-    syscall_INIT_PROC("archivo3",200);
-    syscall_INIT_PROC("archivo4",200);
+    // syscall_INIT_PROC("archivo3",200);
+    // syscall_INIT_PROC("archivo4",200);
     // syscall_INIT_PROC("archivo3",2600);
     // probar_susp_ready("archivoSUSP2",100);
 }
@@ -189,4 +191,17 @@ void agregar_proceso_a_susp_ready(t_pcb* proceso){
     list_add(cola_susp_ready, proceso);
     probar_transicionar_por_algoritmo(cola_susp_ready,proceso);
     pthread_mutex_unlock(&mutex_cola_susp_ready);
+}
+
+
+/**************************** SYSCALL DUMP MEMORY ************************/
+
+void syscall_DUMP_MEMORY(t_pcb* proceso){
+    cambiar_de_estado(proceso,BLOCKED);
+    if(enviar_memory_dump(proceso)){
+        agregar_proceso_a_ready(proceso);
+    }
+    else{
+        syscall_EXIT(proceso); // Posiblemente por una desconexion
+    }
 }

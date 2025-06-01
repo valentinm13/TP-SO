@@ -12,6 +12,24 @@ int conectar_a_memoria(){
     return -1; 
 }
 
+
+bool enviar_memory_dump(t_pcb* proceso){
+    int fd_memoria = conectar_a_memoria();
+    if(fd_memoria == -1) {
+        log_error(kernel_log, "No se pudo conectar a memoria para solicitar Memory-DUMP del proceso %d", proceso->pid);
+        return false;
+    }
+    enviar_solicitud_memory_dump(proceso->pid,fd_memoria);
+    if(recibir_respuesta_ok(fd_memoria)) {
+        log_info(kernel_log, "Se hace DUMP del proceso con pid %d", proceso->pid);
+        liberar_conexion(fd_memoria);
+        return true;
+    }
+    log_info(kernel_log, "No se pudo hacer DUMP del proceso con pid %d", proceso->pid);
+    liberar_conexion(fd_memoria);
+    return false;
+}
+
 bool enviar_proceso_a_memoria(t_pcb* proceso){
     int fd_memoria = conectar_a_memoria();
     if(fd_memoria == -1) {

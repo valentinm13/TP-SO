@@ -23,67 +23,71 @@ void* manejar_cliente(void* arg) {
     return NULL;
 }
 
-op_code recibir_handshake_memoria(int fd_cliente){
-     op_code respuesta = recibir_operacion(fd_cliente);
+op_code recibir_handshake_memoria(int fd){
+     op_code respuesta = recibir_operacion(fd);
      if(respuesta == HANDSHAKE_CPU_MEMORIA){
-        enviar_handshake_cpu_memoria(TAM_PAGINA,CANTIDAD_NIVELES,fd_cliente,memoria_log);
+        enviar_handshake_cpu_memoria(TAM_PAGINA,CANTIDAD_NIVELES,fd,memoria_log);
         return HANDSHAKE_CPU_MEMORIA;
      }
      if(respuesta == HANDSHAKE_KERNEL_MEMORIA){
-        enviar_respuesta_handshake_ok(memoria_log,fd_cliente,"Kernel");
+        enviar_respuesta_handshake_ok(memoria_log,fd,"Kernel");
         return HANDSHAKE_KERNEL_MEMORIA;
      }
      else{
-        enviar_respuesta_handshake_error(memoria_log,fd_cliente);
+        enviar_respuesta_handshake_error(memoria_log,fd);
         return ERROR;
      }
 }
 
-void atender_CPU(int fd_cliente){ 
+void atender_CPU(int fd){ 
     while(1){
-        int cop_op = recibir_operacion(fd_cliente); 
+        int cop_op = recibir_operacion(fd); 
         switch (cop_op){
             case SOLICITUD_INSTRUCCION:
-                atender_solicitud_de_instruccion(fd_cliente);
+                atender_solicitud_de_instruccion(fd);
                 break;
 
             case ERROR:
-                log_error(memoria_log,"El cliente CPU con el fd : %d se ha desconectado ....",fd_cliente);
+                log_error(memoria_log,"El cliente CPU con el fd : %d se ha desconectado ....",fd);
                 return;
                 break;
             default:
-                log_error(memoria_log,"Operacion desconocida.Enviada por CPU en el fd: %d",fd_cliente);
+                log_error(memoria_log,"Operacion desconocida.Enviada por CPU en el fd: %d",fd);
                 break;
         }
     }
 }
 
-void atender_kernel(int fd_cliente){
+void atender_kernel(int fd){
     while(1){
-        int cop_op = recibir_operacion(fd_cliente);
+        int cop_op = recibir_operacion(fd);
         switch (cop_op){
             case SOLICITUD_NUEVO_PROCESO:
-                solicitud_nuevo_proceso* solicitud_nuevo_proceso = recibir_solicitud_nuevo_proceso(fd_cliente);
-                reservar_memoria_para_proceso(solicitud_nuevo_proceso,fd_cliente);
+                solicitud_nuevo_proceso* solicitud_nuevo_proceso = recibir_solicitud_nuevo_proceso(fd);
+                reservar_memoria_para_proceso(solicitud_nuevo_proceso,fd);
                 liberar_solicitud_nuevo_proceso(solicitud_nuevo_proceso);
                 break;
             case SOLICITUD_FINALIZAR_PROCESO:
-                liberar_memoria_proceso(recibir_solicitud_finalizacion_proceso(fd_cliente),fd_cliente);
+                liberar_memoria_proceso(recibir_solicitud_finalizacion_proceso(fd),fd);
                 break;
+            case MEMORY_DUMP: // Para prueba de memory dump
+                uint32_t pid = recibir_solicitud_memory_dump(fd);
+                log_info(memoria_log,"MEMORY DUMP recibida de pid:%d",pid);
+                enviar_respuesta_ok(fd);
             case ERROR:
-                log_error(memoria_log,"El cliente Kernel con el fd : %d se ha desconectado ....",fd_cliente);
+                log_error(memoria_log,"El cliente Kernel con el fd : %d se ha desconectado ....",fd);
                 return;
                 break;
             default:
-                log_error(memoria_log,"Operacion desconocida.Enviada por Kernel en el fd: %d",fd_cliente);
+                log_error(memoria_log,"Operacion desconocida.Enviada por Kernel en el fd: %d",fd);
                 break;
         }
     }
 }
 
-void atender_solicitud_de_instruccion(int fd_cliente){
+void atender_solicitud_de_instruccion(int fd){
     log_debug(memoria_log,"CPU pide instrucción");
-    solicitud_memoria* solicitud = recibir_solicitud_instruccion(fd_cliente);
+    solicitud_memoria* solicitud = recibir_solicitud_instruccion(fd);
     log_debug(memoria_log,"Recibida la solicitud PC %d, y PID %d", solicitud->pc, solicitud->pid);
 
     t_instruccion* instruccion_mock = malloc(sizeof(t_instruccion));
@@ -93,7 +97,7 @@ void atender_solicitud_de_instruccion(int fd_cliente){
         instruccion_mock->codigo = 7;
 
     log_debug(memoria_log,"Enviando la instruccion codigo %d", instruccion_mock->codigo);
-    enviar_instruccion(instruccion_mock->codigo, instruccion_mock->parametros, fd_cliente);
+    enviar_instruccion(instruccion_mock->codigo, instruccion_mock->parametros, fd);
 }
 
 void reservar_memoria_para_proceso(solicitud_nuevo_proceso* solicitud_nuevo_proceso, int fd) {
@@ -107,8 +111,8 @@ void reservar_memoria_para_proceso(solicitud_nuevo_proceso* solicitud_nuevo_proc
     }
 }
 
-void liberar_memoria_proceso(uint32_t pid,int fd_cliente) {
-    log_info(memoria_log,"El cliente Kernel[%d] solicita finalizar proceso[PID:%d]",fd_cliente,pid);
+void liberar_memoria_proceso(uint32_t pid,int fd) {
+    log_info(memoria_log,"El cliente Kernel[%d] solicita finalizar proceso[PID:%d]",fd,pid);
     sacar_de_memoria(pid);
-    enviar_respuesta_ok(fd_cliente);
+    enviar_respuesta_ok(fd);
 }
