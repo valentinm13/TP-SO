@@ -72,7 +72,6 @@ void buscar_proceso_bloqueado(t_io* io){
     pthread_mutex_lock(&mutex_cola_blocked_io);
     for (int i = 0; i < list_size(cola_blocked_io); i++) {
         bloqueado_io* bloqueado = list_get(cola_blocked_io, i);
-        log_trace(kernel_log,"BLOQUEADO_IO :%p - PROCESO: %d - NOMBRE_IO:%s ",bloqueado,bloqueado->proceso->pid,bloqueado->nombre_io);
         if (strcmp(bloqueado->nombre_io, io->nombre) == 0  && bloqueado->estado == LIBRE) {
             bloqueado->estado = OCUPADO;
             pthread_mutex_unlock(&mutex_cola_blocked_io);

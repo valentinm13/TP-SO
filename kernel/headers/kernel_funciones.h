@@ -2,6 +2,11 @@
 #define KERNEL_FUNCIONES_H
 
 #include "kernel_gestor.h"
+#include <time.h>
+#include <signal.h>
+#include <string.h>
+#include <stdio.h>
+
 
 /******************* PCB *****************************/
 t_pcb* crear_proceso(char* file_name, uint32_t tamanio);
@@ -42,6 +47,14 @@ t_cpu* registar_cpu(char* id_cpu, int fd, bool es_dispatch);
 void liberar_cpu(t_cpu* cpu);
 
 /******************* IO *****************************/
+typedef struct {
+    t_pcb* proceso;
+    char* nombre_io;
+    uint32_t tiempo;
+} t_syscall_io_args;
+
+t_syscall_io_args* crear_t_syscall_io_args(t_pcb* proceso,char* nombre_io, uint32_t tiempo);
+void eliminar_t_syscall_io_args(t_syscall_io_args* args);
 t_io* crear_io(char* nombre,int fd);
 t_io* registrar_io(char* nombre,int fd);
 t_io* encontrar_io_libre(t_list* lista_ios);

@@ -11,26 +11,6 @@ t_pcb *crear_proceso(char* file_name, uint32_t tamanio){
     pthread_mutex_lock(&mutex_PID_GLOBAL);
     pcb->pid = PID_GLOBAL; // usar el valor actual
     PID_GLOBAL++; // actualizar la variable global
-    switch (pcb->pid){ //
-        case 0:
-            pcb->rafaga_estimada = 100;
-            break;
-        case 1:
-            pcb->rafaga_estimada = 100;
-            break;
-        case 2:
-            pcb->rafaga_estimada = 100;
-            break;
-        case 3:
-            pcb->rafaga_estimada = 100; 
-            break;
-        case 4:
-            pcb->rafaga_estimada = 100; 
-            break;
-        default:
-            pcb->rafaga_estimada =  60;
-            break;
-    }
     pthread_mutex_unlock(&mutex_PID_GLOBAL);        
 
     pcb->pc = 0;
@@ -39,7 +19,7 @@ t_pcb *crear_proceso(char* file_name, uint32_t tamanio){
     pcb->tamanio = tamanio;
     pcb->temporizador_estado_actual = temporal_create();
     pcb->metricas = inicializar_metricas_estados();
-    //pcb->rafaga_estimada = ESTIMACION_INICIAL;
+    pcb->rafaga_estimada = ESTIMACION_INICIAL;
     agregar_proceso(pcb);
 
     return pcb;
@@ -306,6 +286,21 @@ void liberar_cpu(t_cpu* cpu){
 }
 
 /******************* IO *****************************/
+
+t_syscall_io_args* crear_t_syscall_io_args(t_pcb* proceso,char* nombre_io, uint32_t tiempo){
+    t_syscall_io_args* args = malloc(sizeof(t_syscall_io_args));
+    args->proceso = proceso;
+    args->nombre_io = strdup(nombre_io); 
+    args->tiempo = tiempo;
+    return args;
+}
+
+void eliminar_t_syscall_io_args(t_syscall_io_args* args){
+    if(args){
+        free(args->nombre_io); 
+        free(args);
+    }
+}
 
 t_io *crear_io(char *nombre, int fd){
     t_io *io = malloc(sizeof(t_io));

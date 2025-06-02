@@ -9,11 +9,24 @@ void probar_planificar_lp(void);
 void probar_susp_ready(char* archivo,uint32_t tamanio);
 void probar_io();
 
-// Syscalls
+/**************** SYSCALLS ****************/
+
+//SYSCALL INIT PROC
 void syscall_INIT_PROC(char* archivo, uint32_t tamanio);
-void syscall_EXIT(t_pcb* proceso);
+void* realizar_init_proc(void* arg);
+
+//SYSCALL IO
 void syscall_IO(t_pcb* proceso,char* nombre_io, uint32_t tiempo);
+void* syscall_IO_hilo(void* arg);
+void realizar_io(t_pcb* proceso,char* nombre_io,uint32_t tiempo);
+
+//SYSCALL EXIT
+void syscall_EXIT(t_pcb* proceso);
+void* realizar_exit(void *arg);
+
+//SYSCALL DUMP MEMORY
 void syscall_DUMP_MEMORY(t_pcb* proceso);
+void* realizar_dump_memory(void* arg);
 
 // Funciones para agregar a lista
 void agregar_proceso_a_new(t_pcb* proceso);

@@ -2,7 +2,6 @@
 #define CONEXION_CPU
 
 #include "syscalls.h"
-#include "utils/headers/kernel-memoria.h"
 
 void iniciar_conexion_cpu();
 void* manejar_cliente_cpu_dispatch(void* arg);
