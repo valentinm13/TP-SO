@@ -72,8 +72,10 @@ typedef struct{
     uint32_t tamanio;
     t_dictionary* metricas;
     estado_pcb estado_actual;
-    t_temporal* temporizador_estado_actual;
+    //struct timespec marca_tiempo_estado;
+    t_temporal* cronometro_actual;
     double rafaga_estimada;
+    pthread_mutex_t mutex_estado;
 }t_pcb;
 
 typedef struct {

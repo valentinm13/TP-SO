@@ -17,14 +17,20 @@ const char* estado_to_string(estado_pcb estado);
 t_pcb* buscar_proceso_por_PID(uint32_t PID);
 //Metricas
 t_dictionary* inicializar_metricas_estados();
+void cambiar_de_estado(t_pcb* proceso,estado_pcb estado);
 void actualizar_metricas_estado(t_pcb* pcb, estado_pcb nuevo_estado);
 t_estado_metricas* buscar_metricas_de_estado(t_dictionary* metricas,estado_pcb estado_proceso);
 t_estado_metricas* crear_nueva_metrica(t_dictionary* metricas,const char* estado);
-void cambiar_de_estado(t_pcb* proceso,estado_pcb estado);
 const char* estado_to_string(estado_pcb estado);
 bool actualizar_pc_de_proceso(t_pcb* proceso, uint32_t pc);
 void log_metricas_proceso(t_pcb* pcb);
-
+//Suspension
+typedef struct{
+    t_pcb* proceso;
+    timer_t timer_id;
+}t_timer_suspension;
+void iniciar_timer_suspension(t_pcb* proceso, uint64_t tiempo_suspension_ms);
+void handler_timer_suspension(union sigval val);
 /**********************BLOQUEADO IO************************/
 bloqueado_io* crear_bloqueado_io(t_pcb* proceso,char* nombre_io,uint32_t tiempo);
 void remover_proceso_blocked_io(t_pcb* proceso);

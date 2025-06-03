@@ -23,10 +23,11 @@ void probar_io(){ // Para probar las la syscall io
     t_pcb* proceso2 = crear_proceso("archivo1",500);
     t_pcb* proceso3 = crear_proceso("archivo1",500);
     t_pcb* proceso4 = crear_proceso("archivo1",500);
-    syscall_IO(proceso1,"MOUSE",99999);
-    syscall_IO(proceso2,"TECLADO",5654404);
-    syscall_IO(proceso3,"MOUSE",7654404);
-    syscall_IO(proceso4,"TECLADO",8484654);
+    //syscall_IO(proceso1,"MOUSE",99999);
+    syscall_IO(proceso1,"IMPRESORA",5010000);
+    syscall_IO(proceso2,"TECLADO",5009999);
+    syscall_IO(proceso3,"MOUSE",5001999);
+    syscall_IO(proceso4,"MONITOR",5000000);
 }
 
 /************************** INIT PROC **************************/

@@ -17,9 +17,11 @@ t_pcb *crear_proceso(char* file_name, uint32_t tamanio){
     pcb->file_name = strdup(file_name);
     pcb->estado_actual = NEW;
     pcb->tamanio = tamanio;
-    pcb->temporizador_estado_actual = temporal_create();
+    pcb->cronometro_actual = temporal_create();
+    //clock_gettime(CLOCK_MONOTONIC, &pcb->marca_tiempo_estado);
     pcb->metricas = inicializar_metricas_estados();
     pcb->rafaga_estimada = ESTIMACION_INICIAL;
+    pthread_mutex_init(&pcb->mutex_estado, NULL);
     agregar_proceso(pcb);
 
     return pcb;
@@ -31,24 +33,174 @@ void agregar_proceso(t_pcb *proceso){
     pthread_mutex_unlock(&mutex_pcbs);
 }
 
-void actualizar_metricas_estado(t_pcb *pcb, estado_pcb nuevo_estado){ 
-    if (pcb->temporizador_estado_actual != NULL){ 
-        long tiempo_ms = temporal_gettime(pcb->temporizador_estado_actual);
-        t_estado_metricas *metricas = buscar_metricas_de_estado(pcb->metricas,pcb->estado_actual);
-        metricas->tiempo_acumulado_ms += tiempo_ms;
-        temporal_destroy(pcb->temporizador_estado_actual);
-        pcb->temporizador_estado_actual = NULL;
+/*********************** METRICAS ***********************/
 
-        if(pcb->estado_actual == EXEC){
-            pcb->rafaga_estimada = estimar_siguiente_rafaga(pcb->rafaga_estimada,ALFA,tiempo_ms);
+void cambiar_de_estado(t_pcb *proceso, estado_pcb estado){
+    pthread_mutex_lock(&proceso->mutex_estado);
+    actualizar_metricas_estado(proceso, estado);
+    pthread_mutex_unlock(&proceso->mutex_estado);
+}
+
+void actualizar_metricas_estado(t_pcb *proceso, estado_pcb nuevo_estado){
+    log_info(kernel_log, "## (<%d>) Pasa del estado <%s> al estado <%s>", proceso->pid, estado_to_string(proceso->estado_actual), estado_to_string(nuevo_estado));  
+    if (proceso->cronometro_actual != NULL){ 
+        long tiempo_ms = temporal_gettime(proceso->cronometro_actual);
+        t_estado_metricas *metricas = buscar_metricas_de_estado(proceso->metricas,proceso->estado_actual);
+        metricas->tiempo_acumulado_ms += tiempo_ms;
+        temporal_destroy(proceso->cronometro_actual);
+        proceso->cronometro_actual = NULL;
+
+        if(proceso->estado_actual == EXEC){
+            proceso->rafaga_estimada = estimar_siguiente_rafaga(proceso->rafaga_estimada,ALFA,tiempo_ms);
         }
 
     }
-    pcb->estado_actual = nuevo_estado;// Actualizo estado actual 
-    t_estado_metricas *metricas_nueva = buscar_metricas_de_estado(pcb->metricas, nuevo_estado);
+    proceso->estado_actual = nuevo_estado;// Actualizo estado actual 
+    t_estado_metricas *metricas_nueva = buscar_metricas_de_estado(proceso->metricas, nuevo_estado);
     metricas_nueva->cantidad_transiciones++; // Se cuenta cuando se entra al estado
-    if(nuevo_estado != EXIT) pcb->temporizador_estado_actual = temporal_create(); 
+    if(nuevo_estado != EXIT && nuevo_estado != BLOCKED) proceso->cronometro_actual = temporal_create(); 
+    if(nuevo_estado == BLOCKED) iniciar_timer_suspension(proceso, TIEMPO_SUSPENSION);
+    if(nuevo_estado == READY) log_metricas_proceso(proceso);
+    
 }
+
+
+void iniciar_timer_suspension(t_pcb* proceso, uint64_t tiempo_suspension_ms) {
+    struct sigevent sev;
+    struct itimerspec its;
+    timer_t timer_id;
+
+    t_timer_suspension* timer_suspension = malloc(sizeof(t_timer_suspension));
+    if (!timer_suspension) {
+        log_error(kernel_log, "No hay memoria para timer_suspension");
+        return;
+    }
+    timer_suspension->proceso = proceso;
+
+    sev.sigev_notify = SIGEV_THREAD;
+    sev.sigev_notify_function = handler_timer_suspension;
+    sev.sigev_value.sival_ptr = timer_suspension; // paso la estructura completa
+    sev.sigev_notify_attributes = NULL;
+
+    if (timer_create(CLOCK_REALTIME, &sev, &timer_id) == -1) {
+        log_error(kernel_log, "Error al crear el timer para el proceso %d", proceso->pid);
+        free(timer_suspension);
+        return;
+    }
+    timer_suspension->timer_id = timer_id;
+
+    its.it_value.tv_sec = tiempo_suspension_ms / 1000;
+    its.it_value.tv_nsec = (tiempo_suspension_ms % 1000) * 1000000;
+    its.it_interval.tv_sec = 0;      // No es periódico
+    its.it_interval.tv_nsec = 0;
+
+   proceso->cronometro_actual = temporal_create();
+
+    if (timer_settime(timer_id, 0, &its, NULL) == -1) {
+        log_error(kernel_log, "Error al iniciar el timer para el proceso %d", proceso->pid);
+        temporal_destroy(proceso->cronometro_actual);
+        proceso->cronometro_actual = NULL;
+        timer_delete(timer_id);
+        free(timer_suspension);
+        return;}
+
+}
+
+
+void handler_timer_suspension(union sigval val) {
+    t_timer_suspension* timer_suspension = (t_timer_suspension*) val.sival_ptr;
+    pthread_mutex_lock(&timer_suspension->proceso->mutex_estado);
+
+    timer_delete(timer_suspension->timer_id); // elimino timer para liberar recursos
+    temporal_stop(timer_suspension->proceso->cronometro_actual);
+
+    if (timer_suspension->proceso->estado_actual == BLOCKED) {
+        actualizar_metricas_estado(timer_suspension->proceso, SUSP_BLOCKED);
+    }
+    pthread_mutex_unlock(&timer_suspension->proceso->mutex_estado);
+
+    free(timer_suspension); // libero memoria de la estructura auxiliar
+}
+
+// void actualizar_metricas_estado(t_pcb *proceso, estado_pcb nuevo_estado) {
+//     log_info(kernel_log, "## (<%d>) Pasa del estado <%s> al estado <%s>", 
+//              proceso->pid, estado_to_string(proceso->estado_actual), estado_to_string(nuevo_estado));
+
+//     struct timespec ahora;
+//     clock_gettime(CLOCK_MONOTONIC, &ahora);
+
+//     if (proceso->estado_actual != EXIT) {
+//         long tiempo_ms = (ahora.tv_sec - proceso->marca_tiempo_estado.tv_sec) * 1000
+//                        + (ahora.tv_nsec - proceso->marca_tiempo_estado.tv_nsec) / 1000000;
+
+//         t_estado_metricas *metricas = buscar_metricas_de_estado(proceso->metricas, proceso->estado_actual);
+//         metricas->tiempo_acumulado_ms += tiempo_ms;
+
+//         if (proceso->estado_actual == EXEC) {
+//             proceso->rafaga_estimada = estimar_siguiente_rafaga(proceso->rafaga_estimada, ALFA, tiempo_ms);
+//         }
+//     }
+
+//     proceso->estado_actual = nuevo_estado;
+
+//     // Registrar transición
+//     t_estado_metricas *metricas_nueva = buscar_metricas_de_estado(proceso->metricas, nuevo_estado);
+//     metricas_nueva->cantidad_transiciones++;
+
+//     // Guardar nueva marca de tiempo si no es EXIT
+//     if (nuevo_estado != EXIT)
+//         clock_gettime(CLOCK_MONOTONIC, &proceso->marca_tiempo_estado);
+
+//     if (nuevo_estado == BLOCKED)
+//         iniciar_timer_suspension(proceso, TIEMPO_SUSPENSION);
+
+//     if (nuevo_estado == READY)
+//         log_metricas_proceso(proceso);
+// }
+
+// void iniciar_timer_suspension(t_pcb* proceso, uint64_t tiempo_suspension_ms) {
+//     t_timer_suspension* timer_suspension = malloc(sizeof(t_timer_suspension));
+//     timer_suspension->proceso = proceso;
+
+//     struct sigevent sev;
+//     struct itimerspec its;
+
+//     sev.sigev_notify = SIGEV_THREAD;
+//     sev.sigev_notify_function = handler_timer_suspension;
+//     sev.sigev_value.sival_ptr = timer_suspension;
+//     sev.sigev_notify_attributes = NULL;
+
+//     if (timer_create(CLOCK_REALTIME, &sev, &timer_suspension->timer_id) == -1) {
+//         log_error(kernel_log, "Error al crear el timer para el proceso %d", proceso->pid);
+//         free(timer_suspension);
+//         return;
+//     }
+
+//     its.it_value.tv_sec = tiempo_suspension_ms / 1000;
+//     its.it_value.tv_nsec = (tiempo_suspension_ms % 1000) * 1000000;
+//     its.it_interval.tv_sec = 0;
+//     its.it_interval.tv_nsec = 0;
+
+//     if (timer_settime(timer_suspension->timer_id, 0, &its, NULL) == -1) {
+//         log_error(kernel_log, "Error al iniciar el timer para el proceso %d", proceso->pid);
+//         timer_delete(timer_suspension->timer_id);
+//         free(timer_suspension);
+//     }
+// }
+
+// void handler_timer_suspension(union sigval val) {
+//     t_timer_suspension* timer_suspension = (t_timer_suspension*) val.sival_ptr;
+//     t_pcb* proceso = timer_suspension->proceso;
+
+//     pthread_mutex_lock(&proceso->mutex_estado);
+//     if (proceso->estado_actual == BLOCKED) {
+//         actualizar_metricas_estado(proceso, SUSP_BLOCKED);
+//     }
+//     pthread_mutex_unlock(&proceso->mutex_estado);
+
+//     timer_delete(timer_suspension->timer_id);
+//     free(timer_suspension);
+// }
 
 t_estado_metricas* buscar_metricas_de_estado(t_dictionary* metricas,estado_pcb estado_proceso){
     const char* estado = estado_to_string(estado_proceso);
@@ -92,12 +244,6 @@ void log_metricas_proceso(t_pcb* pcb) {
     }
     log_info(kernel_log, "%s", log_line);
     free(log_line);
-}
-
-
-void cambiar_de_estado(t_pcb *proceso, estado_pcb estado){
-    log_info(kernel_log, "## (<%d>) Pasa del estado <%s> al estado <%s>", proceso->pid, estado_to_string(proceso->estado_actual), estado_to_string(estado));
-    actualizar_metricas_estado(proceso, estado);
 }
 
 const char *estado_to_string(estado_pcb estado){
@@ -154,7 +300,6 @@ void remover_proceso_blocked_io(t_pcb *proceso)
     pthread_mutex_lock(&mutex_cola_blocked_io);
     bloqueado_io* bloqueado_io = encontrar_bloqueado_io(proceso);
     if (list_remove_element(cola_blocked_io, bloqueado_io)) {
-        log_trace(kernel_log, "Se encontró el bloqueado_io, %p en la cola. Se elimina", bloqueado_io);
         destruir_bloqueado_io(bloqueado_io);
     } else {
         log_trace(kernel_log, "NO se encontró el bloqueado_io, %p en la cola.NO se elimina", bloqueado_io);
