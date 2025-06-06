@@ -102,7 +102,7 @@ void atender_solicitud_de_instruccion(int fd){
     solicitud_memoria* solicitud = recibir_solicitud_instruccion(fd);
     log_debug(memoria_log,"Recibida la solicitud PC %d, y PID %d", solicitud->pc, solicitud->pid);
 
-    t_instruccion* instruccion_mock = malloc(sizeof(t_instruccion));
+    t_instruccion_mock* instruccion_mock = malloc(sizeof(t_instruccion_mock));
     instruccion_mock->parametros = list_create();
     instruccion_mock->codigo = 0;
     if(solicitud->pc == 2)

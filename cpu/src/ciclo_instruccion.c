@@ -133,6 +133,7 @@ void ejecutar_instruccion(t_instruccion* instruccion) {
         break;
         case DUMP_MEMORY:
             log_debug(cpu_log, "Se ejecuta instruccion DUMP_MEMORY");
+            enviar_syscall_DUMP_MEMORY()
             free(instruccion);
         break;
         case EXIT:

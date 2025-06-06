@@ -2,6 +2,7 @@
 #define MEMORIA_GESTOR_H
 
 #include <commons/collections/list.h>
+#include <commons/string.h>
 #include <utils/headers/configuracion.h>
 #include <utils/headers/servidor.h>
 #include <utils/headers/handshake.h>
@@ -19,20 +20,26 @@ extern char* PATH_SWAPFILE;
 extern uint32_t RETARDO_SWAP;
 extern t_log_level LOG_LEVEL;
 extern char* DUMP_PATH;
+extern char* PATH_INSTRUCCIONES;
 
 extern int MAX_MEMORIA_MOCK;
 extern t_list* MEMORIA_MOCK;
 
 typedef struct {
-    int pid;
-    int tamanio;
+    uint32_t pid;
+    uint32_t tamanio;
     char* archivo;
+    t_list* instrucciones_mock;
     t_list* instrucciones;
 } t_proceso;
 
 typedef struct {
-    uint32_t codigo;
-    t_list* parametros;
+    int codigo;  
+    t_list* parametros; 
+} t_instruccion_mock;
+typedef struct {
+    char* codigo;  
+    char** parametros; 
 } t_instruccion;
 
 #endif

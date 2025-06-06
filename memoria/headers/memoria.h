@@ -5,6 +5,7 @@
 #include "memoria_inicializacion.h"
 #include "memoria_conexiones.h"
 #include "memoria_mock.h"
+#include "parser_archivo.h"
 
 t_log* memoria_log;
 t_config* memoria_config;
@@ -19,6 +20,7 @@ char* PATH_SWAPFILE;
 uint32_t RETARDO_SWAP;
 t_log_level LOG_LEVEL;
 char* DUMP_PATH;
+char* PATH_INSTRUCCIONES;
 
 int MAX_MEMORIA_MOCK;
 t_list* MEMORIA_MOCK;

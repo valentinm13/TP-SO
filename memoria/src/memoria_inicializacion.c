@@ -14,6 +14,7 @@ void inicializar_config_memoria(){
    LOG_LEVEL = log_level_from_string(config_get_string_value(memoria_config,"LOG_LEVEL"));
    MAX_MEMORIA_MOCK = config_get_int_value(memoria_config,"MEMORIA_MOCK");
    MEMORIA_MOCK = list_create();
+   PATH_INSTRUCCIONES = config_get_string_value(memoria_config,"PATH_INSTRUCCIONES");
 }
 
 void inicializar_log_memoria(){
