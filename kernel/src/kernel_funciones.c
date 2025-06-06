@@ -2,15 +2,15 @@
 
 /******************* PCB *****************************/
 
-t_pcb *crear_proceso(char* file_name, uint32_t tamanio){
+t_pcb *crear_pcb(char* file_name, uint32_t tamanio){
     t_pcb *pcb = malloc(sizeof(t_pcb));
     if (!pcb){
         log_error(kernel_log, "Error al asignar memoria para el proceso.");
         return NULL;
     }
     pthread_mutex_lock(&mutex_PID_GLOBAL);
-    pcb->pid = PID_GLOBAL; // usar el valor actual
-    PID_GLOBAL++; // actualizar la variable global
+    pcb->pid = PID_GLOBAL;
+    PID_GLOBAL++;
     pthread_mutex_unlock(&mutex_PID_GLOBAL);        
 
     pcb->pc = 0;
@@ -22,27 +22,40 @@ t_pcb *crear_proceso(char* file_name, uint32_t tamanio){
     pcb->metricas = inicializar_metricas_estados();
     pcb->rafaga_estimada = ESTIMACION_INICIAL;
     pthread_mutex_init(&pcb->mutex_estado, NULL);
-    agregar_proceso(pcb);
-
     return pcb;
 }
 
-void agregar_proceso(t_pcb *proceso){
-    pthread_mutex_lock(&mutex_pcbs);
-    list_add(lista_PCBs, proceso);
-    pthread_mutex_unlock(&mutex_pcbs);
+void eliminar_pcb(t_pcb* pcb) {
+    if (pcb) {
+        // Liberar el nombre de archivo si existe
+        if (pcb->file_name) {
+            free(pcb->file_name);
+        }
+
+        // Detener y liberar el cronómetro si está activo
+        if (pcb->cronometro_actual) {
+            temporal_destroy(pcb->cronometro_actual);
+        }
+
+        // Liberar el diccionario de métricas
+        eliminar_metricas_de_proceso(pcb);
+
+        // Destruir el mutex (no libera memoria, pero es buena práctica)
+        pthread_mutex_destroy(&pcb->mutex_estado);
+
+        // Finalmente liberar el PCB
+        free(pcb);
+    }
 }
 
 /*********************** METRICAS ***********************/
 
 void cambiar_de_estado(t_pcb *proceso, estado_pcb estado){
-    pthread_mutex_lock(&proceso->mutex_estado);
+    log_info(kernel_log, "## (<%d>) Pasa del estado <%s> al estado <%s>", proceso->pid, estado_to_string(proceso->estado_actual), estado_to_string(estado)); 
     actualizar_metricas_estado(proceso, estado);
-    pthread_mutex_unlock(&proceso->mutex_estado);
 }
 
 void actualizar_metricas_estado(t_pcb *proceso, estado_pcb nuevo_estado){
-    log_info(kernel_log, "## (<%d>) Pasa del estado <%s> al estado <%s>", proceso->pid, estado_to_string(proceso->estado_actual), estado_to_string(nuevo_estado));  
     if (proceso->cronometro_actual != NULL){ 
         long tiempo_ms = temporal_gettime(proceso->cronometro_actual);
         t_estado_metricas *metricas = buscar_metricas_de_estado(proceso->metricas,proceso->estado_actual);
@@ -56,14 +69,11 @@ void actualizar_metricas_estado(t_pcb *proceso, estado_pcb nuevo_estado){
 
     }
     proceso->estado_actual = nuevo_estado;// Actualizo estado actual 
-    t_estado_metricas *metricas_nueva = buscar_metricas_de_estado(proceso->metricas, nuevo_estado);
-    metricas_nueva->cantidad_transiciones++; // Se cuenta cuando se entra al estado
+    t_estado_metricas *estado_metricas = buscar_metricas_de_estado(proceso->metricas, nuevo_estado);
     if(nuevo_estado != EXIT && nuevo_estado != BLOCKED) proceso->cronometro_actual = temporal_create(); 
     if(nuevo_estado == BLOCKED) iniciar_timer_suspension(proceso, TIEMPO_SUSPENSION);
-    if(nuevo_estado == READY) log_metricas_proceso(proceso);
-    
+    estado_metricas->cantidad_transiciones++; // Se cuenta cuando se entra al estado
 }
-
 
 void iniciar_timer_suspension(t_pcb* proceso, uint64_t tiempo_suspension_ms) {
     struct sigevent sev;
@@ -106,16 +116,16 @@ void iniciar_timer_suspension(t_pcb* proceso, uint64_t tiempo_suspension_ms) {
 
 }
 
-
 void handler_timer_suspension(union sigval val) {
     t_timer_suspension* timer_suspension = (t_timer_suspension*) val.sival_ptr;
     pthread_mutex_lock(&timer_suspension->proceso->mutex_estado);
-
-    timer_delete(timer_suspension->timer_id); // elimino timer para liberar recursos
     temporal_stop(timer_suspension->proceso->cronometro_actual);
+    timer_delete(timer_suspension->timer_id); // elimino timer para liberar recursos
 
     if (timer_suspension->proceso->estado_actual == BLOCKED) {
-        actualizar_metricas_estado(timer_suspension->proceso, SUSP_BLOCKED);
+        if(solicitar_suspension_de_proceso(timer_suspension->proceso)){
+            cambiar_de_estado(timer_suspension->proceso,SUSP_BLOCKED);
+        }
     }
     pthread_mutex_unlock(&timer_suspension->proceso->mutex_estado);
 
@@ -144,8 +154,8 @@ void handler_timer_suspension(union sigval val) {
 //     proceso->estado_actual = nuevo_estado;
 
 //     // Registrar transición
-//     t_estado_metricas *metricas_nueva = buscar_metricas_de_estado(proceso->metricas, nuevo_estado);
-//     metricas_nueva->cantidad_transiciones++;
+//     t_estado_metricas *estado_metricas = buscar_metricas_de_estado(proceso->metricas, nuevo_estado);
+//     estado_metricas->cantidad_transiciones++;
 
 //     // Guardar nueva marca de tiempo si no es EXIT
 //     if (nuevo_estado != EXIT)
@@ -202,26 +212,39 @@ void handler_timer_suspension(union sigval val) {
 //     free(timer_suspension);
 // }
 
-t_estado_metricas* buscar_metricas_de_estado(t_dictionary* metricas,estado_pcb estado_proceso){
-    const char* estado = estado_to_string(estado_proceso);
-    t_estado_metricas* metricas_nueva = dictionary_get(metricas,(char *)estado);
-    if (metricas_nueva == NULL){ // Si no existe metrica para ese estado
-        metricas_nueva = crear_nueva_metrica(metricas,estado);
-    }
-    return metricas_nueva;
+t_estado_metricas* crear_nuevo_estado_metricas(){
+        t_estado_metricas* estado_metricas = malloc(sizeof(t_estado_metricas));
+        estado_metricas->cantidad_transiciones = 0;
+        estado_metricas->tiempo_acumulado_ms = 0;
+        return estado_metricas;
 }
 
-t_estado_metricas* crear_nueva_metrica(t_dictionary* metricas,const char* estado){
-        t_estado_metricas* metricas_nueva = malloc(sizeof(t_estado_metricas));
-        metricas_nueva->cantidad_transiciones = 0;
-        metricas_nueva->tiempo_acumulado_ms = 0;
-        dictionary_put(metricas,strdup(estado),metricas_nueva);
-        return metricas_nueva;
+
+void eliminar_estado_metricas(t_estado_metricas* estado_metricas) {
+    if (estado_metricas) {
+        free(estado_metricas);
+    }
+}
+
+void eliminar_metricas_de_proceso(t_pcb* pcb) {
+    if (pcb && pcb->metricas) {
+        dictionary_destroy_and_destroy_elements(pcb->metricas, (void*) eliminar_estado_metricas);
+        pcb->metricas = NULL;
+    }
+}
+
+t_estado_metricas* buscar_metricas_de_estado(t_dictionary* metricas,estado_pcb estado_proceso){
+    const char* estado = estado_to_string(estado_proceso);
+    t_estado_metricas* estado_metricas = dictionary_get(metricas,(char *)estado);
+    if (estado_metricas == NULL){ // Si no existe metrica para ese estado
+        estado_metricas = crear_nuevo_estado_metricas(estado);
+        dictionary_put(metricas,(char *)estado,estado_metricas);
+    }
+    return estado_metricas;
 }
 
 t_dictionary* inicializar_metricas_estados() {
     t_dictionary* metricas = dictionary_create();
-    for (int i = 0; i < 7; i++) crear_nueva_metrica(metricas,estado_to_string(i));
     t_estado_metricas* metrica_estado = buscar_metricas_de_estado(metricas,NEW);
     metrica_estado->cantidad_transiciones++;
     return metricas;
@@ -229,22 +252,29 @@ t_dictionary* inicializar_metricas_estados() {
 
 void log_metricas_proceso(t_pcb* pcb) {
     char* log_line = string_from_format("## (%d) - Métricas de estado:", pcb->pid);
+
     for (int i = 0; i < 7; i++) {
         const char* estado = estado_to_string(i);
         t_estado_metricas* metricas = dictionary_get(pcb->metricas, (char*)estado);
-        uint32_t transiciones = metricas->cantidad_transiciones;
-        uint64_t tiempo = metricas->tiempo_acumulado_ms;
-        char* linea_estado = string_from_format(" %s (%d) (%lu),", estado, transiciones, tiempo);
-        string_append(&log_line, linea_estado);
-        free(linea_estado);
+
+        if (metricas != NULL) {
+            uint32_t transiciones = metricas->cantidad_transiciones;
+            uint64_t tiempo = metricas->tiempo_acumulado_ms;
+            char* linea_estado = string_from_format(" %s (%d) (%lu),", estado, transiciones, tiempo);
+            string_append(&log_line, linea_estado);
+            free(linea_estado);
+        }
     }
-    // Eliminar la última coma
+
+    // Eliminar la última coma si existe
     if (string_ends_with(log_line, ",")) {
         log_line[strlen(log_line) - 1] = '\0';
     }
+
     log_info(kernel_log, "%s", log_line);
     free(log_line);
 }
+
 
 const char *estado_to_string(estado_pcb estado){
     switch (estado)
@@ -266,14 +296,6 @@ const char *estado_to_string(estado_pcb estado){
     default:
         return "DESCONOCIDO";
     }
-}
-
-t_pcb* buscar_proceso_por_PID(uint32_t pid){
-    for(int i = 0; i < list_size(lista_PCBs);i++){
-        t_pcb* proceso = list_get(lista_PCBs,i);
-        if(proceso->pid == pid) return proceso;
-    }
-    return NULL;
 }
 
 bool actualizar_pc_de_proceso(t_pcb* proceso, uint32_t pc){

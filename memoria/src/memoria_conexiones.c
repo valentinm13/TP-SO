@@ -70,10 +70,22 @@ void atender_kernel(int fd){
             case SOLICITUD_FINALIZAR_PROCESO:
                 liberar_memoria_proceso(recibir_solicitud_finalizacion_proceso(fd),fd);
                 break;
-            case MEMORY_DUMP: // Para prueba de memory dump
-                uint32_t pid = recibir_solicitud_memory_dump(fd);
-                log_info(memoria_log,"MEMORY DUMP recibida de pid:%d",pid);
+            case MEMORY_DUMP: // TODO
+                uint32_t pid_memory_dump = recibir_solicitud_memory_dump(fd);
+                log_info(memoria_log,"MEMORY DUMP recibida de pid:%d",pid_memory_dump);
                 enviar_respuesta_ok(fd);
+                break;
+            case SOLICITUD_SUSPENSION_PROCESO: // TODO
+                uint32_t pid_susp = recibir_solicitud_suspension_proceso(fd);
+                log_info(memoria_log,"Suspendiendo proceso<%d>",pid_susp);
+                enviar_respuesta_ok(fd);
+                break;
+            case SOLICITUD_DES_SUSPENSION_PROCESO: //TODO
+                uint32_t pid_des_susp = recibir_solicitud_des_suspension_proceso(fd);
+                log_info(memoria_log,"Des-suspendiendo proceso<%d>",pid_des_susp);
+                enviar_respuesta_ok(fd);
+                break;
+
             case ERROR:
                 log_error(memoria_log,"El cliente Kernel con el fd : %d se ha desconectado ....",fd);
                 return;

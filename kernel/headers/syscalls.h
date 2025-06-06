@@ -2,7 +2,6 @@
 #define SYSCALLS_H
 
 #include "kernel_funciones.h"
-#include "conexion_memoria.h"
 
 // Funciones para probar planificacion
 void probar_planificar_lp(void);
@@ -27,6 +26,8 @@ void* realizar_exit(void *arg);
 //SYSCALL DUMP MEMORY
 void syscall_DUMP_MEMORY(t_pcb* proceso);
 void* realizar_dump_memory(void* arg);
+bool callback_dump_proceso(int fd, t_pcb* proceso);
+void handler_resultado_dump(t_pcb* proceso, bool exito);
 
 // Funciones para agregar a lista
 void agregar_proceso_a_new(t_pcb* proceso);
@@ -34,12 +35,16 @@ void agregar_proceso_a_ready(t_pcb* proceso);
 void agregar_proceso_a_susp_ready(t_pcb* proceso);
 void agregar_proceso_a_blocked_io(t_pcb* proceso,char*nombre,uint32_t tiempo);
 
+void cambiar_proceso_a_ready_correspondiente(t_pcb* proceso);
+
 
 // Funciones de planificación
-void intentar_iniciar_procesos(void);
-bool intentar_transicionar_a_ready(t_pcb* proceso, t_list* lista);
-void probar_transicionar_por_algoritmo(t_list* lista,t_pcb* proceso);
-void algoritmo_PMCP(t_pcb* proceso,t_list* lista);
+void intentar_iniciar_procesos();
+bool obtener_proceso_a_iniciar(t_pcb** proceso, t_list** lista_origen);
+
+void manejar_planificacion_new(t_pcb* proceso);
+void aplicar_algoritmo_planificacion(t_list* lista, t_pcb* proceso);
+bool intentar_cargar_en_memoria_y_ready(t_list* lista, t_pcb* proceso);
 
 
 

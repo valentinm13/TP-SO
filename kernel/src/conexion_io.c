@@ -60,7 +60,7 @@ void finalizar_uso_io(t_io* io) {
     io->estado = LIBRE;
     pthread_mutex_unlock(&mutex_ios);
     remover_proceso_blocked_io(proceso_finalizado);
-    agregar_proceso_a_ready(proceso_finalizado);
+    cambiar_proceso_a_ready_correspondiente(proceso_finalizado);
     log_trace(kernel_log, "IO %s se libera. Proceso %d finalizó su uso.", io->nombre, proceso_finalizado->pid);
 
     // Buscar en la cola de bloqueados un proceso esperando por esta IO

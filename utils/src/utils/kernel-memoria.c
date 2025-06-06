@@ -52,3 +52,23 @@ void enviar_solicitud_memory_dump(uint32_t pid,int fd){
 uint32_t recibir_solicitud_memory_dump(int fd){
     return recibir_unit32_t(fd);
 }
+
+/*********************** SOLICITUD DE SUSPENSION DE PROCESO *******************************/
+
+void enviar_solicitud_suspension_proceso(uint32_t pid,int fd){
+    enviar_unit32_t(pid,SOLICITUD_SUSPENSION_PROCESO,fd);
+}
+
+uint32_t recibir_solicitud_suspension_proceso(int fd){
+    return recibir_unit32_t(fd);
+}
+
+/*********************** SOLICITUD DE DES-SUSPENSION DE PROCESO *******************************/
+
+void enviar_solicitud_des_suspension_proceso(uint32_t pid,int fd){
+    enviar_unit32_t(pid,SOLICITUD_DES_SUSPENSION_PROCESO,fd);
+}
+
+uint32_t recibir_solicitud_des_suspension_proceso(int fd){
+    return recibir_unit32_t(fd);
+}

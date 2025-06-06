@@ -12,38 +12,60 @@ int conectar_a_memoria(){
     return -1; 
 }
 
-
-bool enviar_proceso_a_memoria(t_pcb* proceso){
-    int fd_memoria = conectar_a_memoria();
-    if(fd_memoria == -1) {
-        log_error(kernel_log, "No se pudo conectar a memoria para enviar el proceso %d", proceso->pid);
+bool ejecutar_con_conexion_memoria(t_pcb* proceso, memoria_callback_fn callback, const char* operacion_log, memoria_resultado_fn resultado_handler) {
+    int fd = conectar_a_memoria();
+    if (fd == -1) {
+        log_error(kernel_log, "No se pudo conectar a memoria para %s el proceso %d", operacion_log, proceso->pid);
+        if (resultado_handler) resultado_handler(proceso, false);
         return false;
     }
-    enviar_solicitud_nuevo_proceso(proceso->pid,proceso->tamanio,proceso->file_name,fd_memoria);
-    if(recibir_respuesta_ok(fd_memoria)) {
-        log_info(kernel_log, "Se pudo agregar a memoria el proceso con pid %d", proceso->pid);
-        liberar_conexion(fd_memoria);
-        return true;
-    }
-    log_info(kernel_log, "No se pudo agregar a memoria el proceso con pid %d", proceso->pid);
-    liberar_conexion(fd_memoria);
-    return false;
-   
+
+    bool exito = callback(fd, proceso);
+    if (exito)
+        log_info(kernel_log, "Se confirmó la solicitud, se pudo %s el proceso con pid %d", operacion_log, proceso->pid);
+    else
+        log_error(kernel_log, "Se rechazó la solicitud, no se pudo %s el proceso con pid %d", operacion_log, proceso->pid);
+
+    liberar_conexion(fd);
+
+    if (resultado_handler) resultado_handler(proceso, exito);
+    return exito;
 }
 
-bool solicitar_eliminar_memoria(t_pcb* proceso){
-    int fd_memoria = conectar_a_memoria();
-    if(fd_memoria == -1) {
-        log_error(kernel_log, "No se pudo conectar a memoria para finalizar el proceso %d", proceso->pid);
-        return false;
-    }
-    enviar_solicitud_finalizacion_proceso(proceso->pid,fd_memoria);
-    if(recibir_respuesta_ok(fd_memoria)) {
-        log_info(kernel_log, "Se confirmo la finalizacion del proceso con pid %d", proceso->pid);
-        liberar_conexion(fd_memoria);
-        return true;
-    }
-    log_error(kernel_log, "Se rechazo la finalizacion del proceso con pid %d", proceso->pid);
-    liberar_conexion(fd_memoria);
-    return false;
+
+bool callback_enviar_proceso(int fd, t_pcb* proceso) {
+    enviar_solicitud_nuevo_proceso(proceso->pid, proceso->tamanio, proceso->file_name, fd);
+    return recibir_respuesta_ok(fd);
 }
+
+bool callback_finalizar_proceso(int fd, t_pcb* proceso) {
+    enviar_solicitud_finalizacion_proceso(proceso->pid, fd);
+    return recibir_respuesta_ok(fd);
+}
+
+bool callback_suspender_proceso(int fd, t_pcb* proceso) {
+    enviar_solicitud_suspension_proceso(proceso->pid, fd);
+    return recibir_respuesta_ok(fd);
+}
+
+bool callback_des_suspender_proceso(int fd, t_pcb* proceso) {
+    enviar_solicitud_des_suspension_proceso(proceso->pid,fd);
+    return recibir_respuesta_ok(fd);
+}
+
+bool solicitar_memoria_para_proceso(t_pcb* proceso) {
+    return ejecutar_con_conexion_memoria(proceso, callback_enviar_proceso, "agregar",NULL);
+}
+
+bool solicitar_eliminar_memoria(t_pcb* proceso) {
+    return ejecutar_con_conexion_memoria(proceso, callback_finalizar_proceso, "finalizar",NULL);
+}
+
+bool solicitar_suspension_de_proceso(t_pcb* proceso) {
+    return ejecutar_con_conexion_memoria(proceso, callback_suspender_proceso, "suspender",NULL);
+}
+
+bool solicitar_des_suspension_de_proceso(t_pcb* proceso) {
+    return ejecutar_con_conexion_memoria(proceso, callback_des_suspender_proceso, "des-suspender",NULL);
+}
+

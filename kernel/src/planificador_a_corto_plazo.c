@@ -43,8 +43,8 @@ void enviar_proceso_a_cpu(t_cpu* cpu, t_pcb* proceso){
     cpu->estado = OCUPADO;
     cpu->proceso_actual = proceso;
     pthread_mutex_unlock(&mutex_cpus);
-    enviar_proceso_a_ejecutar(proceso->pid,proceso->pc, cpu->fd_dispatch);
     cambiar_de_estado(proceso, EXEC);
+    enviar_proceso_a_ejecutar(proceso->pid,proceso->pc, cpu->fd_dispatch);
     log_trace(kernel_log, "Proceso <%d> asignado a CPU [%s]", proceso->pid, cpu->id);
 }
 

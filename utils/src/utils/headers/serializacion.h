@@ -26,6 +26,9 @@ typedef enum{
 	/**** Kernel - Memoria ****/
 	SOLICITUD_NUEVO_PROCESO,
 	SOLICITUD_FINALIZAR_PROCESO,
+	SOLICITUD_SUSPENSION_PROCESO,
+	SOLICITUD_DES_SUSPENSION_PROCESO,
+	MEMORY_DUMP,
 
 	/**** CPU - Kernel ****/
 	PROCESO_A_EXEC,
@@ -38,8 +41,7 @@ typedef enum{
 
 	/**** CPU - Memoria****/
 	SOLICITUD_INSTRUCCION,
-	INSTRUCCION,
-	MEMORY_DUMP
+	INSTRUCCION
 }op_code;
 
 typedef struct {

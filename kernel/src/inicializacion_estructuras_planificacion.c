@@ -5,14 +5,12 @@ void inicializar_estructuras_planificadores(){
     sem_init(&sem_procesos_ready,0,0);
     sem_init(&sem_cpus_libres,0,0);
 
-    lista_PCBs = list_create();
     CPUs = dictionary_create();
     IOs = dictionary_create();
 
     cola_new = list_create();
     cola_ready = list_create();
     cola_blocked_io = list_create();
-    cola_susp_blocked = list_create();
     cola_susp_ready = list_create();
 
 

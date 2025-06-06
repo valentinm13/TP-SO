@@ -6,21 +6,24 @@
 #include <signal.h>
 #include <string.h>
 #include <stdio.h>
+#include "conexion_memoria.h"
 
 
 /******************* PCB *****************************/
-t_pcb* crear_proceso(char* file_name, uint32_t tamanio);
-void agregar_proceso(t_pcb* proceso);
+t_pcb* crear_pcb(char* file_name, uint32_t tamanio);
 void actualizar_metricas_estado(t_pcb* pcb, estado_pcb nuevo_estado);
 void cambiar_de_estado(t_pcb* proceso,estado_pcb estado);
 const char* estado_to_string(estado_pcb estado);
-t_pcb* buscar_proceso_por_PID(uint32_t PID);
+void eliminar_pcb(t_pcb* pcb);
+
 //Metricas
 t_dictionary* inicializar_metricas_estados();
 void cambiar_de_estado(t_pcb* proceso,estado_pcb estado);
 void actualizar_metricas_estado(t_pcb* pcb, estado_pcb nuevo_estado);
+void eliminar_metricas_de_proceso(t_pcb* pcb);
+t_estado_metricas* crear_nuevo_estado_metricas();
+void eliminar_estado_metricas(t_estado_metricas* estado_metricas);
 t_estado_metricas* buscar_metricas_de_estado(t_dictionary* metricas,estado_pcb estado_proceso);
-t_estado_metricas* crear_nueva_metrica(t_dictionary* metricas,const char* estado);
 const char* estado_to_string(estado_pcb estado);
 bool actualizar_pc_de_proceso(t_pcb* proceso, uint32_t pc);
 void log_metricas_proceso(t_pcb* pcb);
