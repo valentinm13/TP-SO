@@ -1,5 +1,3 @@
-#include "../headers/cpu_conexiones.h"
-#include "../headers/cpu_gestor.h"
 #include "../headers/ciclo_instruccion.h"
 
 void ciclo_instruccion(){
@@ -23,76 +21,83 @@ t_instruccion* decode(t_buffer* buffer){
     t_instruccion* instruccion = malloc(sizeof(t_instruccion));
     if(instruccion<0)
         log_error(cpu_log, "No se pudo instanciar la instruccion");
+    instruccion->parametros = list_create();
 
     log_debug(cpu_log, "Decodifico instruccion");
+    char* codigo = buffer_read_string(buffer);
 
-    cod_instruccion codigo = buffer_read_uint32(buffer);
-    log_debug(cpu_log, "Recibido codigo de instruccion %d", codigo);
-    instruccion->codigo = codigo;
-    instruccion->parametros = list_create();
-    switch(codigo){
-        case READ:{
-            uint32_t* parametro1 = malloc(sizeof(uint32_t));
-            *parametro1 = buffer_read_uint32(buffer);
-            log_debug(cpu_log, "Se recibio parametro1 = %d", *parametro1);
+    log_debug(cpu_log, "Recibido codigo de instruccion %s", codigo);
 
-            uint32_t* parametro2 = malloc(sizeof(uint32_t));
-            *parametro2 = buffer_read_uint32(buffer);
-            log_debug(cpu_log, "Se recibio parametro2 = %d", *parametro2);
+    if (string_equals_ignore_case("NOOP", codigo))
+        instruccion->codigo = NOOP;
 
-            list_add(instruccion->parametros, parametro1);
-            list_add(instruccion->parametros, parametro2);
-        }
-        break;
-        case WRITE:{
-            uint32_t* parametro1 = malloc(sizeof(uint32_t));
-            *parametro1 = buffer_read_uint32(buffer);
-            log_debug(cpu_log, "Se recibio parametro1 = %d", *parametro1);
-            
-            char* parametro2 = buffer_read_string(buffer);
-            log_debug(cpu_log, "Se recibio parametro2 = %s", parametro2);
+    else if(string_equals_ignore_case("WRITE", codigo)){
+        instruccion->codigo = WRITE;
 
-            list_add(instruccion->parametros, parametro1);
-            list_add(instruccion->parametros, parametro2);
-        }
-        break;
-        case GOTO:{
-            uint32_t* parametro = malloc(sizeof(uint32_t));
-            *parametro = buffer_read_uint32(buffer);
-            log_debug(cpu_log, "Se recibio parametro1 = %d", *parametro);
-            list_add(instruccion->parametros, parametro);
-            }
-        break;
-        case IO:{
-            char* parametro1 = buffer_read_string(buffer);
-            log_debug(cpu_log, "Se recibio parametro1 = %s", parametro1);
+        char* direccion = buffer_read_string(buffer);
+        log_debug(cpu_log, "Recibido parametro direccion %s", direccion);
+        list_add(instruccion->parametros, direccion);
 
-            uint32_t* parametro2 = malloc(sizeof(uint32_t));
-            *parametro2 = buffer_read_uint32(buffer);
-            log_debug(cpu_log, "Se recibio parametro2 = %d", *parametro2);
-
-            list_add(instruccion->parametros, parametro1);
-            list_add(instruccion->parametros, parametro2);
-            }
-        break;
-        case INIT_PROC:{
-            char* parametro1 = buffer_read_string(buffer);
-            log_debug(cpu_log, "Se recibio parametro1 = %s", parametro1);
-
-            uint32_t* parametro2 = malloc(sizeof(uint32_t));
-            *parametro2 = buffer_read_uint32(buffer);
-            log_debug(cpu_log, "Se recibio parametro2 = %d", *parametro2);
-
-            list_add(instruccion->parametros, parametro1);
-            list_add(instruccion->parametros, parametro2);
-            }
-        break;
-        default:{
-            log_debug(cpu_log, "Instruccion sin parametros");
-            }
-        break;
+        char* datos = buffer_read_string(buffer);
+        log_debug(cpu_log, "Recibido parametro datos %s", datos);
+        list_add(instruccion->parametros, datos);
     }
-    
+
+    else if(string_equals_ignore_case("READ", codigo)){
+        instruccion->codigo = READ;
+
+        char* direccion = buffer_read_string(buffer);
+        log_debug(cpu_log, "Recibido parametro direccion %s", direccion);
+        list_add(instruccion->parametros, direccion);
+        
+        char* tamano_string = buffer_read_string(buffer);
+        u_int32_t tamano = atoi(tamano_string);
+        log_debug(cpu_log, "Recibido parametro tamano %d (%s)", tamano, tamano_string);
+        list_add(instruccion->parametros, tamano);
+    }
+
+    else if(string_equals_ignore_case("GOTO", codigo)){
+        instruccion->codigo = GOTO;
+
+        char* pc_string = buffer_read_string(buffer);
+        u_int32_t _pc = atoi(pc_string);
+        log_debug(cpu_log, "Recibido parametro pc %d (%s)", _pc, pc_string);
+        list_add(instruccion->parametros, _pc);
+    }
+
+    else if(string_equals_ignore_case("IO", codigo)){
+        instruccion->codigo = IO;
+
+        char* dispositivo = buffer_read_string(buffer);
+        log_debug(cpu_log, "Recibido parametro dispositivo %s", dispositivo);
+        list_add(instruccion->parametros, dispositivo);
+        
+        char* tiempo_string = buffer_read_string(buffer);
+        u_int32_t tiempo = atoi(tiempo_string);
+        log_debug(cpu_log, "Recibido parametro tiempo %d (%s)", tiempo, tiempo_string);
+        list_add(instruccion->parametros, tiempo);
+    }
+
+    else if(string_equals_ignore_case("INIT_PROC", codigo)){
+        instruccion->codigo = INIT_PROC;
+
+        char* archivo = buffer_read_string(buffer);
+        log_debug(cpu_log, "Recibido parametro archivo %s", archivo);
+        list_add(instruccion->parametros, archivo);
+        
+        char* tamano_string = buffer_read_string(buffer);
+        u_int32_t tamano = atoi(tamano_string);
+        log_debug(cpu_log, "Recibido parametro tamano %d (%s)", tamano, tamano_string);
+        list_add(instruccion->parametros, tamano);
+    }
+
+    else if(string_equals_ignore_case("DUMP_MEMORY", codigo))
+        instruccion->codigo = DUMP_MEMORY;
+    else if(string_equals_ignore_case("EXIT", codigo))
+        instruccion->codigo = EXIT;
+    else 
+        log_error(cpu_log, "Codigo de instruccion no reconocido %s", codigo);
+
     return instruccion;
 }
 
@@ -106,6 +111,7 @@ void ejecutar_instruccion(t_instruccion* instruccion) {
         break;
         case READ:
             log_debug(cpu_log, "Se ejecuta instruccion READ");
+
             free(instruccion);
             PC++;
         break;
@@ -133,7 +139,7 @@ void ejecutar_instruccion(t_instruccion* instruccion) {
         break;
         case DUMP_MEMORY:
             log_debug(cpu_log, "Se ejecuta instruccion DUMP_MEMORY");
-            enviar_syscall_DUMP_MEMORY()
+            enviar_syscall_DUMP_MEMORY(PC, fd_memoria);
             free(instruccion);
         break;
         case EXIT:

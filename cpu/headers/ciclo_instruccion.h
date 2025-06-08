@@ -1,7 +1,10 @@
 #ifndef CICLO_INSTRUCCION_H_
 #define CICLO_INSTRUCCION_H_
 
+#include "commons/string.h"
+#include "cpu_conexiones.h"
 #include "cpu_gestor.h"
+#include "mmu.h"
 
 typedef enum {
     NOOP,
