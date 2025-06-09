@@ -52,8 +52,9 @@ t_instruccion* decode(t_buffer* buffer){
         
         char* tamano_string = buffer_read_string(buffer);
         u_int32_t tamano = atoi(tamano_string);
+        u_int32_t* tamanoptr = &tamano;
         log_debug(cpu_log, "Recibido parametro tamano %d (%s)", tamano, tamano_string);
-        list_add(instruccion->parametros, tamano);
+        list_add(instruccion->parametros, tamanoptr);
     }
 
     else if(string_equals_ignore_case("GOTO", codigo)){
@@ -61,8 +62,9 @@ t_instruccion* decode(t_buffer* buffer){
 
         char* pc_string = buffer_read_string(buffer);
         u_int32_t _pc = atoi(pc_string);
+        u_int32_t* pcptr = &_pc;
         log_debug(cpu_log, "Recibido parametro pc %d (%s)", _pc, pc_string);
-        list_add(instruccion->parametros, _pc);
+        list_add(instruccion->parametros, pcptr);
     }
 
     else if(string_equals_ignore_case("IO", codigo)){
@@ -74,8 +76,9 @@ t_instruccion* decode(t_buffer* buffer){
         
         char* tiempo_string = buffer_read_string(buffer);
         u_int32_t tiempo = atoi(tiempo_string);
+        u_int32_t* tiempoptr = &tiempo;
         log_debug(cpu_log, "Recibido parametro tiempo %d (%s)", tiempo, tiempo_string);
-        list_add(instruccion->parametros, tiempo);
+        list_add(instruccion->parametros, tiempoptr);
     }
 
     else if(string_equals_ignore_case("INIT_PROC", codigo)){
@@ -87,8 +90,9 @@ t_instruccion* decode(t_buffer* buffer){
         
         char* tamano_string = buffer_read_string(buffer);
         u_int32_t tamano = atoi(tamano_string);
+        u_int32_t* tamanoptr = &tamano;
         log_debug(cpu_log, "Recibido parametro tamano %d (%s)", tamano, tamano_string);
-        list_add(instruccion->parametros, tamano);
+        list_add(instruccion->parametros, tamanoptr);
     }
 
     else if(string_equals_ignore_case("DUMP_MEMORY", codigo))

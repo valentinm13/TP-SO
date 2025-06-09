@@ -1,5 +1,5 @@
-#ifndef CPU_H
-#define CPU_H
+#ifndef CPU_MMU_H
+#define CPU_MMU_H
 
 #include "cpu_gestor.h"
 
