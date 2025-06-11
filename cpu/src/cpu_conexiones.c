@@ -97,7 +97,6 @@ void* atender_interrupt(void* arg) {
     }
 }
 
-
 /**************************** CONEXION A MEMORIA **********************************/
 
 // Conexion a memoria - PERMANENTE
@@ -117,7 +116,6 @@ bool conectar_a_memoria(){
 }
 
 t_buffer* traer_instruccion(){
-    // conectar_a_memoria();
     enviar_solicitud_instruccion(PID, PC, fd_memoria);
     t_buffer* result = recibir_instruccion(fd_memoria);
 

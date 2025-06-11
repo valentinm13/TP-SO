@@ -8,26 +8,58 @@ uint32_t get_nro_pagina(uint32_t direccion_logica){
     return floor(direccion_logica / tam_pagina);
 }
 
-char* instruccion_read(uint32_t direccion){
-    uint32_t direccion_fisica = get_direccion_fisica(direccion);
-    if(cache_habilitada()){
-        char* datos_de_cache = cache_get(direccion);
-        log_info(cpu_log, "PID: %d - Acción: LEER - Dirección Física: %d - Valor: %s", PID, direccion_fisica, datos_de_cache);
-        return datos_de_cache;
-    }
+uint32_t get_desplazamiento(uint32_t direccion_logica){
+    return direccion_logica % tam_pagina;
+}
 
-    char* datos_de_memoria = "";//TODO traer datos de memoria
-    log_info(cpu_log, "PID: %d - Acción: LEER - Dirección Física: %d - Valor: %s", PID, direccion_fisica, datos_de_memoria);
-    return datos_de_memoria;
+void instruccion_noop(){
+    PC++;
+}
+
+void instruccion_read(uint32_t direccion, uint32_t tamano){
+    uint32_t direccion_fisica = get_direccion_fisica(direccion);
+    uint32_t desplazamiento = get_desplazamiento(direccion);
+    log_info(cpu_log, "## PID: %d - Ejecutando: READ - %d %d", direccion, tamano);
+    if(cache_habilitada()){
+        char* datos_de_cache = cache_get(direccion, desplazamiento);
+        log_info(cpu_log, "PID: %d - Acción: LEER - Dirección Física: %d - Valor: %s", PID, direccion_fisica, datos_de_cache);
+    }
+    else{
+        char* datos_de_memoria = "";//TODO traer datos de memoria
+        log_info(cpu_log, "PID: %d - Acción: LEER - Dirección Física: %d - Valor: %s", PID, direccion_fisica, datos_de_memoria);
+        PC++;
+    }
 }
 
 void instruccion_write(uint32_t direccion, char* datos){
     uint32_t direccion_fisica = get_direccion_fisica(direccion);
+    uint32_t desplazamiento = get_desplazamiento(direccion);
     log_info(cpu_log, "PID: %d - Acción: ESCRIBIR - Dirección Física: %d - Valor: %s", PID, direccion_fisica, datos);
     if(cache_habilitada()){
-        cache_set(direccion, datos);
+        cache_set(direccion, desplazamiento, datos);
     }
     else {
         //TODO actualizar datos en memoria
     }
+    PC++;
+}
+
+void instruccion_goto(uint32_t nuevo_pc){
+    PC = nuevo_pc;
+}
+
+void instruccion_init_proc(char* archivo, uint32_t tamano){
+    PC++;
+}
+
+void instruccion_io(char* dispositivo, uint32_t tiempo){
+    PC++;
+}
+
+void instruccion_dump_memory(){
+    PC++;
+}
+
+void instruccion_exit(){
+
 }

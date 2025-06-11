@@ -34,7 +34,7 @@ extern int fd_dispatch;
 extern int fd_interrupt;
 extern int fd_memoria;
 
-extern void ciclo_instruccion();
+extern void fetch();
 extern void iniciar_cache();
 extern uint32_t get_nro_pagina(uint32_t direccion_logica);
 
