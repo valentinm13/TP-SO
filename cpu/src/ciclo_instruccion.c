@@ -1,23 +1,15 @@
 #include "../headers/ciclo_instruccion.h"
 
-void ciclo_instruccion(){
-    if(!ocupado)
-        return;
+void fetch(){
+    log_info(cpu_log, "## PID: %d - FETCH - Program Counter: %d", PID, PC);
 
-    t_buffer* instruccion_serializada = fetch();
-    t_instruccion* instruccion = decode(instruccion_serializada);
-    ejecutar_instruccion(instruccion);
-    chequear_interrupcion();
-}
-
-t_buffer* fetch(){
-    // traer instruccion de memoria
-    log_debug(cpu_log, "Traer instruccion para PID %d PC %d", PID, PC);
+    
+    
     t_buffer* instruccion_serializada = traer_instruccion();
-    return instruccion_serializada;
+    decode(instruccion_serializada);
 }
 
-t_instruccion* decode(t_buffer* buffer){
+void decode(t_buffer* buffer){
     t_instruccion* instruccion = malloc(sizeof(t_instruccion));
     if(instruccion<0)
         log_error(cpu_log, "No se pudo instanciar la instruccion");
@@ -102,7 +94,7 @@ t_instruccion* decode(t_buffer* buffer){
     else 
         log_error(cpu_log, "Codigo de instruccion no reconocido %s", codigo);
 
-    return instruccion;
+    ejecutar_instruccion(instruccion);
 }
 
 void ejecutar_instruccion(t_instruccion* instruccion) {
@@ -150,13 +142,13 @@ void ejecutar_instruccion(t_instruccion* instruccion) {
             log_debug(cpu_log, "Se ejecuta instruccion EXIT");
             free(instruccion);
             enviar_syscall_EXIT(fd_dispatch);
-            ocupado = false;
         break;
         default:
             log_error(cpu_log, "Instruccion desconocida");
             free(instruccion);
         break;
     }
+    chequear_interrupcion();
 }
 
 void chequear_interrupcion(){
@@ -166,6 +158,6 @@ void chequear_interrupcion(){
         log_debug(cpu_log, "INTERRUPCION");
     }
     else {
-        ciclo_instruccion();
+        fetch();
     }
 }

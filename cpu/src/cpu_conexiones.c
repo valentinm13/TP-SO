@@ -62,16 +62,14 @@ void* atender_dispatch(void* arg) {
     while (1) {
         int codigo = recibir_operacion(fd); // Libera la conexion si recibe error.
         switch (codigo) {
-            case PROCESO_A_EXEC: // Ejemplo.
+            case PROCESO_A_EXEC:
                 log_info(cpu_log, "Recibido CPU_KERNEL_DISPATCH por dispatch");
                 proceso_a_ejecucion* proceso_a_ejecucion = recibir_proceso_a_ejecucion(fd);
                 PID = proceso_a_ejecucion->pid;
                 PC = proceso_a_ejecucion->pc;
-                ocupado = true;
                 log_info(cpu_log, "Recibido de Kernel PID: %d y PC: %d",PID,PC);
                 free(proceso_a_ejecucion);
-                sleep(10); // Esta para probar las metricas - Quitar despues
-                ciclo_instruccion();
+                fetch();
                 break;
             case ERROR:
                 log_error(cpu_log, "Se desconectó el Kernel (dispatch) en el fd: %d ", fd);

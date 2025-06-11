@@ -5,9 +5,8 @@
 #include "mmu.h"
 
 void iniciar_cache();
-bool cache_habilitada();
-void* get(uint32_t direccion_logica);
-void set(uint32_t direccion_logica, char* valor);
+char* cache_get(uint32_t direccion_logica);
+void cache_set(uint32_t direccion_logica, char* valor);
 void limpiar_cache();
 
 typedef struct {
@@ -15,6 +14,7 @@ typedef struct {
     char* contenido;
     bool uso;
     bool modificado;
+    uint32_t direccion_logica;
 } t_entrada_cache;
 
 #endif

@@ -1,6 +1,5 @@
 #include "../headers/cpu_inicializacion.h"  
 
-
 void inicializar_config_cpu(){
    cpu_config = crear_config("cpu");
    IP_MEMORIA = config_get_string_value(cpu_config,"IP_MEMORIA");
@@ -23,10 +22,8 @@ void inicializar_log_cpu(){
     cpu_log = iniciar_logger(nombre_archivo, "CPU", LOG_LEVEL);
 }
 
-
 void inicializacion_cpu(){
-     inicializar_config_cpu();
-     inicializar_log_cpu();
-     iniciar_cache();
-     ocupado = false;
+    inicializar_config_cpu();
+    inicializar_log_cpu();
+    iniciar_cache();
 }
