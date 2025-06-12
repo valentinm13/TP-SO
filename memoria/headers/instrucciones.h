@@ -1,13 +1,14 @@
-#if !defined(PARSER_ARCHIVO)
-#define PARSER_ARCHIVO
+#if !defined(INSTRUCCIONES_H)
+#define INSTRUCCIONES_H
 
 #include "memoria_gestor.h"
+#include "memoria_funciones.h"
 
 char* crear_path_completo_archivo(char* nombre_archivo);
 t_list* parsear_instrucciones(char* nombre_archivo);
 t_instruccion* parsear_linea(char* linea);
-void destruir_instruccion(t_instruccion* instruccion);
 void mostrar_instrucciones(t_list* instrucciones);
-void destruir_lista_instrucciones(t_list* instrucciones);
+void destruir_instruccion(void* instr_ptr);
+void liberar_instrucciones(t_proceso* proceso);
 
-#endif // PARSER_ARCHIVO
+#endif // INSTRUCCIONES_H

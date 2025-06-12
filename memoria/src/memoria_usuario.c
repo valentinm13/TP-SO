@@ -1,73 +1,85 @@
 #include "../headers/memoria_usuario.h"
 
-int buscar_marco_libre() {
-    for (int i = 0; i < cantidad_marcos; i++) {
-        if (!bitarray_test_bit(bitarray_marcos, i)) {
-            return i;
+
+void nuevo_proceso_en_memoria(uint32_t pid, uint32_t tamanio, char* nombre_archivo,int fd){
+    if(memoria_max_por_proceso >= tamanio){
+        if(hay_memoria_suficiente(tamanio)){
+        crear_proceso_en_memoria(pid,tamanio,nombre_archivo);
+        enviar_respuesta_ok(fd);
+        }
+        else{
+            log_warning(memoria_log,"No hay suficiente memoria disponible para iniciar el proceso<%d>",pid);
+            enviar_respuesta_error(fd);
         }
     }
-    return -1; // No hay marcos libres
-}
-
-void ocupar_marco(int marco) {
-    bitarray_set_bit(bitarray_marcos, marco);
-}
-
-void liberar_marco(int marco) {
-    bitarray_clean_bit(bitarray_marcos, marco);
-}
-
-bool esta_ocupado(int marco) {
-    return bitarray_test_bit(bitarray_marcos, marco);
-}
-
-void liberar_memoria() {
-    free(memoria_usuario);
-    bitarray_destroy(bitarray_marcos);
-    free(bitmap_raw);
-}
-
-
-bool reservar_memoria_proceso(uint32_t pid, uint32_t tamanio,char* nombre_archivo) {
-    int paginas_necesarias = (tamanio + TAM_PAGINA - 1) / TAM_PAGINA;
-
-    if (paginas_necesarias > marcos_disponibles) {
-        return false;
+    else{
+        log_warning(memoria_log,"EL proceso<%d> supera el tamanio maximo que es posible para un proceso",pid);
+        enviar_respuesta_error(fd);
     }
-
-    int* marcos = malloc(sizeof(int) * paginas_necesarias);
-    int asignados = 0;
-
-    for (int i = 0; i < cantidad_marcos && asignados < paginas_necesarias; i++) {
-        if (!bitarray_test_bit(bitarray_marcos, i)) {
-            bitarray_set_bit(bitarray_marcos, i);
-            marcos[asignados++] = i;
-        }
-    }
-
-    if (asignados < paginas_necesarias) {
-        // rollback
-        for (int j = 0; j < asignados; j++)
-            bitarray_clean_bit(bitarray_marcos, marcos[j]);
-        free(marcos);
-        return false;
-    }
-
-    marcos_disponibles -= paginas_necesarias;  // ← NUEVO
-    t_tabla_marcos* tabla = malloc(sizeof(t_tabla_marcos));
-    tabla->cantidad_paginas = paginas_necesarias;
-    tabla->marcos_asignados = marcos;
-    agregar_proceso(pid,tamanio,nombre_archivo,tabla);
-
-    return true;
 }
 
-void liberar_memoria_proceso(uint32_t pid) {
+void crear_proceso_en_memoria(uint32_t pid, uint32_t tamanio, char* nombre_archivo){
+    t_proceso* proceso = crear_proceso(pid,tamanio);
+    proceso->instrucciones = parsear_instrucciones(nombre_archivo);
+    agregar_proceso(proceso);
+    int* marcos = reservar_marcos_para_proceso(proceso);
+    asignar_tablas_para_proceso(proceso,marcos);
+    loggear_tablas(proceso->tabla_raiz,1,0);
+    free(marcos);
+}
+
+
+void eliminar_proceso_en_memoria(uint32_t pid,int fd){
     t_proceso* proceso = buscar_proceso(pid);
-    t_tabla_marcos* tabla = proceso->tabla_marcos;
-    for (int i = 0; i < tabla->cantidad_paginas; i++) {
-        bitarray_clean_bit(bitarray_marcos, tabla->marcos_asignados[i]);
+    if(proceso != NULL){
+        liberar_instrucciones(proceso);
+        liberar_memoria_proceso(proceso);
+        liberar_paginas_en_swap(proceso);
+        free(proceso);
+        enviar_respuesta_ok(fd);
+        return;
     }
-
-    marcos_disponibles += tabla->cantidad_paginas;  // ← NUEVO
+    enviar_respuesta_error(fd);
 }
+
+void escribir_memoria_fisica(uint32_t direccion, void* valor, uint32_t tamanio) {
+    memcpy(memoria_usuario + direccion, valor, tamanio);
+}
+
+void* leer_memoria_fisica(uint32_t direccion){
+    return memoria_usuario + direccion;
+}
+
+void* devolver_pagina(int marco){
+    uint32_t direccion_fisica = traducir_a_direccion_fisica(marco,0);
+    return leer_memoria_fisica(direccion_fisica);
+}
+
+void actualizar_pagina(uint32_t direccion_fisica,void* contenido){
+    escribir_memoria_fisica(direccion_fisica,contenido,TAM_PAGINA);
+}
+
+void memoria_write(uint32_t direccion_fisica, char* texto) {
+    uint32_t longitud = strlen(texto); // no incluyo el '\0'
+    if(direccion_fisica%TAM_PAGINA + longitud > TAM_PAGINA){
+        log_warning(memoria_log,"La solicitud de escritura excede a la pagina");
+    }
+    escribir_memoria_fisica(direccion_fisica, texto, longitud);
+}
+
+char* memoria_read(uint32_t direccion_fisica, uint32_t tamanio) {
+    char* buffer = malloc(tamanio + 1);
+    char* contenido = (char*) leer_memoria_fisica(direccion_fisica);
+    memcpy(buffer,contenido,tamanio);
+    buffer[tamanio] = '\0'; // aseguramos terminación
+    return buffer;
+}
+
+
+
+
+
+
+
+
+

@@ -38,3 +38,5 @@ t_buffer* recibir_instruccion(int fd_cliente) {
 
     return NULL;
 }
+
+/*********************** SOLICITUD DE MARCO *********************/

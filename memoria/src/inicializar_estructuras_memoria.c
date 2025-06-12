@@ -1,16 +1,25 @@
 #include "../headers/inicializar_estructuras_memoria.h"
 
 void inicializar_estructuras_memoria(){
+    memoria_max_por_proceso = calcular_tamanio_max_proceso();
     procesos_en_memoria = list_create();
-    inicializar_memoria_usuario(TAM_MEMORIA,TAM_PAGINA);
+    inicializar_memoria_usuario();
 }
 
+uint32_t calcular_tamanio_max_proceso(){
+    uint32_t memoria_proceso = pow(ENTRADAS_POR_TABLA,CANTIDAD_NIVELES)* TAM_PAGINA;
+    if(memoria_proceso > TAM_MEMORIA){
+        memoria_proceso = TAM_MEMORIA - (TAM_MEMORIA%TAM_PAGINA);
+        return memoria_proceso;
+    }
+    return memoria_proceso;
+}
 
-void inicializar_memoria_usuario(uint32_t tam_memoria, uint32_t tam_pagina) {
-    cantidad_marcos = tam_memoria / tam_pagina;
+void inicializar_memoria_usuario() {
+    cantidad_marcos = TAM_MEMORIA / TAM_PAGINA;
     marcos_disponibles = cantidad_marcos;
 
-    memoria_usuario = malloc(tam_memoria);
+    memoria_usuario = malloc(TAM_MEMORIA); // Podria reserva solo la cantidad necesaria para los marcos
     if (!memoria_usuario) {
         perror("Error al reservar memoria de usuario");
         exit(EXIT_FAILURE);
