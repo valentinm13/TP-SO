@@ -4,7 +4,7 @@ void fetch(){
     log_info(cpu_log, "## PID: %d - FETCH - Program Counter: %d", PID, PC);
     t_buffer* instruccion_serializada = traer_instruccion();
 
-    if(instruccion_serializada == NULL) 
+    if(instruccion_serializada == NULL)
         chequear_interrupcion();
     else
         decode(instruccion_serializada);
@@ -76,8 +76,10 @@ void decode(t_buffer* buffer){
         instruccion_dump_memory();
     else if(string_equals_ignore_case("EXIT", codigo))
         instruccion_exit();
-    else 
+    else
         log_error(cpu_log, "Codigo de instruccion no reconocido %s", codigo);
+    
+    chequear_interrupcion();
 }
 
 void chequear_interrupcion(){
@@ -85,6 +87,7 @@ void chequear_interrupcion(){
     bool interrupcion = false;
     if(interrupcion) {
         log_debug(cpu_log, "INTERRUPCION");
+        desalojar();
     }
     else {
         fetch();

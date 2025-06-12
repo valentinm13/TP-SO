@@ -9,6 +9,7 @@
 bool cache_habilitada();
 uint32_t get_nro_pagina(uint32_t direccion_logica);
 uint32_t get_desplazamiento(uint32_t direccion_logica);
+void desalojar();
 
 void instruccion_noop();
 void instruccion_read(uint32_t direccion, uint32_t tamano);

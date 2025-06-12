@@ -60,6 +60,7 @@ void* atender_dispatch(void* arg) {
     free(arg);
 
     while (1) {
+        log_debug(cpu_log, "Esperando proceso por dispatch");
         int codigo = recibir_operacion(fd); // Libera la conexion si recibe error.
         switch (codigo) {
             case PROCESO_A_EXEC:
