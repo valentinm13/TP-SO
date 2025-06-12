@@ -50,7 +50,7 @@ void* leer_memoria_fisica(uint32_t direccion){
     return memoria_usuario + direccion;
 }
 
-void* devolver_pagina(int marco){
+void* obtener_pagina_por_marco(int marco){
     uint32_t direccion_fisica = traducir_a_direccion_fisica(marco,0);
     return leer_memoria_fisica(direccion_fisica);
 }
@@ -75,7 +75,28 @@ char* memoria_read(uint32_t direccion_fisica, uint32_t tamanio) {
     return buffer;
 }
 
+void ejecutar_solicitud_read(uint32_t direccion_fisica,uint32_t tamanio,int fd){
+    char* contenido = memoria_read(direccion_fisica,tamanio);
+    enviar_contenido_read(contenido,fd);
+    free(contenido);
+}
 
+void ejecutar_solicitud_write(uint32_t direccion_fisica,char* contenido,int fd){
+    memoria_write(direccion_fisica,contenido);
+    enviar_respuesta_ok(fd);
+}
+
+void ejecutar_solicitud_contenido_pagina(uint32_t direccion_fisica, int fd){
+    void* contenido_pagina = leer_memoria_fisica(direccion_fisica);
+    if(contenido_pagina != NULL){
+        enviar_contenido_pagina(TAM_PAGINA,contenido_pagina,fd);
+    }
+}
+
+void ejecutar_actualizacion_pagina(uint32_t direccion_fisica,void* contenido,int fd){
+    actualizar_pagina(direccion_fisica,contenido);
+    enviar_respuesta_ok(fd);
+}
 
 
 

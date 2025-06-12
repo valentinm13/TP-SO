@@ -108,4 +108,20 @@ void liberar_instrucciones(t_proceso* proceso) {
     }
 }
 
+t_instruccion* obtener_instruccion(uint32_t pid, uint32_t pc){
+    t_proceso* proceso = buscar_proceso(pid);
+    if(proceso != NULL){
+        t_instruccion* instruccion = list_get(proceso->instrucciones,pc);
+        return instruccion;
+    }
+    return NULL;
+}
+
+void ejecutar_solicitud_instruccion(uint32_t pid, uint32_t pc, int fd){
+    t_instruccion* instruccion = obtener_instruccion(pid,pc);
+    if(instruccion != NULL){
+        enviar_instruccion(instruccion->codigo,instruccion->parametros,fd);
+    }
+}
+
 

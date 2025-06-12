@@ -18,6 +18,8 @@ void buscar_todos_los_marcos(t_tabla_paginas* tabla, int nivel_actual, int* marc
 
 void actualizar_tabla_completa(t_tabla_paginas* tabla_raiz, int* marcos, int paginas_totales);
 t_entrada_pagina* obtener_entrada_final(t_tabla_paginas* raiz, int pagina_logica);
+
+void ejecutar_obtencion_de_marco(uint32_t pid,uint32_t* entradas_por_nivel,int fd);
 int obtener_marco_desde_entradas(t_tabla_paginas* tabla_raiz, uint32_t* entradas_por_nivel);
 
 

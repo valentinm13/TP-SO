@@ -7,6 +7,5 @@
 
 
 void atender_kernel(int fd);
-void atender_solicitud_de_instruccion(int fd);
 
 #endif // CONEXION_KERNEL_H

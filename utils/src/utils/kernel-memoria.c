@@ -36,39 +36,39 @@ void liberar_solicitud_nuevo_proceso(solicitud_nuevo_proceso* solicitud_nuevo_pr
 /***************** SOLICITUD FINALIZACION PROCESO ******************/
 
 void enviar_solicitud_finalizacion_proceso(uint32_t pid,int fd){
-    enviar_unit32_t(pid,SOLICITUD_FINALIZAR_PROCESO,fd);
+    enviar_uint32_t(pid,SOLICITUD_FINALIZAR_PROCESO,fd);
 }
 
 uint32_t recibir_solicitud_finalizacion_proceso(int fd){
-    return recibir_unit32_t(fd);
+    return recibir_uint32_t(fd);
 }
 
 /*********************** MEMORY DUMP *******************************/
 
 void enviar_solicitud_memory_dump(uint32_t pid,int fd){
-    enviar_unit32_t(pid,MEMORY_DUMP,fd);
+    enviar_uint32_t(pid,MEMORY_DUMP,fd);
 }
 
 uint32_t recibir_solicitud_memory_dump(int fd){
-    return recibir_unit32_t(fd);
+    return recibir_uint32_t(fd);
 }
 
 /*********************** SOLICITUD DE SUSPENSION DE PROCESO *******************************/
 
 void enviar_solicitud_suspension_proceso(uint32_t pid,int fd){
-    enviar_unit32_t(pid,SOLICITUD_SUSPENSION_PROCESO,fd);
+    enviar_uint32_t(pid,SOLICITUD_SUSPENSION_PROCESO,fd);
 }
 
 uint32_t recibir_solicitud_suspension_proceso(int fd){
-    return recibir_unit32_t(fd);
+    return recibir_uint32_t(fd);
 }
 
 /*********************** SOLICITUD DE DES-SUSPENSION DE PROCESO *******************************/
 
 void enviar_solicitud_des_suspension_proceso(uint32_t pid,int fd){
-    enviar_unit32_t(pid,SOLICITUD_DES_SUSPENSION_PROCESO,fd);
+    enviar_uint32_t(pid,SOLICITUD_DES_SUSPENSION_PROCESO,fd);
 }
 
 uint32_t recibir_solicitud_des_suspension_proceso(int fd){
-    return recibir_unit32_t(fd);
+    return recibir_uint32_t(fd);
 }

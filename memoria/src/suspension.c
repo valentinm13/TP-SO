@@ -1,6 +1,6 @@
 #include "../headers/suspension.h"
 
-void realizar_suspension_proceso(uint32_t pid,int fd){
+void ejecutar_suspension_proceso(uint32_t pid,int fd){
     t_proceso* proceso = buscar_proceso(pid);
     if (proceso == NULL) {
         log_error(memoria_log, "No se encontró el proceso con PID %d", pid);
@@ -10,7 +10,7 @@ void realizar_suspension_proceso(uint32_t pid,int fd){
     enviar_respuesta_ok(fd);
 }
 
-void realizar_des_suspension_proceso(uint32_t pid,int fd){
+void ejecutar_des_suspension_proceso(uint32_t pid,int fd){
     t_proceso* proceso = buscar_proceso(pid);
     if (proceso == NULL) {
         log_error(memoria_log, "No se encontró el proceso con PID %d", pid);
@@ -34,7 +34,7 @@ void suspender_proceso(t_proceso* proceso) {
     }
 
     for (int i = 0; i < paginas; i++) {
-        void* origen = devolver_pagina(marcos[i]);
+        void* origen = obtener_pagina_por_marco(marcos[i]);
         uint32_t offset = calcular_offset_libre();
 
         fseek(swap_file, offset, SEEK_SET);

@@ -1,6 +1,6 @@
 #include "../headers/memory_dump.h"
 
-void realizar_memory_dump(uint32_t pid,int fd){
+void ejecutar_memory_dump(uint32_t pid,int fd){
     t_proceso* proceso = buscar_proceso(pid);
     if (proceso == NULL) {
         log_error(memoria_log, "No se encontró el proceso con PID %d", pid);
@@ -18,7 +18,7 @@ void memory_dump(t_proceso* proceso) {
     int offset = 0;
 
     for (int i = 0; i < paginas_totales; i++) {
-        void* pagina = devolver_pagina(marcos[i]);
+        void* pagina = obtener_pagina_por_marco(marcos[i]);
         memcpy(buffer + offset, pagina, TAM_PAGINA);
         offset += TAM_PAGINA;
     }

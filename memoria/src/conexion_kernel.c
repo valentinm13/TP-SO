@@ -20,19 +20,19 @@ void atender_kernel(int fd){
             case MEMORY_DUMP: 
                 uint32_t pid_memory_dump = recibir_solicitud_memory_dump(fd);
                 log_info(memoria_log,"MEMORY DUMP recibida de pid:%d",pid_memory_dump);
-                realizar_memory_dump(uint32_t pid,int fd);
+                ejecutar_memory_dump(pid_memory_dump,fd);
                 break;
 
             case SOLICITUD_SUSPENSION_PROCESO: 
                 uint32_t pid_susp = recibir_solicitud_suspension_proceso(fd);
                 log_info(memoria_log,"Suspendiendo proceso<%d>",pid_susp);
-                realizar_suspension_proceso(pid_susp,fd);
+                ejecutar_suspension_proceso(pid_susp,fd);
                 break;
 
             case SOLICITUD_DES_SUSPENSION_PROCESO: 
                 uint32_t pid_des_susp = recibir_solicitud_des_suspension_proceso(fd);
                 log_info(memoria_log,"Des-suspendiendo proceso<%d>",pid_des_susp);
-                realizar_des_suspension_proceso(pid_des_susp,fd);
+                ejecutar_des_suspension_proceso(pid_des_susp,fd);
                 break;
                 
             case ERROR:
@@ -46,12 +46,3 @@ void atender_kernel(int fd){
     }
 }
 
-void atender_solicitud_de_instruccion(int fd){
-    log_debug(memoria_log,"CPU pide instrucción");
-    solicitud_memoria* solicitud = recibir_solicitud_instruccion(fd);
-    log_debug(memoria_log,"Recibida la solicitud PC %d, y PID %d", solicitud->pc, solicitud->pid);
-    t_proceso* proceso = buscar_proceso(solicitud->pid);
-    t_instruccion* instruccion = list_get(proceso->instrucciones,solicitud->pc);
-    enviar_instruccion(instruccion->codigo,instruccion->parametros,fd);
-    free(solicitud);
-}
