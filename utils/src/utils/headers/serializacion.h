@@ -32,6 +32,7 @@ typedef enum{
 
 	/**** CPU - Kernel ****/
 	PROCESO_A_EXEC,
+	INTERRUPCION,
 
 	/**** SYSCALLS - CPU - Kernel ****/
 	SYSCALL_IO,

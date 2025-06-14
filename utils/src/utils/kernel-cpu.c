@@ -37,7 +37,7 @@ t_paquete* crear_syscall_INIT_PROC(char* archivo, uint32_t tamanio, uint32_t pc)
     return paquete;
 }
 
-void enviar_syscall_INIT_PROC(char* archivo, uint32_t tamanio, uint32_t pc,int fd){
+void enviar_syscall_INIT_PROC(char* archivo, uint32_t tamanio, uint32_t pc,int fd){//TODO Borrar PC
     t_paquete* paquete = crear_syscall_INIT_PROC(archivo,tamanio,pc);
     enviar_paquete(paquete,fd);
 

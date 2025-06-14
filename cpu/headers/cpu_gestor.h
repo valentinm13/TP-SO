@@ -1,6 +1,7 @@
 #ifndef CPU_GESTOR_H
 #define CPU_GESTOR_H
 
+#include <semaphore.h>
 #include <utils/headers/configuracion.h>
 #include <utils/headers/cliente.h>
 #include <utils/headers/handshake.h>
@@ -27,6 +28,9 @@ extern char* identificador;
 extern uint32_t tam_pagina;
 extern uint32_t cant_niveles;
 
+bool interrupcion_pendiente;
+extern sem_t sem_interrupciones;
+
 extern uint32_t PID;
 extern uint32_t PC;
 
@@ -35,6 +39,7 @@ extern int fd_interrupt;
 extern int fd_memoria;
 
 extern void fetch();
+extern bool cache_habilitada();
 extern void iniciar_cache();
 extern uint32_t get_nro_pagina(uint32_t direccion_logica);
 

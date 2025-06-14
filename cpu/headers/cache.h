@@ -5,13 +5,13 @@
 #include "mmu.h"
 
 void iniciar_cache();
-char* cache_get(uint32_t direccion_logica, uint32_t desplazamiento);
-void cache_set(uint32_t direccion_logica, uint32_t desplazamiento, char* valor);
+void* cache_get(uint32_t direccion_logica, uint32_t desplazamiento);
+void cache_set(uint32_t direccion_logica, uint32_t desplazamiento, void* valor);
 void limpiar_cache();
 
 typedef struct {
     uint32_t nro_pagina;
-    char** contenido;
+    void* contenido;
     bool uso;
     bool modificado;
 } t_entrada_cache;

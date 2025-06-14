@@ -84,10 +84,9 @@ void decode(t_buffer* buffer){
 
 void chequear_interrupcion(){
     log_debug(cpu_log, "Chequeando si hay interrupciones para pid %d", PID);
-    bool interrupcion = false;
-    if(interrupcion) {
-        log_debug(cpu_log, "INTERRUPCION");
-        desalojar();
+    if(interrupcion_pendiente) {
+        // conexion kernel desalojo PID+PC+OPCODE(DESALOJO_INTERRUPCION)
+        resetear();
     }
     else {
         fetch();

@@ -18,11 +18,12 @@ void instruccion_noop(){
 }
 
 void instruccion_read(uint32_t direccion, uint32_t tamano){
+    uint32_t nro_pag = get_nro_pagina(direccion);
     uint32_t direccion_fisica = get_direccion_fisica(direccion);
     uint32_t desplazamiento = get_desplazamiento(direccion);
     log_info(cpu_log, "## PID: %d - Ejecutando: READ - %d %d", PID, direccion, tamano);
     if(cache_habilitada()){
-        char* datos_de_cache = cache_get(direccion, desplazamiento);
+        char* datos_de_cache = cache_get(nro_pag, desplazamiento);
         log_info(cpu_log, "PID: %d - Acción: LEER - Dirección Física: %d - Valor: %s", PID, direccion_fisica, datos_de_cache);
     }
     else{
@@ -33,12 +34,13 @@ void instruccion_read(uint32_t direccion, uint32_t tamano){
 }
 
 void instruccion_write(uint32_t direccion, char* datos){
+    uint32_t nro_pag = get_nro_pagina(direccion);
     uint32_t direccion_fisica = get_direccion_fisica(direccion);
     uint32_t desplazamiento = get_desplazamiento(direccion);
     log_info(cpu_log, "## PID: %d - Ejecutando: WRITE - %d %s", PID, direccion, datos);
     log_info(cpu_log, "PID: %d - Acción: ESCRIBIR - Dirección Física: %d - Valor: %s", PID, direccion_fisica, datos);
     if(cache_habilitada()){
-        cache_set(direccion, desplazamiento, datos);
+        cache_set(nro_pag, desplazamiento, datos);
     }
     else {
         //TODO actualizar datos en memoria
@@ -65,21 +67,25 @@ void instruccion_io(char* dispositivo, uint32_t tiempo){
     PC++;
     enviar_syscall_IO(dispositivo, tiempo, PC, fd_dispatch);
     free(dispositivo);
+    resetear();
 }
 
 void instruccion_dump_memory(){
     log_info(cpu_log, "## PID: %d - Ejecutando: DUMP_MEMORY", PID);
     PC++;
     enviar_syscall_DUMP_MEMORY(PC, fd_dispatch);
+    resetear();
 }
 
 void instruccion_exit(){
     log_info(cpu_log, "## PID: %d - Ejecutando: EXIT", PID);
-    desalojar();
+    resetear();
     enviar_syscall_EXIT(fd_dispatch);
 }
 
-void desalojar(){
+void resetear(){
+    log_debug(cpu_log, "PID: %d - abandona cpu", PID);
+    interrupcion_pendiente = false;
     PID = -1;
     PC = -1;
 }

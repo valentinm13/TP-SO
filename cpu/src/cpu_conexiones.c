@@ -88,6 +88,10 @@ void* atender_interrupt(void* arg) {
     while (1) {
         int codigo = recibir_operacion(fd); // Libera la conexion si recibe error.
         switch (codigo) {
+            case INTERRUPCION:
+                log_info(cpu_log, "## Llega interrupcion al puerto Interrupt");
+                interrupcion_pendiente = true;
+                break;
             case ERROR:
                 log_error(cpu_log, "Se desconectó el Kernel (interrupt) en el fd: %d ", fd);
                 return NULL;

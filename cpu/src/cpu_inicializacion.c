@@ -25,10 +25,12 @@ void inicializar_log_cpu(){
 void inicializacion_cpu(){
     inicializar_config_cpu();
     inicializar_log_cpu();
-
-    if(ENTRADAS_CACHE > 0)
-        iniciar_cache();
     
     PID = -1;
     PC = -1;
+    sem_init(&sem_interrupciones,0,0);
+    interrupcion_pendiente = false;
+
+    if(cache_habilitada())
+        iniciar_cache();
 }

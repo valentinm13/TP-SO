@@ -28,6 +28,9 @@ void cache_set(uint32_t nro_pag, uint32_t desplazamiento, char* valor){
 }
 
 t_entrada_cache* get_entrada_cache(uint32_t nro_pagina){
+    
+    //TODO retardo cache
+
     bool _entry_match(void* ptr) {
         t_entrada_cache* entry = (t_entrada_cache*) ptr;
         return nro_pagina == entry->nro_pagina;
@@ -58,6 +61,8 @@ t_entrada_cache* get_entrada_cache(uint32_t nro_pagina){
 
 t_entrada_cache* crear_entrada(uint32_t nro_pagina){
     char** contenido = (char**)malloc(tam_pagina * sizeof(char*));//TODO traer pagina de memoria
+        // mmu -> get marco
+        //
     t_entrada_cache* nueva_entrada = malloc(sizeof(t_entrada_cache));
     nueva_entrada->nro_pagina = nro_pagina;
     nueva_entrada->contenido = contenido;
@@ -99,7 +104,7 @@ void limpiar_entrada(t_entrada_cache* entrada){
         //TODO actualizar datos en memoria
         log_info(cpu_log, "PID: %d - Memory Update - Página: %d - Frame: %d", PID, entrada->nro_pagina, nro_frame);
     }
-    string_array_destroy(entrada->contenido);
+    free(entrada->contenido);
     free(entrada);
 }
 
@@ -111,6 +116,7 @@ void reemplazo(t_entrada_cache* nueva_entrada) {
     log_debug(cpu_log, "PID: %d - Cache Remove - Pagina: %d", PID, entrada_a_reemplazar->nro_pagina);
     limpiar_entrada(entrada_a_reemplazar);
     list_remove_element(_entradas_cache, entrada_a_reemplazar);
+    list_add(_entradas_cache, nueva_entrada);
 }
 
 void limpiar_cache(){
