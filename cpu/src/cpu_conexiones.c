@@ -111,7 +111,7 @@ bool conectar_a_memoria(){
         log_error(cpu_log, "No se pudo conectar a memoria");
         return false;
     }
-    if(!realizar_handshake_cpu_memoria(fd,"Memoria",cpu_log,&tam_pagina,&cant_niveles)) {
+    if(!realizar_handshake_cpu_memoria(fd,"Memoria",cpu_log,&tam_pagina,&cant_niveles,)) { //TODO &cant_entradas_tabla
         log_error(cpu_log, "No se pudo realizar handshake con Memoria");
         return false;
     }

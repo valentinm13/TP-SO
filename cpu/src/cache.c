@@ -100,7 +100,7 @@ t_entrada_cache* get_reemplazo_by_clock_M(){
 
 void limpiar_entrada(t_entrada_cache* entrada){
     if(entrada->modificado){
-        uint32_t nro_frame = get_nro_frame(entrada->nro_pagina);
+        uint32_t nro_frame = get_marco(entrada->nro_pagina);
         //TODO actualizar datos en memoria
         log_info(cpu_log, "PID: %d - Memory Update - Página: %d - Frame: %d", PID, entrada->nro_pagina, nro_frame);
     }

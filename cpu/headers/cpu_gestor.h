@@ -27,6 +27,7 @@ extern char* identificador;
 
 extern uint32_t tam_pagina;
 extern uint32_t cant_niveles;
+extern uint32_t cant_entradas_tabla;
 
 bool interrupcion_pendiente;
 extern sem_t sem_interrupciones;
