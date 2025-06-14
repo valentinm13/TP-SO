@@ -1,4 +1,4 @@
-#include "../headers/parser_archivo.h"
+#include "../headers/instrucciones.h"
 
 char* crear_path_completo_archivo(char* nombre_archivo){
     char* path_completo = string_new();
@@ -86,23 +86,42 @@ void mostrar_instrucciones(t_list* instrucciones){
     }
 }
 
-void destruir_instruccion(t_instruccion* instruccion) {
-    if (!instruccion) return;
+void destruir_instruccion(void* instr_ptr) {
+    t_instruccion* instruccion = (t_instruccion*) instr_ptr;
 
     free(instruccion->codigo);
 
-    if (instruccion->parametros != NULL) {
+    if (instruccion->parametros) {
         for (int i = 0; instruccion->parametros[i] != NULL; i++) {
             free(instruccion->parametros[i]);
         }
         free(instruccion->parametros);
     }
-    
+
     free(instruccion);
 }
 
-
-void destruir_lista_instrucciones(t_list* instrucciones) {
-    list_destroy_and_destroy_elements(instrucciones, (void*)destruir_instruccion);
+void liberar_instrucciones(t_proceso* proceso) {
+    if (proceso->instrucciones) {
+        list_destroy_and_destroy_elements(proceso->instrucciones, destruir_instruccion);
+        proceso->instrucciones = NULL;
+    }
 }
+
+t_instruccion* obtener_instruccion(uint32_t pid, uint32_t pc){
+    t_proceso* proceso = buscar_proceso(pid);
+    if(proceso != NULL){
+        t_instruccion* instruccion = list_get(proceso->instrucciones,pc);
+        return instruccion;
+    }
+    return NULL;
+}
+
+void ejecutar_solicitud_instruccion(uint32_t pid, uint32_t pc, int fd){
+    t_instruccion* instruccion = obtener_instruccion(pid,pc);
+    if(instruccion != NULL){
+        enviar_instruccion(instruccion->codigo,instruccion->parametros,fd);
+    }
+}
+
 

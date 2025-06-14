@@ -26,9 +26,9 @@ solicitud_io* recibir_solicitud_io(int fd){
 /******************************** FINALIZACION IO ***************************/
 
 void enviar_finalizacion_io(uint32_t pid,int fd){
-    enviar_unit32_t(pid,FINALIZACION_IO,fd);
+    enviar_uint32_t(pid,FINALIZACION_IO,fd);
 }
 
 uint32_t recibir_finalizacion_io(int fd){
-    return recibir_unit32_t(fd);
+    return recibir_uint32_t(fd);
 }

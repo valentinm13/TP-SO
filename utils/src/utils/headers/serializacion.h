@@ -42,7 +42,15 @@ typedef enum{
 
 	/**** CPU - Memoria****/
 	SOLICITUD_INSTRUCCION,
-	INSTRUCCION
+	INSTRUCCION,
+	SOLICITUD_MARCO,
+	MARCO,
+	SOLICITUD_READ,
+	CONTENIDO_READ,
+	SOLICITUD_WRITE,
+	SOLICITUD_CONTENIDO_PAGINA,
+	CONTENIDO_PAGINA,
+	ACTUALIZACION_PAGINA
 }op_code;
 
 typedef struct {
@@ -72,22 +80,45 @@ t_buffer* crear_buffer();
 t_buffer* recibir_buffer(int fd_cliente);
 void eliminar_buffer(t_buffer* buffer);
 
+void buffer_add(t_buffer *buffer, void *data, uint32_t size);
+void buffer_read(t_buffer *buffer, void *data, uint32_t size);
+
 void buffer_add_int(t_buffer *buffer, int data);
 int buffer_read_int(t_buffer *buffer);
 void buffer_add_uint32(t_buffer *buffer, uint32_t data);
 uint32_t buffer_read_uint32(t_buffer *buffer);
 void buffer_add_string(t_buffer *buffer, char *string);
 char *buffer_read_string(t_buffer *buffer);
+void buffer_add_contenido(t_buffer *buffer,uint32_t tamanio,void *contenido);
+void *buffer_read_contenido(t_buffer *buffer);
 
 /******************** RESPUESTA ************************/
+
 void enviar_respuesta_ok(int fd_cliente);
 void enviar_respuesta_error(int fd_cliente);
 bool recibir_respuesta_ok(int fd_cliente);
 
 /****************** ENVIO DE unit32_t ******************/
-t_paquete* crear_paquete_unit32_t(uint32_t valor,op_code op_code);
-void enviar_unit32_t(uint32_t valor,op_code op_code,int fd);
-uint32_t recibir_unit32_t(int fd);
+
+void enviar_uint32_t(uint32_t valor,op_code op_code,int fd);
+uint32_t recibir_uint32_t(int fd);
+
+/****************** ENVIO DE int ******************/
+
+void enviar_int(uint32_t valor,op_code op_code,int fd);
+int recibir_int(int fd);
+
+
+/****************** ENVIO DE STRING ******************/
+
+void enviar_string(char* valor,op_code op_code,int fd);
+char* recibir_string(int fd);
+
+/****************** ENVIO DE CONTENIDO(VOID*) ******************/
+
+void enviar_contenido(uint32_t tamanio,void* contenido,op_code op_code,int fd);
+void* recibir_contenido(int fd);
+
 #endif
 
 

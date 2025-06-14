@@ -94,11 +94,11 @@ void liberar_syscall_IO(syscall_io* syscall_io){
 /************************* SYSCALL DUMP MEMORY************************/
 
 void enviar_syscall_DUMP_MEMORY(uint32_t pc,int fd){
-    enviar_unit32_t(pc,SYSCALL_DUMP_MEMORY,fd);
+    enviar_uint32_t(pc,SYSCALL_DUMP_MEMORY,fd);
 }
 
 uint32_t recibir_PC(int fd){
-    return recibir_unit32_t(fd);
+    return recibir_uint32_t(fd);
 }
 
 /**************************** DESALOJO ******************************/

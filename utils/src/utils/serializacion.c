@@ -1,17 +1,17 @@
 #include <utils/headers/serializacion.h>
 
-op_code recibir_operacion(int fd_cliente){
+op_code recibir_operacion(int fd){
     op_code codigo;
-    if (recv(fd_cliente, &codigo, sizeof(op_code), MSG_WAITALL) <= 0) {
-        liberar_conexion(fd_cliente);
+    if (recv(fd, &codigo, sizeof(op_code), MSG_WAITALL) <= 0) {
+        liberar_conexion(fd);
         return ERROR;
     }
     return codigo;
 }
 
-void liberar_conexion(int fd_cliente){
-    if (fd_cliente >= 0) {
-        close(fd_cliente);
+void liberar_conexion(int fd){
+    if (fd >= 0) {
+        close(fd);
     }
 }
 
@@ -45,13 +45,13 @@ void eliminar_buffer(t_buffer* buffer){
     free(buffer);
 }
 
-t_buffer* recibir_buffer(int fd_cliente){
+t_buffer* recibir_buffer(int fd){
 	t_buffer* buffer;
 	uint32_t size;
 
-	recv(fd_cliente, &size, sizeof(uint32_t), MSG_WAITALL); // Recibo tamanio del buffer
+	recv(fd, &size, sizeof(uint32_t), MSG_WAITALL); // Recibo tamanio del buffer
 	buffer = crear_buffer_por_size(size);
-	recv(fd_cliente, buffer->stream, size, MSG_WAITALL);
+	recv(fd, buffer->stream, size, MSG_WAITALL);
 
 	return buffer;
 }
@@ -123,6 +123,24 @@ char *buffer_read_string(t_buffer *buffer) {
     return string;
 }
 
+void buffer_add_contenido(t_buffer *buffer,uint32_t tamanio,void *contenido) {
+    buffer_add_uint32(buffer, tamanio);
+    buffer_add(buffer, contenido, tamanio);
+}
+
+void *buffer_read_contenido(t_buffer *buffer) {
+    uint32_t length = buffer_read_uint32(buffer);
+
+    void *contenido = malloc(length);
+    if (contenido == NULL) {
+        return NULL; 
+    }
+
+    buffer_read(buffer,contenido,length);
+
+    return contenido;
+}
+
 /*******************************************************************************************************/
 /*                                                                                                     */
 /*                                       ⬤ PAQUETE ⬤                                                  */
@@ -158,12 +176,12 @@ void* serializar_paquete(t_paquete* paquete, int bytes){
 	return paquete_serializado;
 }
 
-void enviar_paquete(t_paquete* paquete, int fd_cliente){
+void enviar_paquete(t_paquete* paquete, int fd){
     int bytes = sizeof(uint32_t); // bytes del OP-CODE
     if(paquete->buffer->size > 0) bytes +=  sizeof(uint32_t) + paquete->buffer->size; // bytes del tamaño del buffer y bytes del contenido
 	void* a_enviar = serializar_paquete(paquete, bytes);
 
-	send(fd_cliente, a_enviar, bytes, 0);
+	send(fd, a_enviar, bytes, 0);
 
 	free(a_enviar);
     eliminar_paquete(paquete);
@@ -171,42 +189,82 @@ void enviar_paquete(t_paquete* paquete, int fd_cliente){
 
 /******************** RESPUESTA ************************/
 
-void enviar_respuesta_ok(int fd_cliente){
+void enviar_respuesta_ok(int fd){
     op_code respuesta_ok = OK;
-    send(fd_cliente,&respuesta_ok,sizeof(op_code),0);
+    send(fd,&respuesta_ok,sizeof(op_code),0);
 }
 
-void enviar_respuesta_error(int fd_cliente){
+void enviar_respuesta_error(int fd){
     op_code respuesta_error = ERROR;
-    send(fd_cliente,&respuesta_error,sizeof(op_code),0);
-    liberar_conexion(fd_cliente);
+    send(fd,&respuesta_error,sizeof(op_code),0);
+    liberar_conexion(fd);
 }
 
-bool recibir_respuesta_ok(int fd_cliente){
+bool recibir_respuesta_ok(int fd){
     op_code respuesta;
-    recv(fd_cliente,&respuesta,sizeof(op_code),MSG_WAITALL);
+    recv(fd,&respuesta,sizeof(op_code),MSG_WAITALL);
     if(respuesta == OK){
         return true;
     }
     return false;
 }
 
-/****************** ENVIO DE unit32_t ******************/
+/****************** ENVIO DE uint32_t ******************/
 
-t_paquete* crear_paquete_unit32_t(uint32_t valor,op_code op_code){
+void enviar_uint32_t(uint32_t valor,op_code op_code,int fd){
     t_paquete * paquete = crear_paquete(op_code);
     buffer_add_uint32(paquete->buffer,valor);
-    return paquete;
-}
-
-void enviar_unit32_t(uint32_t valor,op_code op_code,int fd){
-    t_paquete* paquete = crear_paquete_unit32_t(valor,op_code);
     enviar_paquete(paquete,fd);
 }
 
-uint32_t recibir_unit32_t(int fd){
+uint32_t recibir_uint32_t(int fd){
     t_buffer* buffer = recibir_buffer(fd);
-    uint32_t pid = buffer_read_uint32(buffer);
+    uint32_t valor = buffer_read_uint32(buffer);
     eliminar_buffer(buffer);
-    return pid;
+    return valor;
+}
+
+/****************** ENVIO DE int ******************/
+
+void enviar_int(uint32_t valor,op_code op_code,int fd){
+    t_paquete * paquete = crear_paquete(op_code);
+    buffer_add_int(paquete->buffer,valor);
+    enviar_paquete(paquete,fd);
+}
+
+int recibir_int(int fd){
+    t_buffer* buffer = recibir_buffer(fd);
+    int valor = buffer_read_int(buffer);
+    eliminar_buffer(buffer);
+    return valor;
+}
+
+/****************** ENVIO DE STRING ******************/
+
+void enviar_string(char* valor,op_code op_code,int fd){
+    t_paquete * paquete = crear_paquete(op_code);
+    buffer_add_string(paquete->buffer,valor);
+    enviar_paquete(paquete,fd);
+}
+
+char* recibir_string(int fd){
+    t_buffer* buffer = recibir_buffer(fd);
+    char* valor = buffer_read_string(buffer);
+    eliminar_buffer(buffer);
+    return valor;
+}
+
+/****************** ENVIO DE CONTENIDO(VOID*) ******************/
+
+void enviar_contenido(uint32_t tamanio,void* contenido,op_code op_code,int fd){
+    t_paquete* paquete = crear_paquete(op_code);
+    buffer_add_contenido(paquete->buffer,tamanio,contenido);
+    enviar_paquete(paquete,fd);
+}
+
+void* recibir_contenido(int fd){
+    t_buffer* buffer = recibir_buffer(fd);
+    void* contenido = buffer_read_contenido(buffer);
+    eliminar_buffer(buffer);
+    return contenido;
 }

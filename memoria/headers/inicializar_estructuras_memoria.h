@@ -4,7 +4,8 @@
 #include "memoria_gestor.h"
 
 void inicializar_estructuras_memoria();
-void inicializar_memoria_usuario(uint32_t tam_memoria, uint32_t tam_pagina);
+uint32_t calcular_tamanio_max_proceso();
+void inicializar_memoria_usuario();
 
 
 #endif // INICIALIZAR_ESTRUCTURAS_MEMORIA

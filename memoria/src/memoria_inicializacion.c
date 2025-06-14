@@ -11,8 +11,7 @@ void inicializar_config_memoria(){
    PATH_SWAPFILE = config_get_string_value(memoria_config,"PATH_SWAPFILE");
    RETARDO_SWAP =  config_get_int_value(memoria_config,"RETARDO_SWAP");
    DUMP_PATH = config_get_string_value(memoria_config,"DUMP_PATH");
-   LOG_LEVEL = log_level_from_string(config_get_string_value(memoria_config,"LOG_LEVEL"));
-   MAX_MEMORIA_MOCK = config_get_int_value(memoria_config,"MEMORIA_MOCK");
+   LOG_LEVEL = log_level_from_string(config_get_string_value(memoria_config,"LOG_LEVEL"));;
    PATH_INSTRUCCIONES = config_get_string_value(memoria_config,"PATH_INSTRUCCIONES");
 }
 

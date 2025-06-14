@@ -4,9 +4,12 @@
 #include <commons/collections/list.h>
 #include <commons/string.h>
 #include <commons/bitarray.h>
+#include <math.h>
 #include <utils/headers/configuracion.h>
 #include <utils/headers/servidor.h>
 #include <utils/headers/handshake.h>
+#include "utils/headers/cpu-memoria.h"
+#include "utils/headers/kernel-memoria.h"
 
 extern t_config* memoria_config;
 extern t_log* memoria_log;
@@ -23,39 +26,49 @@ extern t_log_level LOG_LEVEL;
 extern char* DUMP_PATH;
 extern char* PATH_INSTRUCCIONES;
 
-extern int MAX_MEMORIA_MOCK;
-extern t_list* MEMORIA_MOCK;
+//swap
+extern uint32_t offset_swap_actual;
+
+
 //Memoria de usuario
 extern t_bitarray* bitarray_marcos;
 extern char* bitmap_raw; 
 extern int cantidad_marcos;
 extern void* memoria_usuario;
 extern uint32_t marcos_disponibles;
+extern uint32_t memoria_max_por_proceso;
 
 extern t_list* procesos_en_memoria;
 
 
+typedef struct t_tabla_paginas t_tabla_paginas;
+typedef struct t_entrada_pagina t_entrada_pagina;
+
+struct t_entrada_pagina {
+    t_tabla_paginas* siguiente_nivel;       // NULL si es nivel hoja
+    int marco_fisico;                       // -1 si no aplica
+};
+
+struct t_tabla_paginas {
+    t_entrada_pagina** entradas;
+};
+
 typedef struct {
-    int cantidad_paginas;
-    int* marcos_asignados;
-} t_tabla_marcos;
+    uint32_t pagina;
+    uint32_t offset_en_swap;
+}t_pagina_en_swap;
+
 typedef struct {
     uint32_t pid;
     uint32_t tamanio;
-    char* archivo;
-    t_list* instrucciones_mock;
     t_list* instrucciones;
-    t_tabla_marcos* tabla_marcos;
+    t_tabla_paginas* tabla_raiz;
+    t_list* paginas_en_swap;
 } t_proceso;
-
-
-typedef struct {
-    int codigo;  
-    t_list* parametros; 
-} t_instruccion_mock;
 typedef struct {
     char* codigo;  
     char** parametros; 
 } t_instruccion;
+
 
 #endif
