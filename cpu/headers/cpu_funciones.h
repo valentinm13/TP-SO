@@ -7,8 +7,6 @@
 #include <math.h>
 
 bool cache_habilitada();
-uint32_t get_nro_pagina(uint32_t direccion_logica);
-uint32_t get_desplazamiento(uint32_t direccion_logica);
 void resetear();
 
 void instruccion_noop();

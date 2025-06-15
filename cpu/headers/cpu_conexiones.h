@@ -13,5 +13,6 @@ void* atender_interrupt(void* arg);
 
 bool conectar_a_memoria();
 t_buffer* traer_instruccion();
+uint32_t traer_marco(uint32_t nro_pagina, uint32_t* entradas_nivel);
 
 #endif

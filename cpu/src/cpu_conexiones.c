@@ -111,7 +111,7 @@ bool conectar_a_memoria(){
         log_error(cpu_log, "No se pudo conectar a memoria");
         return false;
     }
-    if(!realizar_handshake_cpu_memoria(fd,"Memoria",cpu_log,&tam_pagina,&cant_niveles,)) { //TODO &cant_entradas_tabla
+    if(!realizar_handshake_cpu_memoria(fd,"Memoria",cpu_log,&tam_pagina,&cant_niveles,&cant_entradas_tabla)) { //TODO &cant_entradas_tabla
         log_error(cpu_log, "No se pudo realizar handshake con Memoria");
         return false;
     }
@@ -128,4 +128,12 @@ t_buffer* traer_instruccion(){
         log_error(cpu_log, "Error al intentar obtener solicitud de memoria para PID %d, PC %d",PID, PC);
 
     return result;
+}
+
+uint32_t traer_marco(uint32_t nro_pagina, uint32_t* entradas_nivel){
+    enviar_solicitud_de_marco(PID, entradas_nivel, cant_entradas_tabla, fd_memoria);
+    uint32_t marco = recibir_marco(fd_memoria);
+    log_info(cpu_log, "PID: %d - OBTENER MARCO - Página: %d - Marco: %d", PID, nro_pagina, marco);
+    free(entradas_nivel);
+    return marco;
 }

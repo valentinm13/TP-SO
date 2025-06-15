@@ -2,9 +2,10 @@
 #define CPU_GESTOR_H
 
 #include <semaphore.h>
-#include <utils/headers/configuracion.h>
-#include <utils/headers/cliente.h>
-#include <utils/headers/handshake.h>
+#include "cpu_conexiones.h"
+#include "utils/headers/configuracion.h"
+#include "utils/headers/cliente.h"
+#include "utils/headers/handshake.h"
 #include "utils/headers/kernel-cpu.h"
 #include "utils/headers/cpu-memoria.h"
 

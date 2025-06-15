@@ -4,14 +4,6 @@ bool cache_habilitada() {
     return ENTRADAS_CACHE > 0;
 }
 
-uint32_t get_nro_pagina(uint32_t direccion_logica){
-    return floor(direccion_logica / tam_pagina);
-}
-
-uint32_t get_desplazamiento(uint32_t direccion_logica){
-    return direccion_logica % tam_pagina;
-}
-
 void instruccion_noop(){
     log_info(cpu_log, "## PID: %d - Ejecutando: NOOP", PID);
     PC++;
