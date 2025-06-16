@@ -31,7 +31,7 @@ void* manejar_cliente(void* arg) {
 op_code recibir_handshake_memoria(int fd){
      op_code respuesta = recibir_operacion(fd);
      if(respuesta == HANDSHAKE_CPU_MEMORIA){
-        enviar_handshake_cpu_memoria(TAM_PAGINA,CANTIDAD_NIVELES,fd,memoria_log);
+        enviar_handshake_cpu_memoria(TAM_PAGINA,CANTIDAD_NIVELES,ENTRADAS_POR_TABLA, memoria_log);
         return HANDSHAKE_CPU_MEMORIA;
      }
      if(respuesta == HANDSHAKE_KERNEL_MEMORIA){

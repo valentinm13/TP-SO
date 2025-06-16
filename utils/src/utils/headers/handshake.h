@@ -21,11 +21,12 @@ bool realizar_handshake(int fd_cliente,op_code cod_op,t_log* log, char* nombre_p
 typedef struct {
     uint32_t tam_pagina;
     uint32_t cant_niveles;
+    uint32_t cant_entradas_tabla;
 }handshake_cpu_memoria;
 
-bool realizar_handshake_cpu_memoria(int fd,char* nombre_puerto, t_log* log,uint32_t* tam_pagina,uint32_t* cant_niveles);
+bool realizar_handshake_cpu_memoria(int fd,char* nombre_puerto, t_log* log,uint32_t* tam_pagina,uint32_t* cant_niveles,uint32_t* cant_entradas_tabla);
 handshake_cpu_memoria* recibir_handshake_cpu_memoria(int fd);
-t_paquete* crear_handshake_cpu_memoria(uint32_t tam_pagina,uint32_t cant_niveles);
-void enviar_handshake_cpu_memoria(uint32_t tam_pagina,uint32_t cant_niveles,int fd,t_log* log);
+t_paquete* crear_handshake_cpu_memoria(uint32_t tam_pagina,uint32_t cant_niveles,uint32_t cant_entradas_tabla);
+void enviar_handshake_cpu_memoria(uint32_t tam_pagina,uint32_t cant_niveles,uint32_t cant_entradas_tabla,int fd,t_log* log);
 
 #endif

@@ -1,6 +1,4 @@
 #include "../headers/cpu.h"
-//#include "../headers/ciclo_de_instruccion.h"
-
 
 int main(int argc, char* argv[]) {
 
@@ -10,16 +8,5 @@ int main(int argc, char* argv[]) {
 
      //Envío de paquete
     //enviar_solicitud_memoria = (pid,pc,);*/
-
-
-    
     return 0;
-
-
-
 }
-
-
-   
-
-

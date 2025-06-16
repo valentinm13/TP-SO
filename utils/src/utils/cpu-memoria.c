@@ -207,7 +207,3 @@ void liberar_actualizacion_pagina(actualizacion_pagina* actualizacion_pagina){
         free(actualizacion_pagina);
     }
 }
-
-
-
- 

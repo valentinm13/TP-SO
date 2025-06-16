@@ -58,7 +58,6 @@ void* realizar_exit(void *arg){
     eliminar_pcb(proceso);
     intentar_iniciar_procesos();
     return NULL;
-
 }
 
 void intentar_iniciar_procesos() {

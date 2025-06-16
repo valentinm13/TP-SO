@@ -1,9 +1,14 @@
 #ifndef CPU_GESTOR_H
 #define CPU_GESTOR_H
 
-#include <utils/headers/configuracion.h>
-#include <utils/headers/cliente.h>
-#include <utils/headers/handshake.h>
+#include <math.h>
+#include <stdint.h>
+#include <semaphore.h>
+#include "mmu.h"
+#include "cpu_conexiones.h"
+#include "utils/headers/configuracion.h"
+#include "utils/headers/cliente.h"
+#include "utils/headers/handshake.h"
 #include "utils/headers/kernel-cpu.h"
 #include "utils/headers/cpu-memoria.h"
 
@@ -26,15 +31,20 @@ extern char* identificador;
 
 extern uint32_t tam_pagina;
 extern uint32_t cant_niveles;
+extern uint32_t cant_entradas_tabla;
+
+extern bool interrupcion_pendiente;
 
 extern uint32_t PID;
 extern uint32_t PC;
-extern bool ocupado;
 
 extern int fd_dispatch;
 extern int fd_interrupt;
 extern int fd_memoria;
 
-extern void ciclo_instruccion();
+extern void fetch();
+extern bool cache_habilitada();
+extern void iniciar_cache();
+extern uint32_t get_nro_pagina(uint32_t direccion_logica);
 
 #endif

@@ -22,4 +22,5 @@ void inicializar_log_memoria(){
 void inicializacion_memoria(){
     inicializar_config_memoria();
     inicializar_log_memoria();
+    MEMORIA_MOCK = list_create();
 }

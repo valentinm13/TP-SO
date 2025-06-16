@@ -24,10 +24,13 @@ char* identificador;
 
 uint32_t PID;
 uint32_t PC;
-bool ocupado;
 
 uint32_t tam_pagina;
 uint32_t cant_niveles;
+uint32_t cant_entradas_tabla;
+
+bool interrupcion_pendiente;
+sem_t sem_interrupciones;
 
 /************* FD - CONEXIONES *****************/
 

@@ -1,0 +1,137 @@
+#include "../headers/cache.h"
+
+t_entrada_cache* get_entrada_cache(uint32_t direccion_logica);
+t_entrada_cache* get_reemplazo_by_clock();
+t_entrada_cache* get_reemplazo_by_clock_M();
+void limpiar_entrada(t_entrada_cache* entrada);
+t_entrada_cache* cache_add(uint32_t nro_pagina, void* contenido);
+t_entrada_cache* cache_reemplazo(uint32_t nro_pagina, void* contenido);
+
+t_list* _entradas_cache;
+uint32_t ULTIMO_INDICE_CLOCK = 0;
+
+void iniciar_cache(){
+    _entradas_cache = list_create();
+}
+
+void* cache_get(uint32_t nro_pag, uint32_t desplazamiento){
+    t_entrada_cache* entrada = get_entrada_cache(nro_pag);
+    entrada->uso = true;
+    void** contenido = entrada->contenido;
+    return contenido[desplazamiento];
+}
+
+void cache_set(uint32_t nro_pag, uint32_t desplazamiento, void* valor){
+    t_entrada_cache* entrada = get_entrada_cache(nro_pag);
+    void** contenido = entrada->contenido;
+    contenido[desplazamiento] = valor;
+    entrada->modificado = true;
+}
+
+t_entrada_cache* get_entrada_cache(uint32_t nro_pagina){
+    sleep(RETARDO_CACHE);
+
+    bool _entry_match(void* ptr) {
+        t_entrada_cache* entry = (t_entrada_cache*) ptr;
+        return nro_pagina == entry->nro_pagina;
+    }
+    t_entrada_cache* entrada = list_find(_entradas_cache, _entry_match);
+
+    if(entrada != NULL) {
+        log_info(cpu_log, "PID: %d - Cache Hit - Pagina: %d", PID, nro_pagina);
+        return entrada;
+    }
+
+    log_info(cpu_log, "PID: %d - Cache Miss - Pagina: %d", PID, nro_pagina);
+
+    void* contenido = get_contenido_pagina(nro_pagina);
+
+    if(list_size(_entradas_cache) < ENTRADAS_CACHE)
+        return cache_add(nro_pagina, contenido);
+    else if(ENTRADAS_CACHE == list_size(_entradas_cache))
+        return cache_reemplazo(nro_pagina, contenido);
+    else{
+        log_error(cpu_log, "PID: %d - CACHE OVERFLOW", PID); //No deberia ocurrir nunca
+        return NULL;
+    }
+}
+
+t_entrada_cache* cache_add(uint32_t nro_pagina, void* contenido){
+    log_info(cpu_log, "PID: %d - Cache Add - Pagina: %d", PID, nro_pagina);
+    
+    t_entrada_cache* nueva_entrada = malloc(sizeof(t_entrada_cache));
+    nueva_entrada->nro_pagina = nro_pagina;
+    nueva_entrada->contenido = contenido;
+    nueva_entrada->uso = true;
+    nueva_entrada->modificado = false;
+    
+    list_add(_entradas_cache, nueva_entrada);
+    return nueva_entrada;
+}
+
+t_entrada_cache* cache_reemplazo(uint32_t nro_pagina, void* contenido) {
+    t_entrada_cache* entrada_a_reemplazar = 
+        string_equals_ignore_case(REEMPLAZO_CACHE, "CLOCK") ? get_reemplazo_by_clock() :
+        string_equals_ignore_case(REEMPLAZO_CACHE, "CLOCK-M") ? get_reemplazo_by_clock_M() : NULL;
+
+    if(entrada_a_reemplazar == NULL){
+        log_error(cpu_log, "No se pudo reconocer el algoritmo de reemplazo de la cache.");
+        return NULL;
+    }
+
+    log_debug(cpu_log, "PID: %d - Cache Replace - Pagina: %d -> %d", PID, entrada_a_reemplazar->nro_pagina, nro_pagina);
+
+    if(entrada_a_reemplazar->modificado)
+        actualizar_pagina(entrada_a_reemplazar->nro_pagina, entrada_a_reemplazar->contenido);
+
+    free(entrada_a_reemplazar->contenido);
+    
+    entrada_a_reemplazar->nro_pagina = nro_pagina;
+    entrada_a_reemplazar->contenido = contenido;
+    entrada_a_reemplazar->modificado = false;
+    entrada_a_reemplazar->uso = true;
+    return entrada_a_reemplazar;
+}
+
+t_entrada_cache* get_reemplazo_by_clock(){
+    t_entrada_cache* entry = list_get(_entradas_cache, ULTIMO_INDICE_CLOCK);
+
+    t_list_iterator* iterator = list_iterator_create(_entradas_cache);
+
+    while(entry->uso == true) {
+        entry->uso = false;
+        ULTIMO_INDICE_CLOCK = list_iterator_index(iterator);
+        
+        void* element = list_iterator_next(iterator);
+        entry = (t_entrada_cache*) element;
+
+        if(!list_iterator_has_next(iterator)){
+            list_iterator_destroy(iterator);
+            iterator = list_iterator_create(_entradas_cache);
+        }
+    }
+
+    list_iterator_destroy(iterator);
+    return entry;
+}
+t_entrada_cache* get_reemplazo_by_clock_M(){
+    t_entrada_cache* entry = list_get(_entradas_cache, ULTIMO_INDICE_CLOCK);
+    //TODO implementar clock M
+    return entry;
+}
+
+void limpiar_entrada(t_entrada_cache* entrada){
+    if(entrada->modificado)
+        actualizar_pagina(entrada->nro_pagina, entrada->contenido);
+
+    free(entrada->contenido);
+    free(entrada);
+}
+
+void limpiar_cache(){
+    void destroy_cache_entry(void* ptr){
+        t_entrada_cache* entrada = (t_entrada_cache*)ptr;
+        limpiar_entrada(entrada);
+    }
+    list_destroy_and_destroy_elements(_entradas_cache, destroy_cache_entry);
+}

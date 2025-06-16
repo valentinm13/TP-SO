@@ -60,18 +60,17 @@ void* atender_dispatch(void* arg) {
     free(arg);
 
     while (1) {
+        log_debug(cpu_log, "Esperando proceso por dispatch");
         int codigo = recibir_operacion(fd); // Libera la conexion si recibe error.
         switch (codigo) {
-            case PROCESO_A_EXEC: // Ejemplo.
+            case PROCESO_A_EXEC:
                 log_info(cpu_log, "Recibido CPU_KERNEL_DISPATCH por dispatch");
-                proceso_a_ejecucion* proceso_a_ejecucion = recibir_proceso_a_ejecucion(fd);
-                PID = proceso_a_ejecucion->pid;
-                PC = proceso_a_ejecucion->pc;
-                ocupado = true;
+                proceso_kernel_cpu* proceso_kernel_cpu = recibir_proceso_a_ejecucion(fd);
+                PID = proceso_kernel_cpu->pid;
+                PC = proceso_kernel_cpu->pc;
                 log_info(cpu_log, "Recibido de Kernel PID: %d y PC: %d",PID,PC);
-                free(proceso_a_ejecucion);
-                sleep(10); // Esta para probar las metricas - Quitar despues
-                ciclo_instruccion();
+                free(proceso_kernel_cpu);
+                fetch();
                 break;
             case ERROR:
                 log_error(cpu_log, "Se desconectó el Kernel (dispatch) en el fd: %d ", fd);
@@ -89,6 +88,10 @@ void* atender_interrupt(void* arg) {
     while (1) {
         int codigo = recibir_operacion(fd); // Libera la conexion si recibe error.
         switch (codigo) {
+            case INTERRUPCION:
+                log_info(cpu_log, "## Llega interrupcion al puerto Interrupt");
+                interrupcion_pendiente = true;
+                break;
             case ERROR:
                 log_error(cpu_log, "Se desconectó el Kernel (interrupt) en el fd: %d ", fd);
                 return NULL;
@@ -99,6 +102,9 @@ void* atender_interrupt(void* arg) {
     }
 }
 
+void notificar_desalojo_interrupcion(){
+    enviar_desalojo_interrupcion(PID, PC, fd_dispatch);
+}
 
 /**************************** CONEXION A MEMORIA **********************************/
 
@@ -109,7 +115,7 @@ bool conectar_a_memoria(){
         log_error(cpu_log, "No se pudo conectar a memoria");
         return false;
     }
-    if(!realizar_handshake_cpu_memoria(fd,"Memoria",cpu_log,&tam_pagina,&cant_niveles)) {
+    if(!realizar_handshake_cpu_memoria(fd,"Memoria",cpu_log,&tam_pagina,&cant_niveles,&cant_entradas_tabla)) {
         log_error(cpu_log, "No se pudo realizar handshake con Memoria");
         return false;
     }
@@ -119,12 +125,37 @@ bool conectar_a_memoria(){
 }
 
 t_buffer* traer_instruccion(){
-    // conectar_a_memoria();
     enviar_solicitud_instruccion(PID, PC, fd_memoria);
     t_buffer* result = recibir_instruccion(fd_memoria);
 
     if(NULL == result)
-        log_error(cpu_log, "Error al intentar obtener solicitud de memoria para PID %d, PC %d",PID, PC);
+        log_error(cpu_log, "Error al intentar obtener instruccion para PID %d, PC %d",PID, PC);
 
     return result;
+}
+
+uint32_t traer_marco(uint32_t nro_pagina, uint32_t* entradas_nivel){
+    enviar_solicitud_de_marco(PID, entradas_nivel, cant_entradas_tabla, fd_memoria);
+    uint32_t marco = recibir_marco(fd_memoria);
+    log_info(cpu_log, "PID: %d - OBTENER MARCO - Pagina: %d - Marco: %d", PID, nro_pagina, marco);
+    free(entradas_nivel);
+    return marco;
+}
+
+void actualizar_pagina(uint32_t nro_pagina, void* contenido){
+    uint32_t frame = get_marco(nro_pagina);
+    log_info(cpu_log, "PID: %d - Memory Update - Pagina: %d - Frame: %d", PID, nro_pagina, frame);
+
+    uint32_t direccion_fisica = get_direccion_fisica_pagina(nro_pagina);
+    enviar_actualizacion_pagina(direccion_fisica, tam_pagina, contenido, fd_memoria);
+
+    if(!recibir_respuesta_ok(fd_memoria))
+        log_error(cpu_log, "Error al intentar actualizar la pagina %d en memoria.", nro_pagina);
+}
+
+void* get_contenido_pagina(uint32_t nro_pagina){
+    uint32_t direccion_fisica = get_direccion_fisica_pagina(nro_pagina);
+    enviar_solicitud_contenido_pagina(direccion_fisica, fd_memoria);
+    void* contenido = recibir_contenido_pagina(fd_memoria);
+    return contenido;
 }

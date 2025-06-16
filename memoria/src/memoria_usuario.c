@@ -97,10 +97,3 @@ void ejecutar_actualizacion_pagina(uint32_t direccion_fisica,void* contenido,int
     actualizar_pagina(direccion_fisica,contenido);
     enviar_respuesta_ok(fd);
 }
-
-
-
-
-
-
-

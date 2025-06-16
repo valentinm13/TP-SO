@@ -5,7 +5,7 @@
 typedef struct {
     uint32_t pid;
     uint32_t pc;
-}proceso_a_ejecucion;
+}proceso_kernel_cpu;
 
 typedef struct {
     char* archivo;
@@ -22,7 +22,7 @@ typedef struct {
 /************************* Proceso a ejecucion ************************/
 t_paquete* crear_proceso_a_ejecucion(uint32_t pid, uint32_t pc);
 void enviar_proceso_a_ejecutar(uint32_t pid,uint32_t pc, int fd);
-proceso_a_ejecucion* recibir_proceso_a_ejecucion(int fd);
+proceso_kernel_cpu* recibir_proceso_a_ejecucion(int fd);
 
 /************************* SYSCALL EXIT ************************/
 void enviar_syscall_EXIT(int fd_cliente);
@@ -40,9 +40,12 @@ syscall_io* recibir_syscall_IO(int fd);
 void liberar_syscall_IO(syscall_io* syscall_io);
 
 /************************* SYSCALL DUMP MEMORY************************/
-
 void enviar_syscall_DUMP_MEMORY(uint32_t pc,int fd);
 uint32_t recibir_PC(int fd);
 
+/**************************** DESALOJO ******************************/
+t_paquete* crear_desalojo_interrupcion(uint32_t pid, uint32_t pc);
+void enviar_desalojo_interrupcion(uint32_t pid, uint32_t pc, int fd);
+proceso_kernel_cpu* recibir_desalojo_interrupcion(int fd);
 
 #endif
