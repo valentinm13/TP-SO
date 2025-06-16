@@ -94,24 +94,17 @@ t_entrada_cache* cache_reemplazo(uint32_t nro_pagina, void* contenido) {
 }
 
 t_entrada_cache* get_reemplazo_by_clock(){
-    t_entrada_cache* entry = list_get(_entradas_cache, ULTIMO_INDICE_CLOCK);
+    t_entrada_cache* entry;
+    for(entry = list_get(_entradas_cache, ULTIMO_INDICE_CLOCK);
+        entry->uso == true);
+        entry = list_get(_entradas_cache, ++ULTIMO_INDICE_CLOCK))
+    {
+        entry->uso= false;
 
-    t_list_iterator* iterator = list_iterator_create(_entradas_cache);
-
-    while(entry->uso == true) {
-        entry->uso = false;
-        ULTIMO_INDICE_CLOCK = list_iterator_index(iterator);
-        
-        void* element = list_iterator_next(iterator);
-        entry = (t_entrada_cache*) element;
-
-        if(!list_iterator_has_next(iterator)){
-            list_iterator_destroy(iterator);
-            iterator = list_iterator_create(_entradas_cache);
-        }
+        if(ULTIMO_INDICE_CLOCK == ENTRADAS_CACHE)
+            ULTIMO_INDICE_CLOCK = 0;
     }
 
-    list_iterator_destroy(iterator);
     return entry;
 }
 t_entrada_cache* get_reemplazo_by_clock_M(){
