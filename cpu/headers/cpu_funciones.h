@@ -3,7 +3,6 @@
 
 #include "cpu_gestor.h"
 #include "cache.h"
-#include "mmu.h"
 #include <math.h>
 
 bool cache_habilitada();

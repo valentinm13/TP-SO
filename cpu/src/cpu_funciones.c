@@ -19,7 +19,8 @@ void instruccion_read(uint32_t direccion, uint32_t tamano){
         log_info(cpu_log, "PID: %d - Acción: LEER - Dirección Física: %d - Valor: %s", PID, direccion_fisica, datos_de_cache);
     }
     else{
-        char* datos_de_memoria = "";//TODO traer datos de memoria
+        enviar_solicitud_read(direccion_fisica, tamano, fd_memoria);
+        char* datos_de_memoria = recibir_contenido_read(fd_memoria);
         log_info(cpu_log, "PID: %d - Acción: LEER - Dirección Física: %d - Valor: %s", PID, direccion_fisica, datos_de_memoria);
         PC++;
     }
@@ -35,7 +36,9 @@ void instruccion_write(uint32_t direccion, char* datos){
         cache_set(nro_pag, desplazamiento, datos);
     }
     else {
-        //TODO actualizar datos en memoria
+        enviar_solicitud_write(direccion_fisica, datos, fd_memoria);
+        if(!recibir_respuesta_ok(fd_memoria))
+            log_error(cpu_log, "PID: %d - Error al intentar escribir en memoria.", PID);
     }
     free(datos);
     PC++;

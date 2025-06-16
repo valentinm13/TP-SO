@@ -1,5 +1,8 @@
 #include "../headers/mmu.h"
 
+t_list* tlb;
+int lru_index;
+
 void iniciar_mmu(){
     tlb = list_create();
     lru_index = 0;
@@ -10,13 +13,13 @@ bool tlb_habilitada(){
 }
 
 t_entrada_tlb* get_by_lru(){
-    bool _lru_compare(void* a, void* b) {
+    void* _lru_compare(void* a, void* b) {
         t_entrada_tlb* entry_a = (t_entrada_tlb*) a;
         t_entrada_tlb* entry_b = (t_entrada_tlb*) b;
-        return entry_a->indice_lru <= entry_b->indice_lru ? entry_a : entry_b
+        return entry_a->indice_lru <= entry_b->indice_lru ? entry_a : entry_b;
     }
 
-    t_entrada_tlb* entrada_lru = list_get_minimum(tlb, _entry_match);
+    t_entrada_tlb* entrada_lru = list_get_minimum(tlb, _lru_compare);
     return entrada_lru;
 }
 bool es_tlb_lru(){
@@ -32,7 +35,7 @@ bool es_tlb_fifo(){
 void tlb_reemplazo(uint32_t nro_pag, uint32_t marco){
     t_entrada_tlb* entrada_a_reemplazar = 
         es_tlb_fifo() ? get_by_fifo():
-        es_tlb_lru() ? get_by_lru();
+        es_tlb_lru() ? get_by_lru() : NULL;
     
     if(entrada_a_reemplazar == NULL) return;
 
@@ -42,7 +45,7 @@ void tlb_reemplazo(uint32_t nro_pag, uint32_t marco){
 }
 
 void tlb_add(uint32_t nro_pag, uint32_t marco){
-    t_entrada_tlb* nueva_entrada = malloc(t_entrada_tlb);
+    t_entrada_tlb* nueva_entrada = malloc(sizeof(t_entrada_tlb));
     nueva_entrada->nro_pagina = nro_pag;
     nueva_entrada->nro_marco = marco;
     nueva_entrada->indice_lru = ++lru_index;
@@ -68,7 +71,7 @@ uint32_t get_desplazamiento(uint32_t direccion_logica){
 }
 
 uint32_t get_marco(uint32_t nro_pagina){
-    if(tlb_habilitada){
+    if(tlb_habilitada()){
         t_entrada_tlb* entrada = tlb_get(nro_pagina);
         if(entrada != NULL){
             log_info(cpu_log, "PID: %d - TLB HIT - Pagina: %d", PID, nro_pagina);
@@ -79,12 +82,12 @@ uint32_t get_marco(uint32_t nro_pagina){
     }
     
     uint32_t* entradas_nivel = malloc(cant_niveles * sizeof(uint32_t));
-    for(int i = 1, i <= cant_niveles, i++) {
-        entradas_nivel[i-1] = floor(nro_pagina  / cant_entradas_tabla ^ (cant_niveles - 1)) % cant_entradas_tabla;
-    }
+    for(int i = 1; i <= cant_niveles; i++) 
+        entradas_nivel[i-1] = (uint32_t)floor(nro_pagina  / cant_entradas_tabla ^ (cant_niveles - 1)) % cant_entradas_tabla;
+    
     uint32_t marco = traer_marco(nro_pagina, entradas_nivel);
     
-    if(tlb_habilitada){
+    if(tlb_habilitada()){
         if(list_size(tlb) >= ENTRADAS_TLB)
             tlb_reemplazo(nro_pagina, marco);
         else
@@ -95,12 +98,14 @@ uint32_t get_marco(uint32_t nro_pagina){
 }
 
 uint32_t get_direccion_fisica(uint32_t direccion_logica){
-    uint32_t marco = get_marco(direccion_logica);
-    uint32_t desplazamiento = get_desplazamiento();
+    uint32_t nro_pagina = get_nro_pagina(direccion_logica);
+    uint32_t marco = get_marco(nro_pagina);
+    uint32_t desplazamiento = get_desplazamiento(direccion_logica);
     
     return (marco * tam_pagina) + desplazamiento;
 }
 
 uint32_t get_direccion_fisica_pagina(uint32_t nro_pagina){
-    return 1;
+    uint32_t marco = get_marco(nro_pagina);
+    return (marco * tam_pagina);
 }

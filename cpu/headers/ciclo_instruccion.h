@@ -5,7 +5,6 @@
 #include "cpu_funciones.h"
 #include "cpu_conexiones.h"
 #include "cpu_gestor.h"
-#include "mmu.h"
 
 void fetch();
 void decode(t_buffer* buffer);

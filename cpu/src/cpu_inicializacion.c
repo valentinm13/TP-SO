@@ -28,7 +28,6 @@ void inicializacion_cpu(){
     
     PID = -1;
     PC = -1;
-    sem_init(&sem_interrupciones,0,0);
     interrupcion_pendiente = false;
 
     if(cache_habilitada())

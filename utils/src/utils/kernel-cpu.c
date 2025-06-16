@@ -13,13 +13,13 @@ void enviar_proceso_a_ejecutar(uint32_t pid,uint32_t pc, int fd){
     enviar_paquete(paquete,fd);
 }
 
-proceso_a_ejecucion* recibir_proceso_a_ejecucion(int fd){
+proceso_kernel_cpu* recibir_proceso_a_ejecucion(int fd){
     t_buffer* buffer = recibir_buffer(fd);
-    proceso_a_ejecucion* proceso_a_ejecucion = malloc(sizeof(proceso_a_ejecucion));
-    proceso_a_ejecucion->pid = buffer_read_uint32(buffer);
-    proceso_a_ejecucion->pc = buffer_read_uint32(buffer);
+    proceso_kernel_cpu* proceso_kernel_cpu = malloc(sizeof(proceso_kernel_cpu));
+    proceso_kernel_cpu->pid = buffer_read_uint32(buffer);
+    proceso_kernel_cpu->pc = buffer_read_uint32(buffer);
     eliminar_buffer(buffer);
-    return proceso_a_ejecucion;
+    return proceso_kernel_cpu;
 }
 
 /************************* SYSCALL EXIT ************************/
@@ -102,4 +102,24 @@ uint32_t recibir_PC(int fd){
 }
 
 /**************************** DESALOJO ******************************/
-//TODO
+
+t_paquete* crear_desalojo_interrupcion(uint32_t pid, uint32_t pc){
+    t_paquete * paquete = crear_paquete(DESALOJO_INTERRUPCION);
+    buffer_add_uint32(paquete->buffer,pid);
+    buffer_add_uint32(paquete->buffer,pc);
+    return paquete;
+}
+
+void enviar_desalojo_interrupcion(uint32_t pid, uint32_t pc, int fd){
+    t_paquete* paquete = crear_desalojo_interrupcion(pid, pc);
+    enviar_paquete(paquete, fd);
+}
+
+proceso_kernel_cpu* recibir_desalojo_interrupcion(int fd){
+    t_buffer* buffer = recibir_buffer(fd);
+    proceso_kernel_cpu* proceso = malloc(sizeof(proceso));
+    proceso->pid = buffer_read_uint32(buffer);
+    proceso->pc = buffer_read_uint32(buffer);
+    eliminar_buffer(buffer);
+    return proceso;
+}

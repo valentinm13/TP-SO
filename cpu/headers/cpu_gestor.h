@@ -1,7 +1,10 @@
 #ifndef CPU_GESTOR_H
 #define CPU_GESTOR_H
 
+#include <math.h>
+#include <stdint.h>
 #include <semaphore.h>
+#include "mmu.h"
 #include "cpu_conexiones.h"
 #include "utils/headers/configuracion.h"
 #include "utils/headers/cliente.h"
@@ -30,8 +33,7 @@ extern uint32_t tam_pagina;
 extern uint32_t cant_niveles;
 extern uint32_t cant_entradas_tabla;
 
-bool interrupcion_pendiente;
-extern sem_t sem_interrupciones;
+extern bool interrupcion_pendiente;
 
 extern uint32_t PID;
 extern uint32_t PC;

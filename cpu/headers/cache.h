@@ -2,7 +2,7 @@
 #define CPU_CACHE_H
 
 #include "cpu_gestor.h"
-#include "mmu.h"
+#include "commons/string.h"
 
 void iniciar_cache();
 void* cache_get(uint32_t direccion_logica, uint32_t desplazamiento);
