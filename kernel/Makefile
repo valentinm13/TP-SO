@@ -77,6 +77,24 @@ clean:
 	-rm -rfv $(dir $(TEST) $(OBJS) $(OUT))
 	-for dir in $(SHARED_LIBPATHS) $(STATIC_LIBPATHS); do $(MAKE) -C $$dir clean; done
 
+.PHONY: cleanlogs
+cleanlogs:
+	-rm -fv logs/*.log
+
+.PHONY: archivelogs
+archivelogs:
+	@timestamp=$$(date +%d-%m_%H-%M-%S); \
+	found=false; \
+	for log in logs/*.log; do \
+		if [ -f "$$log" ]; then \
+			mv "$$log" "$${log%.log}_$${timestamp}.log"; \
+			found=true; \
+		fi; \
+	done;
+
+.PHONY: al
+al: archivelogs
+
 $(OUT): $(OBJS) | $(dir $(OUT))
 	$(call compile_out)
 
