@@ -107,11 +107,30 @@ t_entrada_cache* get_reemplazo_by_clock(){
 
     return entry;
 }
-t_entrada_cache* get_reemplazo_by_clock_M(){
-    t_entrada_cache* entry = list_get(_entradas_cache, ULTIMO_INDICE_CLOCK);
-    //TODO implementar clock M
-    return entry;
+
+t_entrada_cache* get_reemplazo_by_clock_M() {
+    t_entrada_cache* entry;
+    int vueltas = 0;
+    int total = list_size(_entradas_cache);
+
+    while (vueltas < 2) {
+        entry = list_get(_entradas_cache, ULTIMO_INDICE_CLOCK);
+        if (!entry->uso && !entry->modificado) {
+            return entry; 
+        
+        if (vueltas == 1 && !entry->uso && entry->modificado) {
+            return entry; 
+        }
+        entry->uso = false;
+        ULTIMO_INDICE_CLOCK = (ULTIMO_INDICE_CLOCK + 1) % total;
+        if (ULTIMO_INDICE_CLOCK == 0) {
+            vueltas++;
+        }
+    }
+    return list_get(_entradas_cache, ULTIMO_INDICE_CLOCK);
 }
+
+
 
 void limpiar_entrada(t_entrada_cache* entrada){
     if(entrada->modificado)
