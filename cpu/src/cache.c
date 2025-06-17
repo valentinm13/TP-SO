@@ -29,7 +29,7 @@ void cache_set(uint32_t nro_pag, uint32_t desplazamiento, void* valor){
 }
 
 t_entrada_cache* get_entrada_cache(uint32_t nro_pagina){
-    sleep(RETARDO_CACHE);
+    usleep(RETARDO_CACHE);
 
     bool _entry_match(void* ptr) {
         t_entrada_cache* entry = (t_entrada_cache*) ptr;
