@@ -7,8 +7,8 @@ void atender_kernel(int fd){
         switch (cop_op){
             case SOLICITUD_NUEVO_PROCESO:
                 solicitud_nuevo_proceso* solicitud_nuevo_proceso = recibir_solicitud_nuevo_proceso(fd);
-                log_info(memoria_log,"Solicitud de nuevo proceso recibida de pid:%d",solicitud_nuevo_proceso->pid);
-                nuevo_proceso_en_memoria(solicitud_nuevo_proceso->pid,solicitud_nuevo_proceso->tamanio,solicitud_nuevo_proceso->file_name,fd);
+                log_info(memoria_log,"Solicitud de nuevo proceso recibida de pid: %d",solicitud_nuevo_proceso->pid);
+                nuevo_proceso_en_memoria(solicitud_nuevo_proceso->pid, solicitud_nuevo_proceso->tamanio, solicitud_nuevo_proceso->file_name, fd);
                 liberar_solicitud_nuevo_proceso(solicitud_nuevo_proceso);
                 break;
             case SOLICITUD_FINALIZAR_PROCESO:

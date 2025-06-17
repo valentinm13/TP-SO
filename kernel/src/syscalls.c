@@ -15,7 +15,7 @@ void probar_planificar_lp(){ // Para probar las funciones del planificador
 void probar_io(){ // Para probar las la syscall io
     esperar_enter();
     t_pcb* proceso1 = crear_pcb("archivo1",500);
-    t_pcb* proceso2 = crear_pcb("archivo1",500);
+    // t_pcb* proceso2 = crear_pcb("archivo1",500);
     t_pcb* proceso3 = crear_pcb("archivo1",500);
     t_pcb* proceso4 = crear_pcb("archivo1",500);
     syscall_IO(proceso1,"MOUSE",99999);
