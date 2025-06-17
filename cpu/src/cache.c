@@ -96,7 +96,7 @@ t_entrada_cache* cache_reemplazo(uint32_t nro_pagina, void* contenido) {
 t_entrada_cache* get_reemplazo_by_clock(){
     t_entrada_cache* entry;
     for(entry = list_get(_entradas_cache, ULTIMO_INDICE_CLOCK);
-        entry->uso == true);
+        entry->uso == true;
         entry = list_get(_entradas_cache, ++ULTIMO_INDICE_CLOCK))
     {
         entry->uso= false;
