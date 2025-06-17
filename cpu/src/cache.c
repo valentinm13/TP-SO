@@ -117,7 +117,7 @@ t_entrada_cache* get_reemplazo_by_clock_M() {
         entry = list_get(_entradas_cache, ULTIMO_INDICE_CLOCK);
         if (!entry->uso && !entry->modificado) {
             return entry; 
-        
+        }
         if (vueltas == 1 && !entry->uso && entry->modificado) {
             return entry; 
         }
