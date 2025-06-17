@@ -52,7 +52,6 @@ void instruccion_goto(uint32_t nuevo_pc){
 void instruccion_init_proc(char* archivo, uint32_t tamano){
     log_info(cpu_log, "## PID: %d - Ejecutando: INIT_PROC - %s %d", PID, archivo, tamano);
     enviar_syscall_INIT_PROC(archivo, tamano, 0, fd_dispatch);
-    recibir_respuesta_ok(fd_dispatch);
     free(archivo);
     PC++;
 }
