@@ -1,6 +1,9 @@
 #include "../headers/ciclo_instruccion.h"
 
 void fetch(){
+    if(PID == -1)
+        return;
+
     log_info(cpu_log, "## PID: %d - FETCH - Program Counter: %d", PID, PC);
     t_buffer* instruccion_serializada = traer_instruccion();
 
