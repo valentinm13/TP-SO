@@ -123,3 +123,11 @@ proceso_kernel_cpu* recibir_desalojo_interrupcion(int fd){
     eliminar_buffer(buffer);
     return proceso;
 }
+
+/**************************** INTERRUPCION ******************************/
+
+void enviar_interrupion(int fd){
+    t_paquete* paquete = crear_paquete(INTERRUPCION);
+    enviar_paquete(paquete,INTERRUPCION);
+}
+

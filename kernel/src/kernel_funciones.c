@@ -398,6 +398,8 @@ t_cpu *crear_cpu(char *id, int fd_dispatch, int fd_interrupt){
     cpu->fd_dispatch = fd_dispatch;
     cpu->fd_interrupt = fd_interrupt;
     cpu->proceso_actual = NULL;
+    // Inicializamos el semáforo individual en 1 (disponible)
+    sem_init(&cpu->sem_cpu, 0, 1);
 
     return cpu;
 }
@@ -448,6 +450,7 @@ void liberar_cpu(t_cpu* cpu){
     if(cpu){
         cpu->estado = LIBRE;
         cpu->proceso_actual = NULL;
+        sem_post(&cpu->sem_cpu);      
         sem_post(&sem_cpus_libres);
     }
 }

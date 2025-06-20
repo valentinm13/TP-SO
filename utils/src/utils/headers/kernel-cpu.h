@@ -48,4 +48,7 @@ t_paquete* crear_desalojo_interrupcion(uint32_t pid, uint32_t pc);
 void enviar_desalojo_interrupcion(uint32_t pid, uint32_t pc, int fd);
 proceso_kernel_cpu* recibir_desalojo_interrupcion(int fd);
 
+/**************************** INTERRUPCION ******************************/
+void enviar_interrupion(int fd);
+
 #endif

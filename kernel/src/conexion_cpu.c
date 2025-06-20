@@ -44,8 +44,8 @@ void atender_cpu_dispatch(t_cpu* cpu) {
                 syscall_io* syscall_io = recibir_syscall_IO(cpu->fd_dispatch);
                 actualizar_pc_de_proceso(cpu->proceso_actual,syscall_io->pc); 
                 syscall_IO(cpu->proceso_actual,syscall_io->nombre_io,syscall_io->tiempo);
-                liberar_syscall_IO(syscall_io);
                 liberar_cpu(cpu);
+                liberar_syscall_IO(syscall_io);
                 break;
 
             case SYSCALL_DUMP_MEMORY:
@@ -55,6 +55,13 @@ void atender_cpu_dispatch(t_cpu* cpu) {
                 liberar_cpu(cpu);
                 break;
 
+            case DESALOJO_INTERRUPCION:
+                proceso_kernel_cpu* proceso_desalojado = recibir_desalojo_interrupcion(cpu->fd_dispatch);
+                t_pcb* proceso = cpu->proceso_actual;
+                liberar_cpu(cpu); // Libero la CPU lo mas rapido posible. 
+                log_debug(kernel_log, "Desalojo por Interrupcion de CPU[%s] - Proceso<%d>",cpu->id,proceso_desalojado->pid);
+                actualizar_pc_de_proceso(cpu->proceso_actual,recibir_PC(cpu->fd_dispatch));
+                agregar_proceso_a_ready(proceso); 
             case ERROR:
                 log_error(kernel_log, "Desconexión de CPU_DISPATCH [%s]", cpu->id);
                 return; 

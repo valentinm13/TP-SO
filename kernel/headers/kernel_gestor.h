@@ -91,6 +91,7 @@ typedef struct{
     int fd_interrupt;
     estado estado;
     t_pcb* proceso_actual;
+    sem_t sem_cpu; 
 }t_cpu;
 
 /************** IO *******************/

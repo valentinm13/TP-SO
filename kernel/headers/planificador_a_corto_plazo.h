@@ -8,7 +8,6 @@ void* planificador_corto_plazo(void* _);
 t_pcb* elegir_proceso_ready();
 void enviar_proceso_a_cpu(t_cpu* cpu, t_pcb* proceso);
 t_cpu* obtener_cpu_libre();
-
-void* planificador_corto_plazo_proxima_version(void* _);
+t_cpu* buscar_cpu_victima(t_pcb* proceso);
 
 #endif
