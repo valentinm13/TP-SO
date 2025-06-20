@@ -180,7 +180,7 @@ void* recibir_contenido_pagina(int fd){
 
  /********************** ACTUALIZACION PAGINA *********************/
 
-  t_paquete* crear_actualizacion_pagina(uint32_t direccion_fisica,uint32_t tamanio,char* contenido){
+  t_paquete* crear_actualizacion_pagina(uint32_t direccion_fisica,uint32_t tamanio,void* contenido){
     t_paquete* paquete = crear_paquete(ACTUALIZACION_PAGINA);
     buffer_add_uint32(paquete->buffer,direccion_fisica);
     buffer_add_contenido(paquete->buffer,tamanio,contenido);

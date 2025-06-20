@@ -80,7 +80,7 @@ void* recibir_contenido_pagina(int fd);
     void* contenido;
  }actualizacion_pagina;
 
-t_paquete* crear_actualizacion_pagina(uint32_t direccion_fisica,uint32_t tamanio,char* contenido);
+t_paquete* crear_actualizacion_pagina(uint32_t direccion_fisica,uint32_t tamanio,void* contenido);
 void enviar_actualizacion_pagina(uint32_t direccion_fisica ,uint32_t tamanio,void* contenido,int fd);
 actualizacion_pagina* recibir_actualizacion_pagina(int fd);
 void liberar_actualizacion_pagina(actualizacion_pagina* actualizacion_pagina);
