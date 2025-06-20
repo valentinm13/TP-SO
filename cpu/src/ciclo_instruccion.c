@@ -16,7 +16,7 @@ void fetch(){
 void decode(t_buffer* buffer){
     log_debug(cpu_log, "Decodifico instruccion");
     char* codigo = buffer_read_string(buffer);
-
+    PC++;
     log_debug(cpu_log, "Recibido codigo de instruccion %s", codigo);
 
     if (string_equals_ignore_case("NOOP", codigo))
