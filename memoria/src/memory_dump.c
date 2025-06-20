@@ -1,15 +1,5 @@
 #include "../headers/memory_dump.h"
 
-void ejecutar_memory_dump(uint32_t pid,int fd){
-    t_proceso* proceso = buscar_proceso(pid);
-    if (proceso == NULL) {
-        log_error(memoria_log, "No se encontró el proceso con PID %d", pid);
-        return;
-    }
-    memory_dump(proceso);
-    enviar_respuesta_ok(fd);
-}
-
 void memory_dump(t_proceso* proceso) {
     int* marcos = obtener_marcos_de_proceso(proceso);
     int paginas_totales = calcular_cantidad_de_paginas(proceso->tamanio);

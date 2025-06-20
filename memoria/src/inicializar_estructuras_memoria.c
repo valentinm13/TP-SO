@@ -21,7 +21,7 @@ void inicializar_memoria_usuario() {
 
     memoria_usuario = malloc(TAM_MEMORIA); // Podria reserva solo la cantidad necesaria para los marcos
     if (!memoria_usuario) {
-        perror("Error al reservar memoria de usuario");
+        log_error(memoria_log,"Error al reservar memoria de usuario");
         exit(EXIT_FAILURE);
     }
 

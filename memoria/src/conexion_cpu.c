@@ -49,3 +49,41 @@ void atender_CPU(int fd){
         }
     }
 }
+
+void ejecutar_solicitud_instruccion(uint32_t pid, uint32_t pc, int fd){
+    t_instruccion* instruccion = obtener_instruccion(pid,pc);
+    if(instruccion != NULL){
+        enviar_instruccion(instruccion->codigo,instruccion->parametros,fd);
+    }
+}
+
+void ejecutar_obtencion_de_marco(uint32_t pid,uint32_t* entradas_por_nivel,int fd){
+    t_proceso* proceso = buscar_proceso(pid);
+    if(proceso != NULL){
+        int marco = obtener_marco_desde_entradas(proceso->tabla_raiz,entradas_por_nivel);
+        enviar_marco(marco,fd);
+    }
+}
+
+void ejecutar_solicitud_read(uint32_t direccion_fisica,uint32_t tamanio,int fd){
+    char* contenido = memoria_read(direccion_fisica,tamanio);
+    enviar_contenido_read(contenido,fd);
+    free(contenido);
+}
+
+void ejecutar_solicitud_write(uint32_t direccion_fisica,char* contenido,int fd){
+    memoria_write(direccion_fisica,contenido);
+    enviar_respuesta_ok(fd);
+}
+
+void ejecutar_solicitud_contenido_pagina(uint32_t direccion_fisica, int fd){
+    void* contenido_pagina = leer_memoria_fisica(direccion_fisica);
+    if(contenido_pagina != NULL){
+        enviar_contenido_pagina(TAM_PAGINA,contenido_pagina,fd);
+    }
+}
+
+void ejecutar_actualizacion_pagina(uint32_t direccion_fisica,void* contenido,int fd){
+    actualizar_pagina(direccion_fisica,contenido);
+    enviar_respuesta_ok(fd);
+}

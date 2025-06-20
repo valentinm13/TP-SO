@@ -13,7 +13,7 @@ t_list* parsear_instrucciones(char* nombre_archivo) {
     char* path_archivo = crear_path_completo_archivo(nombre_archivo);
     FILE* archivo = fopen(path_archivo, "r");
     if (!archivo) {
-        perror("Error abriendo archivo de instrucciones");
+        log_error(memoria_log,"Error abriendo archivo de instrucciones:%s",nombre_archivo);
         return NULL;
     }
 
@@ -117,11 +117,5 @@ t_instruccion* obtener_instruccion(uint32_t pid, uint32_t pc){
     return NULL;
 }
 
-void ejecutar_solicitud_instruccion(uint32_t pid, uint32_t pc, int fd){
-    t_instruccion* instruccion = obtener_instruccion(pid,pc);
-    if(instruccion != NULL){
-        enviar_instruccion(instruccion->codigo,instruccion->parametros,fd);
-    }
-}
 
 

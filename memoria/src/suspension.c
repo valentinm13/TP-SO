@@ -1,26 +1,5 @@
 #include "../headers/suspension.h"
 
-void ejecutar_suspension_proceso(uint32_t pid,int fd){
-    t_proceso* proceso = buscar_proceso(pid);
-    if (proceso == NULL) {
-        log_error(memoria_log, "No se encontró el proceso con PID %d", pid);
-        return;
-    }
-    suspender_proceso(proceso);
-    enviar_respuesta_ok(fd);
-}
-
-void ejecutar_des_suspension_proceso(uint32_t pid,int fd){
-    t_proceso* proceso = buscar_proceso(pid);
-    if (proceso == NULL) {
-        log_error(memoria_log, "No se encontró el proceso con PID %d", pid);
-        return;
-    }
-    des_suspender_proceso(proceso);
-    enviar_respuesta_ok(fd);
-}
-
-
 void suspender_proceso(t_proceso* proceso) {
     int paginas = calcular_cantidad_de_paginas(proceso->tamanio);
     int* marcos = obtener_marcos_de_proceso(proceso);

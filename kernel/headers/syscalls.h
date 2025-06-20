@@ -5,7 +5,6 @@
 
 // Funciones para probar planificacion
 void probar_planificar_lp(void);
-void probar_susp_ready(char* archivo,uint32_t tamanio);
 void probar_io();
 
 /**************** SYSCALLS ****************/
@@ -40,7 +39,7 @@ void cambiar_proceso_a_ready_correspondiente(t_pcb* proceso);
 
 // Funciones de planificación
 void intentar_iniciar_procesos();
-bool obtener_proceso_a_iniciar(t_pcb** proceso, t_list** lista_origen);
+bool hay_proceso_disponible(t_pcb** proceso, t_list** lista_origen);
 
 void manejar_planificacion_new(t_pcb* proceso);
 void aplicar_algoritmo_planificacion(t_list* lista, t_pcb* proceso);

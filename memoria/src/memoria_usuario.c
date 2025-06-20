@@ -1,23 +1,6 @@
 #include "../headers/memoria_usuario.h"
 
 
-void nuevo_proceso_en_memoria(uint32_t pid, uint32_t tamanio, char* nombre_archivo,int fd){
-    if(memoria_max_por_proceso >= tamanio){
-        if(hay_memoria_suficiente(tamanio)){
-        crear_proceso_en_memoria(pid,tamanio,nombre_archivo);
-        enviar_respuesta_ok(fd);
-        }
-        else{
-            log_warning(memoria_log,"No hay suficiente memoria disponible para iniciar el proceso<%d>",pid);
-            enviar_respuesta_error(fd);
-        }
-    }
-    else{
-        log_warning(memoria_log,"EL proceso<%d> supera el tamanio maximo que es posible para un proceso",pid);
-        enviar_respuesta_error(fd);
-    }
-}
-
 void crear_proceso_en_memoria(uint32_t pid, uint32_t tamanio, char* nombre_archivo){
     t_proceso* proceso = crear_proceso(pid,tamanio);
     proceso->instrucciones = parsear_instrucciones(nombre_archivo);
@@ -28,18 +11,13 @@ void crear_proceso_en_memoria(uint32_t pid, uint32_t tamanio, char* nombre_archi
     free(marcos);
 }
 
-
-void eliminar_proceso_en_memoria(uint32_t pid,int fd){
-    t_proceso* proceso = buscar_proceso(pid);
-    if(proceso != NULL){
+void eliminar_proceso_memoria(t_proceso* proceso){
+    if(proceso!= NULL){
         liberar_instrucciones(proceso);
         liberar_memoria_proceso(proceso);
         liberar_paginas_en_swap(proceso);
         free(proceso);
-        enviar_respuesta_ok(fd);
-        return;
     }
-    enviar_respuesta_error(fd);
 }
 
 void escribir_memoria_fisica(uint32_t direccion, void* valor, uint32_t tamanio) {
@@ -75,25 +53,3 @@ char* memoria_read(uint32_t direccion_fisica, uint32_t tamanio) {
     return buffer;
 }
 
-void ejecutar_solicitud_read(uint32_t direccion_fisica,uint32_t tamanio,int fd){
-    char* contenido = memoria_read(direccion_fisica,tamanio);
-    enviar_contenido_read(contenido,fd);
-    free(contenido);
-}
-
-void ejecutar_solicitud_write(uint32_t direccion_fisica,char* contenido,int fd){
-    memoria_write(direccion_fisica,contenido);
-    enviar_respuesta_ok(fd);
-}
-
-void ejecutar_solicitud_contenido_pagina(uint32_t direccion_fisica, int fd){
-    void* contenido_pagina = leer_memoria_fisica(direccion_fisica);
-    if(contenido_pagina != NULL){
-        enviar_contenido_pagina(TAM_PAGINA,contenido_pagina,fd);
-    }
-}
-
-void ejecutar_actualizacion_pagina(uint32_t direccion_fisica,void* contenido,int fd){
-    actualizar_pagina(direccion_fisica,contenido);
-    enviar_respuesta_ok(fd);
-}

@@ -12,6 +12,5 @@ void destruir_instruccion(void* instr_ptr);
 void liberar_instrucciones(t_proceso* proceso);
 
 t_instruccion* obtener_instruccion(uint32_t pid, uint32_t pc);
-void ejecutar_solicitud_instruccion(uint32_t pid, uint32_t pc, int fd);
 
 #endif // INSTRUCCIONES_H

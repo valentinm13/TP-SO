@@ -179,13 +179,6 @@ t_entrada_pagina* obtener_entrada_final(t_tabla_paginas* raiz, int pagina_logica
     return actual->entradas[indice_final];
 }
 
-void ejecutar_obtencion_de_marco(uint32_t pid,uint32_t* entradas_por_nivel,int fd){
-    t_proceso* proceso = buscar_proceso(pid);
-    if(proceso != NULL){
-        int marco = obtener_marco_desde_entradas(proceso->tabla_raiz,entradas_por_nivel);
-        enviar_marco(marco,fd);
-    }
-}
 
 int obtener_marco_desde_entradas(t_tabla_paginas* tabla_raiz, uint32_t* entradas_por_nivel) {
     t_tabla_paginas* actual = tabla_raiz;
