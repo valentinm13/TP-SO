@@ -10,15 +10,15 @@ void instruccion_noop(){
 }
 
 void instruccion_read(uint32_t direccion, uint32_t tamano){
-    uint32_t nro_pag = get_nro_pagina(direccion);
-    uint32_t direccion_fisica = get_direccion_fisica(direccion);
-    uint32_t desplazamiento = get_desplazamiento(direccion);
     log_info(cpu_log, "## PID: %d - Ejecutando: READ - %d %d", PID, direccion, tamano);
+    uint32_t nro_pag = get_nro_pagina(direccion);
+    uint32_t desplazamiento = get_desplazamiento(direccion);
     if(cache_habilitada()){
         char* datos_de_cache = cache_get(nro_pag, desplazamiento);
-        log_info(cpu_log, "PID: %d - Acción: LEER - Dirección Física: %d - Valor: %s", PID, direccion_fisica, datos_de_cache);
+        log_info(cpu_log, "PID: %d - Acción: LEER de cache: pagina %d desplazamiento %d - Valor: %s", PID, nro_pag, desplazamiento, datos_de_cache);
     }
     else{
+        uint32_t direccion_fisica = get_direccion_fisica(direccion);
         enviar_solicitud_read(direccion_fisica, tamano, fd_memoria);
         char* datos_de_memoria = recibir_contenido_read(fd_memoria);
         log_info(cpu_log, "PID: %d - Acción: LEER - Dirección Física: %d - Valor: %s", PID, direccion_fisica, datos_de_memoria);
@@ -28,14 +28,14 @@ void instruccion_read(uint32_t direccion, uint32_t tamano){
 
 void instruccion_write(uint32_t direccion, char* datos){
     uint32_t nro_pag = get_nro_pagina(direccion);
-    uint32_t direccion_fisica = get_direccion_fisica(direccion);
     uint32_t desplazamiento = get_desplazamiento(direccion);
     log_info(cpu_log, "## PID: %d - Ejecutando: WRITE - %d %s", PID, direccion, datos);
-    log_info(cpu_log, "PID: %d - Acción: ESCRIBIR - Dirección Física: %d - Valor: %s", PID, direccion_fisica, datos);
     if(cache_habilitada()){
         cache_set(nro_pag, desplazamiento, datos);
     }
     else {
+        uint32_t direccion_fisica = get_direccion_fisica(direccion);
+        log_info(cpu_log, "PID: %d - Acción: ESCRIBIR - Dirección Física: %d - Valor: %s", PID, direccion_fisica, datos);
         enviar_solicitud_write(direccion_fisica, datos, fd_memoria);
         if(!recibir_respuesta_ok(fd_memoria))
             log_error(cpu_log, "PID: %d - Error al intentar escribir en memoria.", PID);

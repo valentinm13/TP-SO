@@ -130,8 +130,6 @@ t_entrada_cache* get_reemplazo_by_clock_M() {
     return list_get(_entradas_cache, ULTIMO_INDICE_CLOCK);
 }
 
-
-
 void limpiar_entrada(t_entrada_cache* entrada){
     if(entrada->modificado)
         actualizar_pagina(entrada->nro_pagina, entrada->contenido);

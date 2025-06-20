@@ -82,8 +82,10 @@ uint32_t get_marco(uint32_t nro_pagina){
     }
     
     uint32_t* entradas_nivel = malloc(cant_niveles * sizeof(uint32_t));
-    for(int i = 1; i <= cant_niveles; i++) 
+    for(int i = 1; i <= cant_niveles; i++){
         entradas_nivel[i-1] = (uint32_t)floor(nro_pagina  / cant_entradas_tabla ^ (cant_niveles - i)) % cant_entradas_tabla;
+        log_trace(cpu_log, "PID: %d - solicitando marco - nivel %d entrada %d", PID, i, entradas_nivel[i-1]);
+    }
     
     uint32_t marco = traer_marco(nro_pagina, entradas_nivel);
     

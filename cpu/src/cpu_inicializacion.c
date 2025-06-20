@@ -30,6 +30,7 @@ void inicializacion_cpu(){
     PC = -1;
     interrupcion_pendiente = false;
 
+    iniciar_mmu();
     if(cache_habilitada())
         iniciar_cache();
 }

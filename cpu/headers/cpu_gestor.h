@@ -45,6 +45,7 @@ extern int fd_memoria;
 extern void fetch();
 extern bool cache_habilitada();
 extern void iniciar_cache();
+extern void iniciar_mmu();
 extern uint32_t get_nro_pagina(uint32_t direccion_logica);
 
 #endif

@@ -84,12 +84,21 @@ cleanlogs:
 .PHONY: archivelogs
 archivelogs:
 	@timestamp=$$(date +%d-%m_%H-%M-%S); \
-	found=false; \
+	archive_dir="logs/archivados"; \
+	mkdir -p $$archive_dir; \
 	for log in logs/*.log; do \
-		if [ -f "$$log" ]; then \
-			mv "$$log" "$${log%.log}_$${timestamp}.log"; \
-			found=true; \
-		fi; \
+		filename=$$(basename "$$log"); \
+		case "$$filename" in \
+			*_??-??_??-??-??.log) \
+				# ya tiene timestamp, lo ignoramos \
+				continue ;; \
+			*) \
+				if [ -f "$$log" ]; then \
+					newname="$${filename%.log}_$${timestamp}.log"; \
+					mv "$$log" "$$archive_dir/$$newname"; \
+					echo "Archived: $$log -> $$archive_dir/$$newname"; \
+				fi ;; \
+		esac \
 	done;
 
 .PHONY: al
