@@ -155,6 +155,9 @@ void actualizar_pagina(uint32_t nro_pagina, void* contenido){
 
 void* get_contenido_pagina(uint32_t nro_pagina){
     uint32_t direccion_fisica = get_direccion_fisica_pagina(nro_pagina);
+    if(direccion_fisica == -1)
+        return NULL;
+
     enviar_solicitud_contenido_pagina(direccion_fisica, fd_memoria);
     void* contenido = recibir_contenido_pagina(fd_memoria);
     return contenido;

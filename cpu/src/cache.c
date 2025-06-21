@@ -16,6 +16,9 @@ void iniciar_cache(){
 
 char* cache_get(uint32_t nro_pag, uint32_t desplazamiento){
     t_entrada_cache* entrada = get_entrada_cache(nro_pag);
+    if(entrada == NULL)
+        return NULL;
+
     entrada->uso = true;
     char* contenido = (char*) entrada->contenido + desplazamiento;
     return contenido;
@@ -23,6 +26,9 @@ char* cache_get(uint32_t nro_pag, uint32_t desplazamiento){
 
 void cache_set(uint32_t nro_pag, uint32_t desplazamiento, char* valor){
     t_entrada_cache* entrada = get_entrada_cache(nro_pag);
+    if(entrada == NULL)
+        return;
+
     uint32_t longitud = strlen(valor);
     memcpy(entrada->contenido + desplazamiento, valor, longitud);
 }
@@ -44,6 +50,10 @@ t_entrada_cache* get_entrada_cache(uint32_t nro_pagina){
     log_info(cpu_log, "PID: %d - Cache Miss - Pagina: %d", PID, nro_pagina);
 
     void* contenido = get_contenido_pagina(nro_pagina);
+    if(contenido == NULL){
+        log_error(cpu_log, "PID: %d - Cache - no se pudo obtener pagina %d de memoria", PID, nro_pagina); //No deberia ocurrir nunca
+        return NULL;
+    }
 
     if(list_size(_entradas_cache) < ENTRADAS_CACHE)
         return cache_add(nro_pagina, contenido);

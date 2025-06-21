@@ -82,14 +82,20 @@ uint32_t get_marco(uint32_t nro_pagina){
     }
     
     uint32_t* entradas_nivel = malloc(cant_niveles * sizeof(uint32_t));
+    char* entradas_log = string_new();
     for(int i = 1; i <= cant_niveles; i++){
         int exp = cant_niveles - i;
         int divisor = pow(cant_entradas_tabla, exp);
-        entradas_nivel[i-1] = (nro_pagina / divisor) % cant_entradas_tabla;
-        log_trace(cpu_log, "PID: %d - solicitando marco - nivel %d entrada %d", PID, i, entradas_nivel[i-1]);
+        entradas_nivel[i-1] = (uint32_t)floor(nro_pagina / divisor) % cant_entradas_tabla;
+        string_append(&entradas_log, string_from_format("\n\tNivel %d - Entrada %d", i, entradas_nivel[i-1]));
     }
-    
+
+    log_debug(cpu_log, "PID: %d - solicitando marco %s", PID, entradas_log);
     uint32_t marco = traer_marco(nro_pagina, entradas_nivel);
+    if(marco == -1){
+        log_error(cpu_log, "PID: %d - Error al intentar obtener marco - pagina %d %s", PID, nro_pagina, entradas_log);
+        return -1;
+    }
     
     if(tlb_habilitada()){
         if(list_size(tlb) >= ENTRADAS_TLB)
@@ -103,7 +109,11 @@ uint32_t get_marco(uint32_t nro_pagina){
 
 uint32_t get_direccion_fisica(uint32_t direccion_logica){
     uint32_t nro_pagina = get_nro_pagina(direccion_logica);
+
     uint32_t marco = get_marco(nro_pagina);
+    if(marco == -1)
+        return -1;
+
     uint32_t desplazamiento = get_desplazamiento(direccion_logica);
     
     return (marco * tam_pagina) + desplazamiento;
@@ -111,5 +121,8 @@ uint32_t get_direccion_fisica(uint32_t direccion_logica){
 
 uint32_t get_direccion_fisica_pagina(uint32_t nro_pagina){
     uint32_t marco = get_marco(nro_pagina);
+    if(marco == -1)
+        return -1;
+
     return (marco * tam_pagina);
 }

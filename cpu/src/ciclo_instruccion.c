@@ -14,10 +14,9 @@ void fetch(){
 }
 
 void decode(t_buffer* buffer){
-    log_debug(cpu_log, "Decodifico instruccion");
     char* codigo = buffer_read_string(buffer);
     PC++;
-    log_debug(cpu_log, "Recibido codigo de instruccion %s", codigo);
+    log_trace(cpu_log, "Recibido codigo de instruccion %s", codigo);
 
     if (string_equals_ignore_case("NOOP", codigo))
         instruccion_noop();
@@ -25,10 +24,10 @@ void decode(t_buffer* buffer){
     else if(string_equals_ignore_case("WRITE", codigo)){
         char* direccion_string = buffer_read_string(buffer);
         uint32_t direccion = atoi(direccion_string);
-        log_debug(cpu_log, "Recibido parametro direccion %d (%s)", direccion, direccion_string);
+        log_trace(cpu_log, "Recibido parametro direccion %d (%s)", direccion, direccion_string);
 
         char* datos = buffer_read_string(buffer);
-        log_debug(cpu_log, "Recibido parametro datos %s", datos);
+        log_trace(cpu_log, "Recibido parametro datos %s", datos);
 
         instruccion_write(direccion, datos);
     }
@@ -36,11 +35,11 @@ void decode(t_buffer* buffer){
     else if(string_equals_ignore_case("READ", codigo)){
         char* direccion_string = buffer_read_string(buffer);
         uint32_t direccion = atoi(direccion_string);
-        log_debug(cpu_log, "Recibido parametro direccion %d (%s)", direccion, direccion_string);
+        log_trace(cpu_log, "Recibido parametro direccion %d (%s)", direccion, direccion_string);
 
         char* tamano_string = buffer_read_string(buffer);
         u_int32_t tamano = atoi(tamano_string);
-        log_debug(cpu_log, "Recibido parametro tamano %d (%s)", tamano, tamano_string);
+        log_trace(cpu_log, "Recibido parametro tamano %d (%s)", tamano, tamano_string);
 
         instruccion_read(direccion, tamano);
     }
@@ -48,29 +47,29 @@ void decode(t_buffer* buffer){
     else if(string_equals_ignore_case("GOTO", codigo)){
         char* pc_string = buffer_read_string(buffer);
         u_int32_t nuevo_pc = atoi(pc_string);
-        log_debug(cpu_log, "Recibido parametro pc %d (%s)", nuevo_pc, pc_string);
+        log_trace(cpu_log, "Recibido parametro pc %d (%s)", nuevo_pc, pc_string);
 
         instruccion_goto(nuevo_pc);
     }
 
     else if(string_equals_ignore_case("IO", codigo)){
         char* dispositivo = buffer_read_string(buffer);
-        log_debug(cpu_log, "Recibido parametro dispositivo %s", dispositivo);
+        log_trace(cpu_log, "Recibido parametro dispositivo %s", dispositivo);
         
         char* tiempo_string = buffer_read_string(buffer);
         u_int32_t tiempo = atoi(tiempo_string);
-        log_debug(cpu_log, "Recibido parametro tiempo %d (%s)", tiempo, tiempo_string);
+        log_trace(cpu_log, "Recibido parametro tiempo %d (%s)", tiempo, tiempo_string);
         
         instruccion_io(dispositivo, tiempo);
     }
 
     else if(string_equals_ignore_case("INIT_PROC", codigo)){
         char* archivo = buffer_read_string(buffer);
-        log_debug(cpu_log, "Recibido parametro archivo %s", archivo);
+        log_trace(cpu_log, "Recibido parametro archivo %s", archivo);
         
         char* tamano_string = buffer_read_string(buffer);
         u_int32_t tamano = atoi(tamano_string);
-        log_debug(cpu_log, "Recibido parametro tamano %d (%s)", tamano, tamano_string);
+        log_trace(cpu_log, "Recibido parametro tamano %d (%s)", tamano, tamano_string);
         
         instruccion_init_proc(archivo, tamano);
     }
