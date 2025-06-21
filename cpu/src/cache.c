@@ -14,18 +14,17 @@ void iniciar_cache(){
     _entradas_cache = list_create();
 }
 
-void* cache_get(uint32_t nro_pag, uint32_t desplazamiento){
+char* cache_get(uint32_t nro_pag, uint32_t desplazamiento){
     t_entrada_cache* entrada = get_entrada_cache(nro_pag);
     entrada->uso = true;
-    void** contenido = entrada->contenido;
-    return contenido[desplazamiento];
+    char* contenido = (char*) entrada->contenido + desplazamiento;
+    return contenido;
 }
 
-void cache_set(uint32_t nro_pag, uint32_t desplazamiento, void* valor){
+void cache_set(uint32_t nro_pag, uint32_t desplazamiento, char* valor){
     t_entrada_cache* entrada = get_entrada_cache(nro_pag);
-    void** contenido = entrada->contenido;
-    contenido[desplazamiento] = valor;
-    entrada->modificado = true;
+    uint32_t longitud = strlen(valor);
+    memcpy(entrada->contenido + desplazamiento, valor, longitud);
 }
 
 t_entrada_cache* get_entrada_cache(uint32_t nro_pagina){

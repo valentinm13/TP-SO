@@ -5,8 +5,8 @@
 #include "commons/string.h"
 
 void iniciar_cache();
-void* cache_get(uint32_t nro_pag, uint32_t desplazamiento);
-void cache_set(uint32_t nro_pag, uint32_t desplazamiento, void* valor);
+char* cache_get(uint32_t nro_pag, uint32_t desplazamiento);
+void cache_set(uint32_t nro_pag, uint32_t desplazamiento, char* valor);
 void limpiar_cache();
 
 typedef struct {
