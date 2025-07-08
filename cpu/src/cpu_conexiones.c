@@ -1,5 +1,7 @@
 #include "../headers/cpu_conexiones.h"
 
+void recibir_proceso();
+
 void iniciar_conexiones(){
     conectar_a_kernel();
     conectar_a_memoria();
@@ -64,13 +66,8 @@ void* atender_dispatch(void* arg) {
         int codigo = recibir_operacion(fd); // Libera la conexion si recibe error.
         switch (codigo) {
             case PROCESO_A_EXEC:
-                log_info(cpu_log, "Recibido CPU_KERNEL_DISPATCH por dispatch");
-                proceso_kernel_cpu* proceso_kernel_cpu = recibir_proceso_a_ejecucion(fd);
-                PID = proceso_kernel_cpu->pid;
-                PC = proceso_kernel_cpu->pc;
-                log_info(cpu_log, "Recibido de Kernel PID: %d y PC: %d",PID,PC);
-                free(proceso_kernel_cpu);
-                fetch();
+                recibir_proceso();
+                iniciar_ciclo_instruccion();
                 break;
             case ERROR:
                 log_error(cpu_log, "Se desconectó el Kernel (dispatch) en el fd: %d ", fd);
@@ -104,6 +101,17 @@ void* atender_interrupt(void* arg) {
 
 void notificar_desalojo_interrupcion(){
     enviar_desalojo_interrupcion(PID, PC, fd_dispatch);
+}
+
+void recibir_proceso(){
+    log_debug(cpu_log, "Recibido CPU_KERNEL_DISPATCH por dispatch");
+    
+    proceso_kernel_cpu* proceso_kernel_cpu = recibir_proceso_a_ejecucion(fd_dispatch);
+    PID = proceso_kernel_cpu->pid;
+    PC = proceso_kernel_cpu->pc;
+    free(proceso_kernel_cpu);
+
+    log_debug(cpu_log, "Recibido de Kernel PID: %d y PC: %d",PID,PC);
 }
 
 /**************************** CONEXION A MEMORIA **********************************/

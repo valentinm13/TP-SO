@@ -42,7 +42,7 @@ extern int fd_dispatch;
 extern int fd_interrupt;
 extern int fd_memoria;
 
-extern void fetch();
+extern void iniciar_ciclo_instruccion();
 extern bool cache_habilitada();
 extern void iniciar_cache();
 extern void iniciar_mmu();

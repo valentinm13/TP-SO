@@ -2,12 +2,15 @@
 
 t_proceso *crear_proceso(uint32_t pid, uint32_t tamanio)
 {
+    if(tamanio == 0) tamanio = 1;
+
     t_proceso *proceso = malloc(sizeof(t_proceso));
     proceso->pid = pid;
     proceso->tamanio = tamanio;
     proceso->instrucciones = NULL;
     proceso->tabla_raiz = NULL;
     proceso->paginas_en_swap = list_create();
+    
     return proceso;
 }
 
@@ -28,6 +31,8 @@ t_proceso *buscar_proceso(uint32_t pid)
 
 int calcular_cantidad_de_paginas(int tamanio)
 {
+    if(tamanio < TAM_PAGINA) return 1;
+    
     return (tamanio + TAM_PAGINA - 1) / TAM_PAGINA;
 }
 

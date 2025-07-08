@@ -46,21 +46,21 @@ void atender_kernel(int fd){
     }
 }
 
-void nuevo_proceso_en_memoria(uint32_t pid, uint32_t tamanio, char* nombre_archivo,int fd){
-    if(memoria_max_por_proceso >= tamanio){
-        if(hay_memoria_suficiente(tamanio)){
-        crear_proceso_en_memoria(pid,tamanio,nombre_archivo);
-        enviar_respuesta_ok(fd);
-        }
-        else{
-            log_warning(memoria_log,"No hay suficiente memoria disponible para iniciar el proceso<%d>",pid);
-            enviar_respuesta_error(fd);
-        }
-    }
-    else{
-        log_warning(memoria_log,"EL proceso<%d> supera el tamanio maximo que es posible para un proceso",pid);
+void nuevo_proceso_en_memoria(uint32_t pid, uint32_t tamanio, char* nombre_archivo, int fd){
+    if(tamanio >= memoria_max_por_proceso){
+        log_warning(memoria_log,"EL proceso de PID %d supera el tamanio maximo que es posible para un proceso",pid);
         enviar_respuesta_error(fd);
+        return;
     }
+
+    if(!hay_memoria_suficiente(tamanio)){
+        log_warning(memoria_log,"No hay suficiente memoria disponible para iniciar el proceso de PID <%d>",pid);
+        enviar_respuesta_error(fd);
+        return;
+    }
+    
+    crear_proceso_en_memoria(pid, tamanio, nombre_archivo);
+    enviar_respuesta_ok(fd);
 }
 
 void ejecutar_finalizacion_proceso_en_memoria(uint32_t pid,int fd){
