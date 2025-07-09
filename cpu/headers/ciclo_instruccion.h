@@ -6,8 +6,9 @@
 #include "cpu_conexiones.h"
 #include "cpu_gestor.h"
 
-void fetch();
-void decode(t_buffer* buffer);
+void iniciar_ciclo_instruccion();
+t_buffer* fetch();
+void decode_execute(t_buffer* buffer);
 void chequear_interrupcion();
 
 #endif

@@ -1,7 +1,10 @@
 #include "../headers/cpu_inicializacion.h"  
 
 void inicializar_config_cpu(){
-   cpu_config = crear_config("cpu");
+   char* nombre_config = string_from_format("cpu_%s", identificador);
+   cpu_config = crear_config(nombre_config);
+   free(nombre_config);
+
    IP_MEMORIA = config_get_string_value(cpu_config,"IP_MEMORIA");
    PUERTO_MEMORIA = config_get_string_value(cpu_config,"PUERTO_MEMORIA");
    IP_KERNEL = config_get_string_value(cpu_config,"IP_KERNEL");

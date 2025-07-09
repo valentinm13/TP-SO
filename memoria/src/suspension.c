@@ -1,9 +1,11 @@
 #include "../headers/suspension.h"
 
 void suspender_proceso(t_proceso* proceso) {
+    if(proceso->tamanio == 0) return;
+
     int paginas = calcular_cantidad_de_paginas(proceso->tamanio);
     int* marcos = obtener_marcos_de_proceso(proceso);
-    liberar_marcos_desde_tablas(proceso->tabla_raiz,1);
+    liberar_marcos_desde_tablas(proceso->tabla_raiz, 1);
 
     FILE* swap_file = fopen(PATH_SWAPFILE, "r+b");
     if (!swap_file) {
@@ -26,10 +28,12 @@ void suspender_proceso(t_proceso* proceso) {
 
     fclose(swap_file);
     free(marcos);
-    log_info(memoria_log, "Proceso %d suspendido. Páginas guardadas en SWAP.", proceso->pid);
+    log_info(memoria_log, "Proceso %d suspendido. Paginas guardadas en SWAP.", proceso->pid);
 }
 
 void des_suspender_proceso(t_proceso* proceso) {
+    if(proceso->tamanio == 0) return;
+    
     int paginas = calcular_cantidad_de_paginas(proceso->tamanio);
     int* nuevos_marcos = reservar_marcos_para_proceso(proceso);
     actualizar_tabla_completa(proceso->tabla_raiz,nuevos_marcos,paginas);

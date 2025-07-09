@@ -128,7 +128,7 @@ void liberar_memoria_proceso(t_proceso* proceso) {
 
 int* obtener_marcos_de_proceso(t_proceso* proceso){
     int paginas_totales = calcular_cantidad_de_paginas(proceso->tamanio);
-    int* marcos = malloc(paginas_totales);
+    int* marcos = malloc(paginas_totales * sizeof(int));
     int pagina = 0;
     buscar_todos_los_marcos(proceso->tabla_raiz,1,marcos,&pagina);
     return marcos;

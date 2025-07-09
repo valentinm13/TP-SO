@@ -1,21 +1,33 @@
 #include "../headers/ciclo_instruccion.h"
 
-void fetch(){
-    if(PID == -1)
-        return;
+void iniciar_ciclo_instruccion(){
+    while(PID != -1) {
+        //FETCH
+        t_buffer* instruccion_serializada = fetch();
 
-    log_info(cpu_log, "## PID: %d - FETCH - Program Counter: %d", PID, PC);
-    t_buffer* instruccion_serializada = traer_instruccion();
+        if(instruccion_serializada == NULL){
+            log_error(cpu_log, "No se pudo realizar FETCH. Se aborta ciclo de instruccion.");
+            return;
+        }
+        
+        //DECODE & EXECUTE
+        decode_execute(instruccion_serializada);
 
-    if(instruccion_serializada == NULL)
+        //CHECK INTERRUPT
         chequear_interrupcion();
-    else
-        decode(instruccion_serializada);
+    }
 }
 
-void decode(t_buffer* buffer){
-    char* codigo = buffer_read_string(buffer);
+t_buffer* fetch(){
+    log_info(cpu_log, "## PID: %d - FETCH - Program Counter: %d", PID, PC);
+    t_buffer* instruccion_serializada = traer_instruccion();
+    return instruccion_serializada;
+}
+
+void decode_execute(t_buffer* buffer){
     PC++;
+    
+    char* codigo = buffer_read_string(buffer);
     log_trace(cpu_log, "Recibido codigo de instruccion %s", codigo);
 
     if (string_equals_ignore_case("NOOP", codigo))
@@ -80,17 +92,13 @@ void decode(t_buffer* buffer){
         instruccion_exit();
     else
         log_error(cpu_log, "Codigo de instruccion no reconocido %s", codigo);
-    
-    chequear_interrupcion();
 }
 
-void chequear_interrupcion(){
+void chequear_interrupcion() {
     log_debug(cpu_log, "Chequeando si hay interrupciones para pid %d", PID);
+
     if(interrupcion_pendiente) {
         notificar_desalojo_interrupcion();
         resetear();
-    }
-    else {
-        fetch();
     }
 }

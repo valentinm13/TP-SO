@@ -1,6 +1,8 @@
 #include "../headers/memory_dump.h"
 
 void memory_dump(t_proceso* proceso) {
+    if(proceso->tamanio == 0) return;
+
     int* marcos = obtener_marcos_de_proceso(proceso);
     int paginas_totales = calcular_cantidad_de_paginas(proceso->tamanio);
 

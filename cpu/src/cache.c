@@ -88,7 +88,7 @@ t_entrada_cache* cache_reemplazo(uint32_t nro_pagina, void* contenido) {
         return NULL;
     }
 
-    log_debug(cpu_log, "PID: %d - Cache Replace - Pagina: %d -> %d", PID, entrada_a_reemplazar->nro_pagina, nro_pagina);
+    log_info(cpu_log, "PID: %d - Cache Replace - Pagina: %d -> %d", PID, entrada_a_reemplazar->nro_pagina, nro_pagina);
 
     if(entrada_a_reemplazar->modificado)
         actualizar_pagina(entrada_a_reemplazar->nro_pagina, entrada_a_reemplazar->contenido);
@@ -103,15 +103,17 @@ t_entrada_cache* cache_reemplazo(uint32_t nro_pagina, void* contenido) {
 }
 
 t_entrada_cache* get_reemplazo_by_clock(){
-    t_entrada_cache* entry;
-    for(entry = list_get(_entradas_cache, ULTIMO_INDICE_CLOCK);
-        entry->uso == true;
-        entry = list_get(_entradas_cache, ++ULTIMO_INDICE_CLOCK))
-    {
-        entry->uso= false;
+    t_entrada_cache* entry = list_get(_entradas_cache, ULTIMO_INDICE_CLOCK);
 
-        if(ULTIMO_INDICE_CLOCK == ENTRADAS_CACHE)
+    while(entry->uso){
+        entry->uso = false;
+
+        if(ULTIMO_INDICE_CLOCK == ENTRADAS_CACHE - 1)
             ULTIMO_INDICE_CLOCK = 0;
+        else
+            ULTIMO_INDICE_CLOCK++;
+
+        entry = list_get(_entradas_cache,ULTIMO_INDICE_CLOCK);
     }
 
     return entry;

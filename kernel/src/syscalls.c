@@ -210,6 +210,9 @@ void aplicar_algoritmo_planificacion(t_list* lista, t_pcb* proceso){
     } else if (strcmp(ALGORITMO_COLA_NEW, "FIFO") == 0 && list_size(lista) == 1) {
         intentar_cargar_en_memoria_y_ready(lista, proceso);
     }
+    else{
+        log_error(kernel_log, "No se reconoce el ALGORITMO_COLA_NEW %s", ALGORITMO_COLA_NEW);
+    }
 }
 
 bool intentar_cargar_en_memoria_y_ready(t_list* lista, t_pcb* proceso) {
