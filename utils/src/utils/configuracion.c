@@ -12,8 +12,15 @@ t_config *crear_config(const char *nombre_archivo)
         return NULL;
     }
 
+    t_config* config = crear_config_puntual(current_dir, nombre_archivo);
+    free(current_dir);
+    return config;
+}
+
+t_config* crear_config_puntual(const char *path, const char *nombre_archivo)
+{
     char ruta_completa[PATH_MAX];
-    snprintf(ruta_completa, sizeof(ruta_completa), "%s/%s.config", current_dir, nombre_archivo);
+    snprintf(ruta_completa, sizeof(ruta_completa), "%s/%s.config", path, nombre_archivo);
 
     t_config *nuevo_config = config_create(ruta_completa);
 
@@ -23,7 +30,6 @@ t_config *crear_config(const char *nombre_archivo)
         exit(EXIT_FAILURE);
     }
 
-    free(current_dir);
     return nuevo_config;
 }
 
@@ -69,4 +75,26 @@ void terminar_programa(t_log *logger, t_config *config){
 	if (config != NULL){
 		config_destroy(config);
 	}
+}
+
+char* config_get_string(t_config* config, t_config* config_base, char *key){
+    if(config != NULL && config_has_property(config, key))
+        return config_get_string_value(config, key);
+
+    if(config_base != NULL && config_has_property(config_base, key))
+        return config_get_string_value(config_base, key);
+    
+    fprintf(stderr, "No se pudo obtener %s de las config\n", key);
+    exit(EXIT_FAILURE);
+}
+
+int config_get_int(t_config* config, t_config* config_base, char *key){
+    if(config != NULL && config_has_property(config, key))
+        return config_get_int_value(config, key);
+
+    if(config_base != NULL && config_has_property(config_base, key))
+        return config_get_int_value(config_base, key);
+    
+    fprintf(stderr, "No se pudo obtener %s de las config\n", key);
+    exit(EXIT_FAILURE);
 }

@@ -5,7 +5,10 @@
 #include "cpu_inicializacion.h"
 #include "cpu_conexiones.h"
 
+t_config* cpu_config_base;
 t_config* cpu_config;
+char* path_config;
+
 t_log* cpu_log;
 
 char* IP_MEMORIA;
