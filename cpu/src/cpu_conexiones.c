@@ -74,6 +74,7 @@ void* atender_dispatch(void* arg) {
                 return NULL;
             default:
                 log_warning(cpu_log, "Código desconocido en dispatch: %d", codigo);
+                break;
         }
     }
 }
