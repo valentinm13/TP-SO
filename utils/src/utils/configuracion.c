@@ -5,22 +5,39 @@
 
 t_config *crear_config(const char *nombre_archivo)
 {
-    char *current_dir = getcwd(NULL, 0); // obtiene el directorio actual
+    char *current_dir = getcwd(NULL, 0);
     if (current_dir == NULL)
     {
         perror("getcwd falló");
         return NULL;
     }
 
-    t_config* config = crear_config_puntual(current_dir, nombre_archivo);
+    char ruta_completa[PATH_MAX];
+    snprintf(ruta_completa, sizeof(ruta_completa), "%s/%s.config", current_dir, nombre_archivo);
+
+    t_config *nuevo_config = config_create(ruta_completa);
+
+    if (nuevo_config == NULL)
+    {
+        perror("No se pudo crear la config");
+        exit(EXIT_FAILURE);
+    }
+
     free(current_dir);
-    return config;
+    return nuevo_config;
 }
 
-t_config* crear_config_puntual(const char *path, const char *nombre_archivo)
+t_config* crear_config_puntual(const char *subcarpeta, const char *nombre_archivo)
 {
+    char *current_dir = getcwd(NULL, 0);
+    if (current_dir == NULL)
+    {
+        perror("getcwd falló");
+        return NULL;
+    }
+
     char ruta_completa[PATH_MAX];
-    snprintf(ruta_completa, sizeof(ruta_completa), "%s/%s.config", path, nombre_archivo);
+    snprintf(ruta_completa, sizeof(ruta_completa), "%s/configs/%s/%s.config", current_dir, subcarpeta, nombre_archivo);
 
     t_config *nuevo_config = config_create(ruta_completa);
 

@@ -13,7 +13,7 @@
 
 t_log *iniciar_logger(char* nombre_archivo, char *nombre_modulo, t_log_level nivel);
 t_config* crear_config(const char *nombre_archivo);
-t_config* crear_config_puntual(const char *path, const char *nombre_archivo);
+t_config* crear_config_puntual(const char *subcarpeta, const char *nombre_archivo);
 void terminar_programa(t_log *logger, t_config *config);
 char* inicializar_identificador(int argc, char* argv[], const char* nombre_modulo);
 
