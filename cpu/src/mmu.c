@@ -87,7 +87,9 @@ uint32_t get_marco(uint32_t nro_pagina){
         int exp = cant_niveles - i;
         int divisor = pow(cant_entradas_tabla, exp);
         entradas_nivel[i-1] = (uint32_t)floor(nro_pagina / divisor) % cant_entradas_tabla;
-        string_append(&entradas_log, string_from_format("\n\tNivel %d - Entrada %d", i, entradas_nivel[i-1]));
+        char* nivel_entrada = string_from_format("\n\tNivel %d - Entrada %d", i, entradas_nivel[i-1]);
+        string_append(&entradas_log, nivel_entrada);
+        free(nivel_entrada);
     }
 
     log_debug(cpu_log, "PID: %d - solicitando marco %s", PID, entradas_log);

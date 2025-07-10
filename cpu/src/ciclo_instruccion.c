@@ -30,8 +30,11 @@ void decode_execute(t_buffer* buffer){
     char* codigo = buffer_read_string(buffer);
     log_trace(cpu_log, "Recibido codigo de instruccion %s", codigo);
 
-    if (string_equals_ignore_case("NOOP", codigo))
+    if (string_equals_ignore_case("NOOP", codigo)){
+        free(codigo);
+        free(buffer);
         instruccion_noop();
+    }
 
     else if(string_equals_ignore_case("WRITE", codigo)){
         char* direccion_string = buffer_read_string(buffer);
@@ -40,6 +43,8 @@ void decode_execute(t_buffer* buffer){
 
         char* datos = buffer_read_string(buffer);
         log_trace(cpu_log, "Recibido parametro datos %s", datos);
+        free(codigo);
+        free(buffer);
 
         instruccion_write(direccion, datos);
     }
@@ -52,6 +57,8 @@ void decode_execute(t_buffer* buffer){
         char* tamano_string = buffer_read_string(buffer);
         u_int32_t tamano = atoi(tamano_string);
         log_trace(cpu_log, "Recibido parametro tamano %d (%s)", tamano, tamano_string);
+        free(codigo);
+        free(buffer);
 
         instruccion_read(direccion, tamano);
     }
@@ -60,6 +67,9 @@ void decode_execute(t_buffer* buffer){
         char* pc_string = buffer_read_string(buffer);
         u_int32_t nuevo_pc = atoi(pc_string);
         log_trace(cpu_log, "Recibido parametro pc %d (%s)", nuevo_pc, pc_string);
+        free(pc_string);
+        free(codigo);
+        free(buffer);
 
         instruccion_goto(nuevo_pc);
     }
@@ -71,6 +81,9 @@ void decode_execute(t_buffer* buffer){
         char* tiempo_string = buffer_read_string(buffer);
         u_int32_t tiempo = atoi(tiempo_string);
         log_trace(cpu_log, "Recibido parametro tiempo %d (%s)", tiempo, tiempo_string);
+        free(tiempo_string);
+        free(codigo);
+        free(buffer);
         
         instruccion_io(dispositivo, tiempo);
     }
@@ -82,16 +95,28 @@ void decode_execute(t_buffer* buffer){
         char* tamano_string = buffer_read_string(buffer);
         u_int32_t tamano = atoi(tamano_string);
         log_trace(cpu_log, "Recibido parametro tamano %d (%s)", tamano, tamano_string);
+        free(tamano_string);
+        free(codigo);
+        free(buffer);
         
         instruccion_init_proc(archivo, tamano);
     }
 
-    else if(string_equals_ignore_case("DUMP_MEMORY", codigo))
+    else if(string_equals_ignore_case("DUMP_MEMORY", codigo)){
+        free(codigo);
+        free(buffer);
         instruccion_dump_memory();
-    else if(string_equals_ignore_case("EXIT", codigo))
+    }
+    else if(string_equals_ignore_case("EXIT", codigo)) {
+        free(codigo);
+        free(buffer);
         instruccion_exit();
-    else
+    }
+    else{
         log_error(cpu_log, "Codigo de instruccion no reconocido %s", codigo);
+        free(codigo);
+        free(buffer);
+    }
 }
 
 void chequear_interrupcion() {

@@ -5,6 +5,7 @@ void inicializar_config_cpu(){
     if(path_config != NULL){
         char* nombre_config = string_from_format("cpu_%s", identificador);
         cpu_config = crear_config_puntual(path_config, nombre_config);
+        free(nombre_config);
     }
 
     IP_MEMORIA = config_get_string(cpu_config, cpu_config_base, "IP_MEMORIA");
@@ -23,6 +24,7 @@ void inicializar_config_cpu(){
 void inicializar_log_cpu(){
     char* nombre = string_from_format("%s.log", identificador);
     cpu_log = iniciar_logger(nombre, "CPU", LOG_LEVEL);
+    free(nombre);
 }
 
 void inicializacion_cpu(){
