@@ -1,6 +1,11 @@
 #include "../headers/kernel.h"
 
 int main(int argc, char* argv[]) {
+    path_config = NULL;
+    
+    if(argc >= 4)
+        path_config = argv[3];
+
     inicializacion_kernel();
 
     inicializar_estructuras_planificadores();
@@ -9,7 +14,7 @@ int main(int argc, char* argv[]) {
     // probar_planificar_lp(); // PRUEBA EL PLANIFICADOR DESDE NEW A EXEC (SE DEBE CONECTAR CPUs para pasar a EXEC)
     //probar_io();
 
-    if(argc >= 2){
+    if(argc >= 3){
         char* proceso_inicial_archivo = argv[1];
         uint32_t proceso_inicial_tamano = atoi(argv[2]);
         log_debug(kernel_log, "Proceso incial archivo %s, tamano %d", proceso_inicial_archivo, proceso_inicial_tamano);

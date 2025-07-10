@@ -11,7 +11,9 @@
 #include "utils/headers/cpu-memoria.h"
 #include "utils/headers/kernel-memoria.h"
 
+extern t_config* memoria_config_base;
 extern t_config* memoria_config;
+extern char* path_config;
 extern t_log* memoria_log;
 
 extern char* PUERTO_ESCUCHA;

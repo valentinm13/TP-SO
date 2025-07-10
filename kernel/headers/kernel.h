@@ -13,6 +13,8 @@ void iniciar_conexiones();
 
 t_log* kernel_log;
 t_config* kernel_config;
+t_config* kernel_config_base;
+char* path_config;
 
 uint32_t PID_GLOBAL;
 

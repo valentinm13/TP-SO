@@ -19,5 +19,7 @@ char* inicializar_identificador(int argc, char* argv[], const char* nombre_modul
 
 char* config_get_string(t_config* config, t_config* config_base, char *key);
 int config_get_int(t_config* config, t_config* config_base, char *key);
+double config_get_double(t_config* config, t_config* config_base, char *key);
+long config_get_long(t_config* config, t_config* config_base, char *key);
 
 #endif

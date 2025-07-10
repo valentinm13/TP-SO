@@ -115,3 +115,26 @@ int config_get_int(t_config* config, t_config* config_base, char *key){
     fprintf(stderr, "No se pudo obtener %s de las config\n", key);
     exit(EXIT_FAILURE);
 }
+
+double config_get_double(t_config* config, t_config* config_base, char *key){
+    if(config != NULL && config_has_property(config, key))
+        return config_get_double_value(config, key);
+
+    if(config_base != NULL && config_has_property(config_base, key))
+        return config_get_double_value(config_base, key);
+    
+    fprintf(stderr, "No se pudo obtener %s de las config\n", key);
+    exit(EXIT_FAILURE);
+}
+
+
+long config_get_long(t_config* config, t_config* config_base, char *key){
+    if(config != NULL && config_has_property(config, key))
+        return config_get_long_value(config, key);
+
+    if(config_base != NULL && config_has_property(config_base, key))
+        return config_get_long_value(config_base, key);
+    
+    fprintf(stderr, "No se pudo obtener %s de las config\n", key);
+    exit(EXIT_FAILURE);
+}
