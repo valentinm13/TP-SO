@@ -29,13 +29,13 @@ void inicializar_log_cpu(){
 
 void inicializacion_cpu(int argc, char* argv[]){
     identificador = inicializar_identificador(argc, argv, "CPU");
-    inicializar_config_cpu();
-    inicializar_log_cpu();
-
     path_config = NULL;
     if(argc > 2)
         path_config = argv[2];
     
+    inicializar_config_cpu();
+    inicializar_log_cpu();
+
     PID = -1;
     PC = -1;
     interrupcion_pendiente = false;
