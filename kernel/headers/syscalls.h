@@ -2,6 +2,7 @@
 #define SYSCALLS_H
 
 #include "kernel_funciones.h"
+#include "planificador_a_corto_plazo.h"
 
 // Funciones para probar planificacion
 void probar_planificar_lp(void);
@@ -42,8 +43,10 @@ void intentar_iniciar_procesos();
 bool hay_proceso_disponible(t_pcb** proceso, t_list** lista_origen);
 
 void manejar_planificacion_new(t_pcb* proceso);
-void aplicar_algoritmo_planificacion(t_list* lista, t_pcb* proceso);
+void aplicar_planificacion_cola_new_o_susp_ready(t_list* lista, t_pcb* proceso);
 bool intentar_cargar_en_memoria_y_ready(t_list* lista, t_pcb* proceso);
+
+void aplicar_planificacion_cola_ready(t_pcb* proceso);
 
 
 

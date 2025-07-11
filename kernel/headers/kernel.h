@@ -5,7 +5,6 @@
 #include "kernel_inicializacion.h"
 #include "conexion_cpu.h"
 #include "conexion_io.h"
-#include "syscalls.h"
 #include "planificador_a_corto_plazo.h"
 #include "inicializacion_estructuras_planificacion.h"
 

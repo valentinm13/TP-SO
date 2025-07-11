@@ -1,13 +1,7 @@
 #include "../headers/memoria_conexiones.h"
 
 void iniciar_conexiones(){
-    int fd_escucha = iniciar_servidor(PUERTO_ESCUCHA, memoria_log, "MEMORIA");
-    pthread_t hilo_aceptador;
-    if (pthread_create(&hilo_aceptador, NULL, aceptar_conexiones_multihilo,crear_args_servidor(memoria_log, fd_escucha, manejar_cliente)) != 0) {
-        log_error(memoria_log, "No se pudo crear el hilo aceptador");
-        return;
-    }
-    pthread_join(hilo_aceptador, NULL);
+    iniciar_servidor_en_hilo(PUERTO_ESCUCHA, memoria_log, "MEMORIA",manejar_cliente,true);
 }
 
 void* manejar_cliente(void* arg) {

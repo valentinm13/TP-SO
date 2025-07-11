@@ -52,7 +52,7 @@ int esperar_cliente(int socket_servidor, t_log* log) {
     return socket_cliente;
 }
 
-void iniciar_servidor_en_hilo(char* puerto, t_log* log, char* nombre_servidor, cliente_handler_fn handler) {
+void iniciar_servidor_en_hilo(char* puerto, t_log* log, char* nombre_servidor, cliente_handler_fn handler, bool join){ // en hilo detach
     int fd_escucha = iniciar_servidor(puerto, log, nombre_servidor);
 
     args_servidor_t * args = crear_args_servidor(log,fd_escucha,handler);
@@ -61,7 +61,11 @@ void iniciar_servidor_en_hilo(char* puerto, t_log* log, char* nombre_servidor, c
         log_error(log, "No se pudo crear hilo para servidor %s", nombre_servidor);
         close(fd_escucha);
         free(args);
-    } else {
+    }
+    if(join){
+        pthread_join(hilo,NULL);
+    }
+    else {
         pthread_detach(hilo);
     }
 }

@@ -1,13 +1,7 @@
 #include "../headers/kernel.h"
 
 int main(int argc, char* argv[]) {
-    path_config = NULL;
-    
-    if(argc >= 4)
-        path_config = argv[3];
-
-    inicializacion_kernel();
-
+    inicializacion_kernel(argc,argv);
     inicializar_estructuras_planificadores();
     iniciar_planificador_corto_plazo(); 
     iniciar_conexiones();
@@ -29,6 +23,6 @@ int main(int argc, char* argv[]) {
 }
 
 void iniciar_conexiones(){
-    iniciar_conexion_io();
     iniciar_conexion_cpu();
+    iniciar_conexion_io();
 }

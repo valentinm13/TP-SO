@@ -2,7 +2,7 @@
 
 
 void iniciar_conexion_io(){
-    iniciar_servidor_en_hilo(PUERTO_ESCUCHA_IO, kernel_log, "IO", manejar_cliente_io);
+    iniciar_servidor_en_hilo(PUERTO_ESCUCHA_IO, kernel_log, "IO",manejar_cliente_io,true);
 }
 
 void* manejar_cliente_io(void* arg) {
@@ -72,7 +72,7 @@ void buscar_proceso_bloqueado(t_io* io){
     pthread_mutex_lock(&mutex_cola_blocked_io);
     for (int i = 0; i < list_size(cola_blocked_io); i++) {
         bloqueado_io* bloqueado = list_get(cola_blocked_io, i);
-        if (strcmp(bloqueado->nombre_io, io->nombre) == 0  && bloqueado->estado == LIBRE) {
+        if (string_equals_ignore_case(bloqueado->nombre_io,io->nombre) && bloqueado->estado == LIBRE) {
             bloqueado->estado = OCUPADO;
             pthread_mutex_unlock(&mutex_cola_blocked_io);
             io->estado = OCUPADO;
