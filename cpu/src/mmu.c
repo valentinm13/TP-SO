@@ -123,6 +123,11 @@ uint32_t get_direccion_fisica(uint32_t direccion_logica){
 
 uint32_t get_direccion_fisica_pagina(uint32_t nro_pagina){
     uint32_t marco = get_marco(nro_pagina);
+
+    return get_direccion_fisica_marco(marco);
+}
+
+uint32_t get_direccion_fisica_marco(uint32_t marco){
     if(marco == -1)
         return -1;
 

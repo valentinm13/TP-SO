@@ -155,7 +155,7 @@ void actualizar_pagina(uint32_t nro_pagina, void* contenido){
     uint32_t frame = get_marco(nro_pagina);
     log_info(cpu_log, "PID: %d - Memory Update - Pagina: %d - Frame: %d", PID, nro_pagina, frame);
 
-    uint32_t direccion_fisica = get_direccion_fisica_pagina(nro_pagina);
+    uint32_t direccion_fisica = get_direccion_fisica_marco(frame);
     enviar_actualizacion_pagina(direccion_fisica, tam_pagina, contenido, fd_memoria);
 
     if(!recibir_respuesta_ok(fd_memoria))

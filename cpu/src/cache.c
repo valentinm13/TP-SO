@@ -29,6 +29,7 @@ void cache_set(uint32_t nro_pag, uint32_t desplazamiento, char* valor){
     if(entrada == NULL)
         return;
 
+    entrada->modificado = true;
     uint32_t longitud = strlen(valor);
     memcpy(entrada->contenido + desplazamiento, valor, longitud);
 }
