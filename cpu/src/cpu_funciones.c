@@ -14,7 +14,13 @@ void instruccion_read(uint32_t direccion_logica, uint32_t tamano){
     uint32_t desplazamiento = get_desplazamiento(direccion_logica);
     if(cache_habilitada()){
         char* datos_de_cache = cache_get(nro_pag, desplazamiento);
-        log_info(cpu_log, "PID: %d - Acción: LEER de cache: pagina %d desplazamiento %d - Valor: %s", PID, nro_pag, desplazamiento, datos_de_cache);
+
+        char* datos = malloc(tamano + 1);
+        memcpy(datos, datos_de_cache, tamano);
+        datos[tamano] = '\0';
+
+        log_info(cpu_log, "PID: %d - Acción: LEER de cache: pagina %d desplazamiento %d - Valor: %s", PID, nro_pag, desplazamiento, datos);
+        free(datos);
     }
     else{
         uint32_t direccion_fisica = get_direccion_fisica(direccion_logica);
