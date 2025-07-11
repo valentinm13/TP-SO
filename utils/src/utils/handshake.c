@@ -80,13 +80,13 @@ void enviar_respuesta_handshake_error(t_log* log, int fd_cliente){
 
 bool realizar_handshake_cpu_memoria(int fd,char* nombre_puerto, t_log* log,uint32_t* tam_pagina,uint32_t* cant_niveles,uint32_t* cant_entradas_tabla){
     if(realizar_handshake(fd,HANDSHAKE_CPU_MEMORIA,log,nombre_puerto)){
-        handshake_cpu_memoria* handshake_cpu_memoria = recibir_handshake_cpu_memoria(fd);
-        *tam_pagina = handshake_cpu_memoria->tam_pagina;
-        *cant_niveles = handshake_cpu_memoria->cant_niveles;
-        *cant_entradas_tabla = handshake_cpu_memoria->cant_entradas_tabla;
+        handshake_cpu_memoria* handshake = recibir_handshake_cpu_memoria(fd);
+        *tam_pagina = handshake->tam_pagina;
+        *cant_niveles = handshake->cant_niveles;
+        *cant_entradas_tabla = handshake->cant_entradas_tabla;
         log_trace(log,"Se recibieron correctamente de Memoria[fd:%d] -> Tamanio de pagina:%d - Cant_Niveles:%d - Cant_Entradas_Tabla:%d",
             fd, *tam_pagina, *cant_niveles, *cant_entradas_tabla);
-        free(handshake_cpu_memoria);
+        free(handshake);
         return true;
     }
     return false;
@@ -94,12 +94,12 @@ bool realizar_handshake_cpu_memoria(int fd,char* nombre_puerto, t_log* log,uint3
 
 handshake_cpu_memoria* recibir_handshake_cpu_memoria(int fd){
     t_buffer* buffer = recibir_buffer(fd);
-    handshake_cpu_memoria* handshake_cpu_memoria = malloc(sizeof(handshake_cpu_memoria));
-    handshake_cpu_memoria->tam_pagina = buffer_read_uint32(buffer);
-    handshake_cpu_memoria->cant_niveles = buffer_read_uint32(buffer);
-    handshake_cpu_memoria->cant_entradas_tabla = buffer_read_uint32(buffer);
+    handshake_cpu_memoria* handshake = malloc(sizeof(handshake_cpu_memoria));
+    handshake->tam_pagina = buffer_read_uint32(buffer);
+    handshake->cant_niveles = buffer_read_uint32(buffer);
+    handshake->cant_entradas_tabla = buffer_read_uint32(buffer);
     eliminar_buffer(buffer);
-    return handshake_cpu_memoria;    
+    return handshake;    
 }
 
 t_paquete* crear_handshake_cpu_memoria(uint32_t tam_pagina,uint32_t cant_niveles,uint32_t cant_entradas_tabla){

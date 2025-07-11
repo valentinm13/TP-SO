@@ -12,7 +12,10 @@
 #include "utils/headers/kernel-cpu.h"
 #include "utils/headers/cpu-memoria.h"
 
+extern t_config* cpu_config_base;
 extern t_config* cpu_config;
+extern char* path_config;
+
 extern t_log* cpu_log;
 
 extern char* IP_MEMORIA;

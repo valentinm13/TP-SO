@@ -16,6 +16,8 @@
 /****************** VARIABLES GLOBALES *******************/
 extern t_log* kernel_log;
 extern t_config* kernel_config;
+extern t_config* kernel_config_base;
+extern char* path_config;
 
 extern char* IP_MEMORIA;
 extern char* PUERTO_MEMORIA;

@@ -46,7 +46,7 @@ t_paquete* crear_solicitud_de_marco(uint32_t pid, uint32_t* entradas_nivel, uint
     buffer_add_uint32(paquete->buffer, pid);
     buffer_add_uint32(paquete->buffer, cantidad_entradas);
 
-    for (int i = 0; i < cantidad_entradas; i++) {
+    for (int i = 0; i < cantidad_entradas - 1; i++) {
         buffer_add_uint32(paquete->buffer, entradas_nivel[i]);
     }
     return paquete;
