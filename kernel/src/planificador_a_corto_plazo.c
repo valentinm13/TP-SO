@@ -1,5 +1,7 @@
 #include "../headers/planificador_a_corto_plazo.h"
 
+int ultimo_cpu_usado = 0;
+
 void iniciar_planificador_corto_plazo(){
     pthread_t hilo_planificador;
     pthread_create(&hilo_planificador, NULL, planificador_corto_plazo, NULL);
@@ -52,10 +54,11 @@ t_cpu* obtener_cpu_libre() {
     t_list* cpus = dictionary_elements(CPUs);
 
     t_cpu* cpu_libre = NULL;
-    for (int i = 0; i < list_size(cpus); i++) {
+    for (int i = ultimo_cpu_usado; i < list_size(cpus); i=(i + 1) % list_size(cpus)) {
         t_cpu* cpu = list_get(cpus, i);
         if (cpu->estado == LIBRE) {
             cpu_libre = cpu;
+            ultimo_cpu_usado = (i + 1) % list_size(cpus);
             break;
         }
     }

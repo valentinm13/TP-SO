@@ -36,7 +36,7 @@ void atender_kernel(int fd){
                 break;
                 
             case ERROR:
-                log_error(memoria_log,"El cliente Kernel con el fd : %d se ha desconectado ....",fd);
+                log_debug(memoria_log,"El cliente Kernel con el fd : %d se ha desconectado ....",fd);
                 return;
                 break;
             default:
