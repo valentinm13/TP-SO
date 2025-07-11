@@ -22,10 +22,10 @@ void* planificador_corto_plazo(void* _) {
 }
 
 t_pcb* elegir_proceso_ready() {
-    if (string_equals_ignore_case(ALGORITMO_PLANIFICACION, "FIFO") ) {
+    if (string_equals_ignore_case(ALGORITMO_CORTO_PLAZO, "FIFO") ) {
         return list_get(cola_ready, 0);
     }
-    else if (string_equals_ignore_case(ALGORITMO_PLANIFICACION, "SJF") || string_equals_ignore_case(ALGORITMO_PLANIFICACION, "SRT") ) {
+    else if (string_equals_ignore_case(ALGORITMO_CORTO_PLAZO, "SJF") || string_equals_ignore_case(ALGORITMO_CORTO_PLAZO, "SRT") ) {
         ordenar_cola_por_rafaga(cola_ready);
         t_pcb* proceso = list_get(cola_ready,0);
         log_info(kernel_log,"Proceso <%d> - Rafaga:%f",proceso->pid,proceso->rafaga_estimada);

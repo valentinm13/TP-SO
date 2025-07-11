@@ -194,7 +194,7 @@ void manejar_planificacion_new(t_pcb* proceso) {
     bool susp_ready_vacia = list_is_empty(cola_susp_ready);
     if (susp_ready_vacia) {
         aplicar_planificacion_cola_new_o_susp_ready(cola_new, proceso);
-    } else if (string_equals_ignore_case(ALGORITMO_COLA_NEW, "PMCP")) {
+    } else if (string_equals_ignore_case(ALGORITMO_INGRESO_A_READY, "PMCP")) {
         ordenar_cola_PMCP(cola_new);
     }
 
@@ -202,16 +202,16 @@ void manejar_planificacion_new(t_pcb* proceso) {
 }
 
 void aplicar_planificacion_cola_new_o_susp_ready(t_list* lista, t_pcb* proceso){
-    if (string_equals_ignore_case(ALGORITMO_COLA_NEW, "PMCP")) {
+    if (string_equals_ignore_case(ALGORITMO_INGRESO_A_READY, "PMCP")) {
         ordenar_cola_PMCP(lista);
         if (es_el_proceso_mas_chico(proceso, lista)) {
             intentar_cargar_en_memoria_y_ready(lista, proceso);
         }
-    } else if (string_equals_ignore_case(ALGORITMO_COLA_NEW, "FIFO") && list_size(lista) == 1) {
+    } else if (string_equals_ignore_case(ALGORITMO_INGRESO_A_READY, "FIFO") && list_size(lista) == 1) {
         intentar_cargar_en_memoria_y_ready(lista, proceso);
     }
     else{
-        log_error(kernel_log, "No se reconoce el ALGORITMO_COLA_NEW %s", ALGORITMO_COLA_NEW);
+        log_error(kernel_log, "No se reconoce el ALGORITMO_INGRESO_A_READY %s", ALGORITMO_INGRESO_A_READY);
     }
 }
 
@@ -239,11 +239,11 @@ void agregar_proceso_a_ready(t_pcb* proceso){
 }
 
 void aplicar_planificacion_cola_ready(t_pcb* proceso){
-    if(string_equals_ignore_case(ALGORITMO_PLANIFICACION, "FIFO") || string_equals_ignore_case(ALGORITMO_PLANIFICACION, "SJF")){
+    if(string_equals_ignore_case(ALGORITMO_CORTO_PLAZO, "FIFO") || string_equals_ignore_case(ALGORITMO_CORTO_PLAZO, "SJF")){
         sem_post(&sem_procesos_ready);
         return;
     }
-    if(string_equals_ignore_case(ALGORITMO_PLANIFICACION, "SRT")){
+    if(string_equals_ignore_case(ALGORITMO_CORTO_PLAZO, "SRT")){
         aplicar_algoritmo_SRT_desalojo(proceso);
     }
 }

@@ -10,8 +10,8 @@ void inicializar_config_kernel(){
     PUERTO_ESCUCHA_DISPATCH = config_get_string(kernel_config, kernel_config_base, "PUERTO_ESCUCHA_DISPATCH");
     PUERTO_ESCUCHA_INTERRUPT = config_get_string(kernel_config, kernel_config_base, "PUERTO_ESCUCHA_INTERRUPT");
     PUERTO_ESCUCHA_IO = config_get_string(kernel_config, kernel_config_base, "PUERTO_ESCUCHA_IO");
-    ALGORITMO_PLANIFICACION = config_get_string(kernel_config, kernel_config_base, "ALGORITMO_PLANIFICACION");
-    ALGORITMO_COLA_NEW = config_get_string(kernel_config, kernel_config_base, "ALGORITMO_COLA_NEW");
+    ALGORITMO_CORTO_PLAZO = config_get_string(kernel_config, kernel_config_base, "ALGORITMO_CORTO_PLAZO");
+    ALGORITMO_INGRESO_A_READY = config_get_string(kernel_config, kernel_config_base, "ALGORITMO_INGRESO_A_READY");
     ALFA = config_get_double(kernel_config, kernel_config_base, "ALFA");
     ESTIMACION_INICIAL = config_get_long(kernel_config, kernel_config_base, "ESTIMACION_INICIAL");
     TIEMPO_SUSPENSION = config_get_long(kernel_config, kernel_config_base, "TIEMPO_SUSPENSION");
