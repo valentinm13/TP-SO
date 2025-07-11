@@ -98,6 +98,7 @@ t_entrada_cache* cache_reemplazo(uint32_t nro_pagina, void* contenido) {
     }
 
     log_info(cpu_log, "PID: %d - Cache Replace - Pagina: %d -> %d", PID, entrada_a_reemplazar->nro_pagina, nro_pagina);
+    log_info(cpu_log, "PID: %d - Cache Add - Pagina: %d", PID, nro_pagina);
 
     if(entrada_a_reemplazar->modificado)
         actualizar_pagina(entrada_a_reemplazar->nro_pagina, entrada_a_reemplazar->contenido);
