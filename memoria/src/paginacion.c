@@ -131,6 +131,7 @@ int* obtener_marcos_de_proceso(t_proceso* proceso){
     int* marcos = malloc(paginas_totales * sizeof(int));
     int pagina = 0;
     buscar_todos_los_marcos(proceso->tabla_raiz,1,marcos,&pagina);
+
     return marcos;
 }
 
@@ -144,6 +145,7 @@ void buscar_todos_los_marcos(t_tabla_paginas* tabla, int nivel_actual, int* marc
 
         if (nivel_actual == CANTIDAD_NIVELES && entrada->marco_fisico != -1) {
             marcos[*pagina_actual] = entrada->marco_fisico;
+            log_debug(memoria_log, "Asignando marco %d a marcos[%d]",entrada->marco_fisico, *pagina_actual);
             (*pagina_actual)++;  
         } else if (entrada->siguiente_nivel != NULL) {
             buscar_todos_los_marcos(entrada->siguiente_nivel, nivel_actual + 1,marcos,pagina_actual);

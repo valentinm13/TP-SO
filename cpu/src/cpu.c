@@ -1,9 +1,7 @@
 #include "../headers/cpu.h"
 
 int main(int argc, char* argv[]) {
-
-    identificador = inicializar_identificador(argc, argv, "CPU");
-    inicializacion_cpu();
+    inicializacion_cpu(argc,argv);
     iniciar_conexiones();
 
      //Envío de paquete

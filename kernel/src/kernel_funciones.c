@@ -283,10 +283,10 @@ bool es_el_proceso_mas_chico(t_pcb *pcb, t_list *lista){
 
 void ordenar_cola_por_rafaga(t_list* lista){
     list_sort(cola_ready, comparar_por_rafaga);
-    log_info(kernel_log,"*********LISTA READY*********");
+    log_trace(kernel_log,"******COLA READY******");
     for(int i=0; i < list_size(cola_ready);i++){
         t_pcb* proceso = list_get(cola_ready,i);
-        log_info(kernel_log,"Proceso<%d> - Orden<%d>",proceso->pid,i);
+        log_trace(kernel_log,"Proceso<%d> - Orden<%d>",proceso->pid,i);
     }
 }
 
@@ -364,14 +364,28 @@ t_cpu *registar_cpu(char *id_cpu, int fd, bool es_dispatch){
     return cpu;
 }
 
-void liberar_cpu(t_cpu* cpu){
+void liberar_cpu(t_cpu* cpu, bool por_desalojo){
     if(cpu){
         cpu->estado = LIBRE;
         cpu->proceso_actual = NULL;
         sem_post(&cpu->sem_cpu);      
-        sem_post(&sem_cpus_libres);
+        if(!por_desalojo){
+            sem_post(&sem_cpus_libres);
+            log_trace(kernel_log,"Se libera CPU:%s por syscall",cpu->id);
+        } 
     }
 }
+
+void ocupar_cpu(t_cpu* cpu, t_pcb* proceso){
+    if (cpu){
+        sem_wait(&cpu->sem_cpu);
+        cpu->estado = OCUPADO;
+        cpu->proceso_actual = proceso;
+    }
+}
+
+
+
 
 /******************* IO *****************************/
 

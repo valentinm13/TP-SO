@@ -25,7 +25,8 @@ void inicializar_log_cpu(){
     cpu_log = iniciar_logger(nombre_archivo, "CPU", LOG_LEVEL);
 }
 
-void inicializacion_cpu(){
+void inicializacion_cpu(int argc, char* argv[]){
+    identificador = inicializar_identificador(argc, argv, "CPU");
     inicializar_config_cpu();
     inicializar_log_cpu();
     

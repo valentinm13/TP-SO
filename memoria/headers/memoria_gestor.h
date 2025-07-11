@@ -10,6 +10,8 @@
 #include <utils/headers/handshake.h>
 #include "utils/headers/cpu-memoria.h"
 #include "utils/headers/kernel-memoria.h"
+#include <sys/stat.h>
+#include <sys/types.h>
 
 extern t_config* memoria_config;
 extern t_log* memoria_log;

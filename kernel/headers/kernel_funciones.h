@@ -53,7 +53,8 @@ double estimar_siguiente_rafaga(double rafaga_anterior ,double alfa, double rafa
 /******************* CPU *****************************/
 t_cpu* crear_cpu(char* id,int fd_dispatch,int fd_interrupt);
 t_cpu* registar_cpu(char* id_cpu, int fd, bool es_dispatch);
-void liberar_cpu(t_cpu* cpu);
+void liberar_cpu(t_cpu* cpu, bool por_desalojo);
+void ocupar_cpu(t_cpu* cpu, t_pcb* proceso);
 
 /******************* IO *****************************/
 typedef struct {

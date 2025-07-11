@@ -193,21 +193,21 @@ void manejar_planificacion_new(t_pcb* proceso) {
 
     bool susp_ready_vacia = list_is_empty(cola_susp_ready);
     if (susp_ready_vacia) {
-        aplicar_algoritmo_planificacion(cola_new, proceso);
-    } else if (strcmp(ALGORITMO_COLA_NEW, "PMCP") == 0) {
+        aplicar_planificacion_cola_new_o_susp_ready(cola_new, proceso);
+    } else if (string_equals_ignore_case(ALGORITMO_COLA_NEW, "PMCP")) {
         ordenar_cola_PMCP(cola_new);
     }
 
     pthread_mutex_unlock(&mutex_cola_susp_ready);
 }
 
-void aplicar_algoritmo_planificacion(t_list* lista, t_pcb* proceso){
-    if (strcmp(ALGORITMO_COLA_NEW, "PMCP") == 0) {
+void aplicar_planificacion_cola_new_o_susp_ready(t_list* lista, t_pcb* proceso){
+    if (string_equals_ignore_case(ALGORITMO_COLA_NEW, "PMCP")) {
         ordenar_cola_PMCP(lista);
         if (es_el_proceso_mas_chico(proceso, lista)) {
             intentar_cargar_en_memoria_y_ready(lista, proceso);
         }
-    } else if (strcmp(ALGORITMO_COLA_NEW, "FIFO") == 0 && list_size(lista) == 1) {
+    } else if (string_equals_ignore_case(ALGORITMO_COLA_NEW, "FIFO") && list_size(lista) == 1) {
         intentar_cargar_en_memoria_y_ready(lista, proceso);
     }
     else{
@@ -234,15 +234,26 @@ void agregar_proceso_a_ready(t_pcb* proceso){
     pthread_mutex_lock(&mutex_cola_ready);
     cambiar_de_estado(proceso,READY);
     list_add(cola_ready,proceso);
-    sem_post(&sem_procesos_ready);
+    aplicar_planificacion_cola_ready(proceso);
     pthread_mutex_unlock(&mutex_cola_ready);
 }
+
+void aplicar_planificacion_cola_ready(t_pcb* proceso){
+    if(string_equals_ignore_case(ALGORITMO_PLANIFICACION, "FIFO") || string_equals_ignore_case(ALGORITMO_PLANIFICACION, "SJF")){
+        sem_post(&sem_procesos_ready);
+        return;
+    }
+    if(string_equals_ignore_case(ALGORITMO_PLANIFICACION, "SRT")){
+        aplicar_algoritmo_SRT_desalojo(proceso);
+    }
+}
+
 
 void agregar_proceso_a_susp_ready(t_pcb* proceso){
     pthread_mutex_lock(&mutex_cola_susp_ready);
     cambiar_de_estado(proceso,SUSP_READY);
     list_add(cola_susp_ready, proceso);
-    aplicar_algoritmo_planificacion(cola_susp_ready,proceso);
+    aplicar_planificacion_cola_new_o_susp_ready(cola_susp_ready,proceso);
     pthread_mutex_unlock(&mutex_cola_susp_ready);
 }
 

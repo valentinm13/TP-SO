@@ -15,7 +15,8 @@ void inicializar_log_io(){
 }
 
 
-void inicializacion_io(){
+void inicializacion_io(int argc, char* argv[]){
      inicializar_config_io();
      inicializar_log_io();
+     identificador = inicializar_identificador(argc,argv,"IO");
 }
