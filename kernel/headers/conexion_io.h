@@ -4,7 +4,6 @@
 #include "syscalls.h"
 #include "utils/headers/kernel-memoria.h"
 
-
 void iniciar_conexion_io();
 void* manejar_cliente_io(void* arg);
 void atender_io(t_io* io);

@@ -9,9 +9,14 @@ void suspender_proceso(t_proceso* proceso) {
 
     FILE* swap_file = fopen(PATH_SWAPFILE, "r+b");
     if (!swap_file) {
-        log_error(memoria_log, "No se pudo abrir el archivo de SWAP.");
-        free(marcos);
-        return;
+        swap_file = fopen(PATH_SWAPFILE, "w+b");
+        if (!swap_file) {
+            log_error(memoria_log, "No se pudo crear el archivo de SWAP.");
+            free(marcos);
+            return;
+        } else {
+            log_info(memoria_log, "Archivo de SWAP creado: %s", PATH_SWAPFILE);
+        }
     }
 
     for (int i = 0; i < paginas; i++) {
