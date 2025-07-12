@@ -5,7 +5,7 @@
 
 t_config *crear_config(const char *nombre_archivo)
 {
-    char *current_dir = getcwd(NULL, 0); // obtiene el directorio actual
+    char *current_dir = getcwd(NULL, 0);
     if (current_dir == NULL)
     {
         perror("getcwd falló");
@@ -14,6 +14,30 @@ t_config *crear_config(const char *nombre_archivo)
 
     char ruta_completa[PATH_MAX];
     snprintf(ruta_completa, sizeof(ruta_completa), "%s/%s.config", current_dir, nombre_archivo);
+
+    t_config *nuevo_config = config_create(ruta_completa);
+
+    if (nuevo_config == NULL)
+    {
+        perror("No se pudo crear la config");
+        exit(EXIT_FAILURE);
+    }
+
+    free(current_dir);
+    return nuevo_config;
+}
+
+t_config* crear_config_puntual(const char *subcarpeta, const char *nombre_archivo)
+{
+    char *current_dir = getcwd(NULL, 0);
+    if (current_dir == NULL)
+    {
+        perror("getcwd falló");
+        return NULL;
+    }
+
+    char ruta_completa[PATH_MAX];
+    snprintf(ruta_completa, sizeof(ruta_completa), "%s/configs/%s/%s.config", current_dir, subcarpeta, nombre_archivo);
 
     t_config *nuevo_config = config_create(ruta_completa);
 
@@ -69,4 +93,49 @@ void terminar_programa(t_log *logger, t_config *config){
 	if (config != NULL){
 		config_destroy(config);
 	}
+}
+
+char* config_get_string(t_config* config, t_config* config_base, char *key){
+    if(config != NULL && config_has_property(config, key))
+        return config_get_string_value(config, key);
+
+    if(config_base != NULL && config_has_property(config_base, key))
+        return config_get_string_value(config_base, key);
+    
+    fprintf(stderr, "No se pudo obtener %s de las config\n", key);
+    exit(EXIT_FAILURE);
+}
+
+int config_get_int(t_config* config, t_config* config_base, char *key){
+    if(config != NULL && config_has_property(config, key))
+        return config_get_int_value(config, key);
+
+    if(config_base != NULL && config_has_property(config_base, key))
+        return config_get_int_value(config_base, key);
+    
+    fprintf(stderr, "No se pudo obtener %s de las config\n", key);
+    exit(EXIT_FAILURE);
+}
+
+double config_get_double(t_config* config, t_config* config_base, char *key){
+    if(config != NULL && config_has_property(config, key))
+        return config_get_double_value(config, key);
+
+    if(config_base != NULL && config_has_property(config_base, key))
+        return config_get_double_value(config_base, key);
+    
+    fprintf(stderr, "No se pudo obtener %s de las config\n", key);
+    exit(EXIT_FAILURE);
+}
+
+
+long config_get_long(t_config* config, t_config* config_base, char *key){
+    if(config != NULL && config_has_property(config, key))
+        return config_get_long_value(config, key);
+
+    if(config_base != NULL && config_has_property(config_base, key))
+        return config_get_long_value(config_base, key);
+    
+    fprintf(stderr, "No se pudo obtener %s de las config\n", key);
+    exit(EXIT_FAILURE);
 }

@@ -1,23 +1,5 @@
 #include "../headers/syscalls.h"
 
-void probar_planificar_lp(){ // Para probar las funciones del planificador
-    esperar_enter();
-    // probar_susp_ready("archivoSUSP1",250);
-    syscall_INIT_PROC("proceso1",8);
-    syscall_INIT_PROC("proceso1",16);
-    syscall_INIT_PROC("proceso1",24);
-    syscall_INIT_PROC("fsdafaf",75);
-    // syscall_INIT_PROC("archivo4",200);
-    // syscall_INIT_PROC("archivo3",2600);
-}
-
-void probar_io(){ // Para probar las la syscall io
-    esperar_enter();
-    t_pcb* proceso1 = crear_pcb("archivo1",500);
-    t_pcb* proceso2 = crear_pcb("archivo1",500);
-    syscall_IO(proceso1,"MOUSE",99999);
-    syscall_IO(proceso2,"MOUSE",5009999);
-}
 
 /************************** INIT PROC **************************/
 
@@ -54,48 +36,6 @@ void* realizar_exit(void *arg){
     return NULL;
 }
 
-bool hay_proceso_disponible(t_pcb** proceso, t_list** lista_origen) {
-    if (!list_is_empty(cola_susp_ready)) {
-        *proceso = list_get(cola_susp_ready, 0);
-        *lista_origen = cola_susp_ready;
-        return true;
-    } else if (!list_is_empty(cola_new)) {
-        *proceso = list_get(cola_new, 0);
-        *lista_origen = cola_new;
-        return true;
-    }
-    return false;
-}
-
-void intentar_iniciar_procesos() {
-    while (true) {
-        t_pcb* proceso = NULL;
-        t_list* lista_origen = NULL;
-
-        // Tomar ambos mutex (siempre en el mismo orden para evitar deadlocks)
-        pthread_mutex_lock(&mutex_cola_susp_ready);
-        pthread_mutex_lock(&mutex_cola_new);
-
-        if (!hay_proceso_disponible(&proceso, &lista_origen)) {
-            pthread_mutex_unlock(&mutex_cola_new);
-            pthread_mutex_unlock(&mutex_cola_susp_ready);
-            log_trace(kernel_log, "NEW y SUSP_READY vacías, no hay procesos para iniciar.");
-            break;
-        }
-
-        // Intentar cargar en memoria y pasar a READY
-        bool exito = intentar_cargar_en_memoria_y_ready(lista_origen,proceso);
-
-        // Liberar los mutex (siempre)
-        pthread_mutex_unlock(&mutex_cola_new);
-        pthread_mutex_unlock(&mutex_cola_susp_ready);
-
-        if (!exito) {
-            log_warning(kernel_log, "No se pudo cargar el proceso %d en memoria. Se detiene el intento de iniciar procesos.", proceso->pid);
-            break;
-        }
-    }
-}
 
 
 /**************************** SYSCALL IO ************************/
@@ -119,7 +59,6 @@ void* syscall_IO_hilo(void* arg) {
 void realizar_io(t_pcb* proceso,char* nombre_io,uint32_t tiempo) {
     pthread_mutex_lock(&mutex_ios);
 
-    // Verificar si existe una entrada con ese nombre
     if (!dictionary_has_key(IOs,nombre_io)) {
         log_warning(kernel_log, "No existe IO con nombre %s. Proceso %d finaliza.", nombre_io, proceso->pid);
         syscall_EXIT(proceso);
@@ -128,6 +67,7 @@ void realizar_io(t_pcb* proceso,char* nombre_io,uint32_t tiempo) {
     }
 
     agregar_proceso_a_blocked_io(proceso,nombre_io,tiempo);
+    log_info(kernel_log, "## (%d) - Bloqueado por IO: %s", proceso->pid, nombre_io);
 
     // Hay al menos una IO con ese nombre
     t_list* lista_ios = dictionary_get(IOs, nombre_io);
@@ -138,11 +78,11 @@ void realizar_io(t_pcb* proceso,char* nombre_io,uint32_t tiempo) {
         bloqueado_io* bloqueado = encontrar_bloqueado_io(proceso);
         bloqueado->estado = OCUPADO;
         pthread_mutex_unlock(&mutex_cola_blocked_io);
-        io->estado = OCUPADO;
-        io->proceso_actual = proceso;
+        ocupar_io(io,proceso);
         enviar_solicitud_io(proceso->pid,tiempo,io->fd);
         log_debug(kernel_log, "Proceso %d se envio a IO %s [%d].", proceso->pid,io->nombre,io->fd);
         pthread_mutex_unlock(&mutex_ios);
+
         return;
     }
     // No había IOs libres → el proceso queda en cola_blocked_io esperando
@@ -178,82 +118,3 @@ void handler_resultado_dump(t_pcb* proceso, bool exito) {
         syscall_EXIT(proceso);
 }
 
-// Funciones para agregar a lista
-
-void agregar_proceso_a_new(t_pcb* proceso){
-    pthread_mutex_lock(&mutex_cola_new);
-    log_debug(kernel_log, "## (<%d>) Se crea el proceso - %s - Estado: NEW", proceso->pid,proceso->file_name);
-    list_add(cola_new, proceso);
-    manejar_planificacion_new(proceso);
-    pthread_mutex_unlock(&mutex_cola_new);
-}
-
-void manejar_planificacion_new(t_pcb* proceso) {
-    pthread_mutex_lock(&mutex_cola_susp_ready);
-
-    bool susp_ready_vacia = list_is_empty(cola_susp_ready);
-    if (susp_ready_vacia) {
-        aplicar_algoritmo_planificacion(cola_new, proceso);
-    } else if (strcmp(ALGORITMO_COLA_NEW, "PMCP") == 0) {
-        ordenar_cola_PMCP(cola_new);
-    }
-
-    pthread_mutex_unlock(&mutex_cola_susp_ready);
-}
-
-void aplicar_algoritmo_planificacion(t_list* lista, t_pcb* proceso){
-    if (strcmp(ALGORITMO_COLA_NEW, "PMCP") == 0) {
-        ordenar_cola_PMCP(lista);
-        if (es_el_proceso_mas_chico(proceso, lista)) {
-            intentar_cargar_en_memoria_y_ready(lista, proceso);
-        }
-    } else if (strcmp(ALGORITMO_COLA_NEW, "FIFO") == 0 && list_size(lista) == 1) {
-        intentar_cargar_en_memoria_y_ready(lista, proceso);
-    }
-}
-
-bool intentar_cargar_en_memoria_y_ready(t_list* lista, t_pcb* proceso) {
-    bool exito = false;
-    if (lista == cola_susp_ready) {
-        exito = solicitar_des_suspension_de_proceso(proceso);
-    } else {
-        exito = solicitar_memoria_para_proceso(proceso);
-    }
-    if (exito) {
-        list_remove(lista, 0);  // se asume que el proceso está al principio
-        agregar_proceso_a_ready(proceso);
-        return true;
-    }
-    return false;
-}
-
-void agregar_proceso_a_ready(t_pcb* proceso){
-    pthread_mutex_lock(&mutex_cola_ready);
-    cambiar_de_estado(proceso,READY);
-    list_add(cola_ready,proceso);
-    sem_post(&sem_procesos_ready);
-    pthread_mutex_unlock(&mutex_cola_ready);
-}
-
-void agregar_proceso_a_susp_ready(t_pcb* proceso){
-    pthread_mutex_lock(&mutex_cola_susp_ready);
-    cambiar_de_estado(proceso,SUSP_READY);
-    list_add(cola_susp_ready, proceso);
-    aplicar_algoritmo_planificacion(cola_susp_ready,proceso);
-    pthread_mutex_unlock(&mutex_cola_susp_ready);
-}
-
-void agregar_proceso_a_blocked_io(t_pcb* proceso,char* nombre_io, uint32_t tiempo){
-    pthread_mutex_lock(&mutex_cola_blocked_io);
-    cambiar_de_estado(proceso,BLOCKED);
-    bloqueado_io* bloqueado_io = crear_bloqueado_io(proceso,nombre_io,tiempo);
-    list_add(cola_blocked_io,bloqueado_io);
-    pthread_mutex_unlock(&mutex_cola_blocked_io);
-}
-
-void cambiar_proceso_a_ready_correspondiente(t_pcb* proceso){
-    pthread_mutex_lock(&proceso->mutex_estado);
-    if(proceso->estado_actual == SUSP_BLOCKED) agregar_proceso_a_susp_ready(proceso);
-    else agregar_proceso_a_ready(proceso);
-    pthread_mutex_unlock(&proceso->mutex_estado);  
-}

@@ -13,7 +13,7 @@ t_list* parsear_instrucciones(char* nombre_archivo) {
     char* path_archivo = crear_path_completo_archivo(nombre_archivo);
     FILE* archivo = fopen(path_archivo, "r");
     if (!archivo) {
-        log_error(memoria_log,"Error abriendo archivo de instrucciones:%s",nombre_archivo);
+        log_error(memoria_log, "Error abriendo archivo de instrucciones: %s", nombre_archivo);
         return NULL;
     }
 
@@ -22,7 +22,6 @@ t_list* parsear_instrucciones(char* nombre_archivo) {
     size_t len = 0;
 
     while (getline(&linea, &len, archivo) != -1) {
-        // Copiamos la línea porque string_trim() puede reallocar
         char* linea_copia = strdup(linea);
         string_trim(&linea_copia);
 
@@ -54,7 +53,6 @@ t_instruccion* parsear_linea(char* linea) {
     t_instruccion* instruccion = malloc(sizeof(t_instruccion));
     instruccion->codigo = strdup(partes[0]);
 
-    // Contar parámetros
     int cantidad_parametros = 0;
     while (partes[cantidad_parametros + 1] != NULL)
         cantidad_parametros++;
@@ -72,7 +70,6 @@ t_instruccion* parsear_linea(char* linea) {
     string_array_destroy(partes);
     return instruccion;
 }
-
 
 void mostrar_instrucciones(t_list* instrucciones){
     for (int i = 0; i < list_size(instrucciones); i++) {
@@ -116,6 +113,3 @@ t_instruccion* obtener_instruccion(uint32_t pid, uint32_t pc){
     }
     return NULL;
 }
-
-
-

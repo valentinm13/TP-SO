@@ -19,7 +19,7 @@ void atender_kernel(int fd){
 
             case MEMORY_DUMP: 
                 uint32_t pid_memory_dump = recibir_solicitud_memory_dump(fd);
-                log_info(memoria_log,"MEMORY DUMP recibida de pid:%d",pid_memory_dump);
+                log_info(memoria_log,"## PID: %d - Memory Dump solicitado",pid_memory_dump);
                 ejecutar_memory_dump(pid_memory_dump,fd);
                 break;
 
@@ -36,7 +36,7 @@ void atender_kernel(int fd){
                 break;
                 
             case ERROR:
-                log_error(memoria_log,"El cliente Kernel con el fd : %d se ha desconectado ....",fd);
+                log_debug(memoria_log,"El cliente Kernel con el fd : %d se ha desconectado ....",fd);
                 return;
                 break;
             default:
@@ -46,26 +46,27 @@ void atender_kernel(int fd){
     }
 }
 
-void nuevo_proceso_en_memoria(uint32_t pid, uint32_t tamanio, char* nombre_archivo,int fd){
-    if(memoria_max_por_proceso >= tamanio){
-        if(hay_memoria_suficiente(tamanio)){
-        crear_proceso_en_memoria(pid,tamanio,nombre_archivo);
-        enviar_respuesta_ok(fd);
-        }
-        else{
-            log_warning(memoria_log,"No hay suficiente memoria disponible para iniciar el proceso<%d>",pid);
-            enviar_respuesta_error(fd);
-        }
-    }
-    else{
-        log_warning(memoria_log,"EL proceso<%d> supera el tamanio maximo que es posible para un proceso",pid);
+void nuevo_proceso_en_memoria(uint32_t pid, uint32_t tamanio, char* nombre_archivo, int fd){
+    if(tamanio >= memoria_max_por_proceso){
+        log_warning(memoria_log,"EL proceso de PID %d supera el tamanio maximo que es posible para un proceso",pid);
         enviar_respuesta_error(fd);
+        return;
     }
+
+    if(!hay_memoria_suficiente(tamanio)){
+        log_warning(memoria_log,"No hay suficiente memoria disponible para iniciar el proceso de PID <%d>",pid);
+        enviar_respuesta_error(fd);
+        return;
+    }
+    
+    crear_proceso_en_memoria(pid, tamanio, nombre_archivo);
+    enviar_respuesta_ok(fd);
 }
 
 void ejecutar_finalizacion_proceso_en_memoria(uint32_t pid,int fd){
     t_proceso* proceso = buscar_proceso(pid);
     if(proceso != NULL){
+        loguear_metricas_proceso(proceso);
         eliminar_proceso_memoria(proceso);
         enviar_respuesta_ok(fd);
         return;
@@ -90,6 +91,8 @@ void ejecutar_suspension_proceso(uint32_t pid,int fd){
         return;
     }
     suspender_proceso(proceso);
+    proceso->metricas->bajadas_a_swap++;
+    usleep(RETARDO_SWAP * 1000);
     enviar_respuesta_ok(fd);
 }
 
@@ -100,6 +103,8 @@ void ejecutar_des_suspension_proceso(uint32_t pid,int fd){
         return;
     }
     des_suspender_proceso(proceso);
+    proceso->metricas->subidas_a_memoria++;
+    usleep(RETARDO_SWAP * 1000);
     enviar_respuesta_ok(fd);
 }
 

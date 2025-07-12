@@ -8,6 +8,7 @@ t_proceso *crear_proceso(uint32_t pid, uint32_t tamanio)
     proceso->instrucciones = NULL;
     proceso->tabla_raiz = NULL;
     proceso->paginas_en_swap = list_create();
+    proceso->metricas = calloc(1, sizeof(t_metricas_proceso)); // Iniacializo todos sus valores en 0    
     return proceso;
 }
 
@@ -28,17 +29,24 @@ t_proceso *buscar_proceso(uint32_t pid)
 
 int calcular_cantidad_de_paginas(int tamanio)
 {
+    if(tamanio == 0) return 0;
+    if(tamanio < TAM_PAGINA) return 1;
+    
     return (tamanio + TAM_PAGINA - 1) / TAM_PAGINA;
 }
 
 bool hay_memoria_suficiente(uint32_t tamanio)
 {
+    if(tamanio == 0) return true;
+
     int paginas_necesarias = calcular_cantidad_de_paginas(tamanio);
     return paginas_necesarias <= marcos_disponibles;
 }
 
 int *reservar_marcos_para_proceso(t_proceso *proceso)
 {
+    if(proceso->tamanio == 0) return NULL;
+    
     uint32_t tamanio = proceso->tamanio;
     int paginas_necesarias = (tamanio + TAM_PAGINA - 1) / TAM_PAGINA;
 
@@ -73,8 +81,7 @@ bool esta_ocupado(int marco)
     return bitarray_test_bit(bitarray_marcos, marco);
 }
 
-void liberar_memoria()
-{
+void liberar_memoria(){
     free(memoria_usuario);
     bitarray_destroy(bitarray_marcos);
     free(bitmap_raw);
@@ -106,4 +113,18 @@ void liberar_paginas_en_swap(t_proceso* proceso){
         list_destroy_and_destroy_elements(proceso->paginas_en_swap,(void*)free);
     }
     proceso->paginas_en_swap = NULL;
+}
+
+void loguear_metricas_proceso(t_proceso* proceso) {
+    t_metricas_proceso* m = proceso->metricas;
+    log_info(memoria_log,
+        "## PID: <%d> - Proceso Destruido - Métricas - Acc.T.Pag: <%d>; Inst.Sol.: <%d>; SWAP: <%d>; Mem.Prin.: <%d>; Lec.Mem.: <%d>; Esc.Mem.: <%d>",
+        proceso->pid,
+        m->accesos_tablas,
+        m->instrucciones_solicitadas,
+        m->bajadas_a_swap,
+        m->subidas_a_memoria,
+        m->lecturas,
+        m->escrituras
+    );
 }

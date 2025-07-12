@@ -32,7 +32,7 @@ void atender_kernel(int fd_cliente){
 void realizar_solicitud_io(int fd_cliente){
     solicitud_io* solicitud_io = recibir_solicitud_io(fd_cliente);
     log_info(io_log,"## PID: <%d> - Inicio de IO - Tiempo: <%d>.",solicitud_io->pid,solicitud_io->tiempo);
-    usleep(solicitud_io->tiempo);
+    usleep(solicitud_io->tiempo*1000); // El tiempo esta en milisegundos
     log_info(io_log,"## PID: <%d> - Fin de IO",solicitud_io->pid);
     enviar_finalizacion_io(solicitud_io->pid,fd_cliente);
     free(solicitud_io);

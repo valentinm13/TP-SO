@@ -16,14 +16,16 @@
 /****************** VARIABLES GLOBALES *******************/
 extern t_log* kernel_log;
 extern t_config* kernel_config;
+extern t_config* kernel_config_base;
+extern char* path_config;
 
 extern char* IP_MEMORIA;
 extern char* PUERTO_MEMORIA;
 extern char* PUERTO_ESCUCHA_DISPATCH;
 extern char* PUERTO_ESCUCHA_INTERRUPT;
 extern char* PUERTO_ESCUCHA_IO;
-extern char* ALGORITMO_PLANIFICACION;
-extern char* ALGORITMO_COLA_NEW;
+extern char* ALGORITMO_CORTO_PLAZO;
+extern char* ALGORITMO_INGRESO_A_READY;
 extern double ALFA;
 extern uint64_t ESTIMACION_INICIAL;
 extern uint64_t TIEMPO_SUSPENSION;
@@ -75,6 +77,9 @@ typedef struct{
     t_temporal* cronometro_actual;
     double rafaga_estimada;
     pthread_mutex_t mutex_estado;
+     // Campos para gestión del timer de suspensión
+    timer_t timer_suspension_id;
+    bool timer_suspension_activo;
 }t_pcb;
 
  //struct timespec marca_tiempo_estado;

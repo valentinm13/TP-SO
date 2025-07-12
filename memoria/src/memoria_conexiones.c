@@ -1,13 +1,7 @@
 #include "../headers/memoria_conexiones.h"
 
 void iniciar_conexiones(){
-    int fd_escucha = iniciar_servidor(PUERTO_ESCUCHA, memoria_log, "MEMORIA");
-    pthread_t hilo_aceptador;
-    if (pthread_create(&hilo_aceptador, NULL, aceptar_conexiones_multihilo,crear_args_servidor(memoria_log, fd_escucha, manejar_cliente)) != 0) {
-        log_error(memoria_log, "No se pudo crear el hilo aceptador");
-        return;
-    }
-    pthread_join(hilo_aceptador, NULL);
+    iniciar_servidor_en_hilo(PUERTO_ESCUCHA, memoria_log, "MEMORIA",manejar_cliente,true);
 }
 
 void* manejar_cliente(void* arg) {
@@ -36,6 +30,7 @@ op_code recibir_handshake_memoria(int fd){
      }
      if(respuesta == HANDSHAKE_KERNEL_MEMORIA){
         enviar_respuesta_handshake_ok(memoria_log,fd,"Kernel");
+        log_info(memoria_log, "## Kernel Conectado - FD del socket: %d",fd);
         return HANDSHAKE_KERNEL_MEMORIA;
      }
      else{

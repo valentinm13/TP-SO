@@ -1,12 +1,8 @@
 #include "../headers/cpu.h"
+#include <unistd.h>
 
 int main(int argc, char* argv[]) {
-
-    identificador = inicializar_identificador(argc, argv, "CPU");
-    inicializacion_cpu();
+    inicializacion_cpu(argc,argv);
     iniciar_conexiones();
-
-     //Envío de paquete
-    //enviar_solicitud_memoria = (pid,pc,);*/
     return 0;
 }

@@ -8,7 +8,9 @@
 #include "memoria_usuario.h"
 
 t_log* memoria_log;
+t_config* memoria_config_base;
 t_config* memoria_config;
+char* path_config;
 
 char* PUERTO_ESCUCHA;
 uint32_t TAM_MEMORIA;

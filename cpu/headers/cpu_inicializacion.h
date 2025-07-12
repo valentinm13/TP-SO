@@ -3,7 +3,7 @@
 
 #include "cpu_gestor.h"
 
-void inicializacion_cpu();
+void inicializacion_cpu(int argc, char* argv[]);
 void inicializar_config_cpu();
 void inicializar_log_cpu();
 

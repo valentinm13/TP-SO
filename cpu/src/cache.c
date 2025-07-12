@@ -8,7 +8,7 @@ t_entrada_cache* cache_add(uint32_t nro_pagina, void* contenido);
 t_entrada_cache* cache_reemplazo(uint32_t nro_pagina, void* contenido);
 
 t_list* _entradas_cache;
-uint32_t ULTIMO_INDICE_CLOCK = 0;
+uint32_t PUNTERO_CLOCK = 0;
 
 void iniciar_cache(){
     _entradas_cache = list_create();
@@ -29,6 +29,7 @@ void cache_set(uint32_t nro_pag, uint32_t desplazamiento, char* valor){
     if(entrada == NULL)
         return;
 
+    entrada->modificado = true;
     uint32_t longitud = strlen(valor);
     memcpy(entrada->contenido + desplazamiento, valor, longitud);
 }
@@ -36,15 +37,22 @@ void cache_set(uint32_t nro_pag, uint32_t desplazamiento, char* valor){
 t_entrada_cache* get_entrada_cache(uint32_t nro_pagina){
     usleep(RETARDO_CACHE);
 
-    bool _entry_match(void* ptr) {
-        t_entrada_cache* entry = (t_entrada_cache*) ptr;
-        return nro_pagina == entry->nro_pagina;
-    }
-    t_entrada_cache* entrada = list_find(_entradas_cache, _entry_match);
+    int puntero_inicial = PUNTERO_CLOCK;
+    int vueltas = 0;
+    while(vueltas == 0) {
+        if(PUNTERO_CLOCK >= list_size(_entradas_cache))
+            break;
 
-    if(entrada != NULL) {
-        log_info(cpu_log, "PID: %d - Cache Hit - Pagina: %d", PID, nro_pagina);
-        return entrada;
+        t_entrada_cache* entry = list_get(_entradas_cache, PUNTERO_CLOCK);
+        if(entry->nro_pagina == nro_pagina) {
+            log_info(cpu_log, "PID: %d - Cache Hit - Pagina: %d", PID, nro_pagina);
+            return entry;
+        }
+
+        PUNTERO_CLOCK = (PUNTERO_CLOCK + 1) % ENTRADAS_CACHE;
+
+        if(PUNTERO_CLOCK == puntero_inicial)
+            vueltas = 1;
     }
 
     log_info(cpu_log, "PID: %d - Cache Miss - Pagina: %d", PID, nro_pagina);
@@ -75,6 +83,7 @@ t_entrada_cache* cache_add(uint32_t nro_pagina, void* contenido){
     nueva_entrada->modificado = false;
     
     list_add(_entradas_cache, nueva_entrada);
+    PUNTERO_CLOCK = (PUNTERO_CLOCK + 1) % ENTRADAS_CACHE;
     return nueva_entrada;
 }
 
@@ -88,7 +97,8 @@ t_entrada_cache* cache_reemplazo(uint32_t nro_pagina, void* contenido) {
         return NULL;
     }
 
-    log_debug(cpu_log, "PID: %d - Cache Replace - Pagina: %d -> %d", PID, entrada_a_reemplazar->nro_pagina, nro_pagina);
+    log_info(cpu_log, "PID: %d - Cache Replace - Pagina: %d -> %d", PID, entrada_a_reemplazar->nro_pagina, nro_pagina);
+    log_info(cpu_log, "PID: %d - Cache Add - Pagina: %d", PID, nro_pagina);
 
     if(entrada_a_reemplazar->modificado)
         actualizar_pagina(entrada_a_reemplazar->nro_pagina, entrada_a_reemplazar->contenido);
@@ -103,15 +113,13 @@ t_entrada_cache* cache_reemplazo(uint32_t nro_pagina, void* contenido) {
 }
 
 t_entrada_cache* get_reemplazo_by_clock(){
-    t_entrada_cache* entry;
-    for(entry = list_get(_entradas_cache, ULTIMO_INDICE_CLOCK);
-        entry->uso == true;
-        entry = list_get(_entradas_cache, ++ULTIMO_INDICE_CLOCK))
-    {
-        entry->uso= false;
+    t_entrada_cache* entry = list_get(_entradas_cache, PUNTERO_CLOCK);
 
-        if(ULTIMO_INDICE_CLOCK == ENTRADAS_CACHE)
-            ULTIMO_INDICE_CLOCK = 0;
+    while(entry->uso){
+        entry->uso = false;
+
+        PUNTERO_CLOCK = (PUNTERO_CLOCK + 1) % ENTRADAS_CACHE;
+        entry = list_get(_entradas_cache,PUNTERO_CLOCK);
     }
 
     return entry;
@@ -120,23 +128,54 @@ t_entrada_cache* get_reemplazo_by_clock(){
 t_entrada_cache* get_reemplazo_by_clock_M() {
     t_entrada_cache* entry;
     int vueltas = 0;
-    int total = list_size(_entradas_cache);
+    int puntero_inicial = PUNTERO_CLOCK;
 
-    while (vueltas < 2) {
-        entry = list_get(_entradas_cache, ULTIMO_INDICE_CLOCK);
-        if (!entry->uso && !entry->modificado) {
+    while (vueltas == 0) {
+        entry = list_get(_entradas_cache, PUNTERO_CLOCK);
+        PUNTERO_CLOCK = (PUNTERO_CLOCK + 1) % ENTRADAS_CACHE;
+
+        if (!entry->uso && !entry->modificado) 
             return entry; 
-        }
-        if (vueltas == 1 && !entry->uso && entry->modificado) {
-            return entry; 
-        }
-        entry->uso = false;
-        ULTIMO_INDICE_CLOCK = (ULTIMO_INDICE_CLOCK + 1) % total;
-        if (ULTIMO_INDICE_CLOCK == 0) {
+        
+        if (PUNTERO_CLOCK == puntero_inicial)
             vueltas++;
-        }
     }
-    return list_get(_entradas_cache, ULTIMO_INDICE_CLOCK);
+
+    while (vueltas == 1) {
+        entry = list_get(_entradas_cache, PUNTERO_CLOCK);
+        PUNTERO_CLOCK = (PUNTERO_CLOCK + 1) % ENTRADAS_CACHE;
+
+        if (!entry->uso && entry->modificado)
+            return entry; 
+
+        entry->uso = false;
+        if (PUNTERO_CLOCK == puntero_inicial)
+            vueltas++;
+    }
+
+    while(vueltas == 2) {
+        entry = list_get(_entradas_cache, PUNTERO_CLOCK);
+        PUNTERO_CLOCK = (PUNTERO_CLOCK + 1) % ENTRADAS_CACHE;
+
+        if(!entry->uso && !entry->modificado) 
+            return entry;
+        
+        if(PUNTERO_CLOCK == puntero_inicial)
+            vueltas++;
+    }
+
+    while(vueltas == 3) {
+        entry = list_get(_entradas_cache, PUNTERO_CLOCK);
+        PUNTERO_CLOCK = (PUNTERO_CLOCK + 1) % ENTRADAS_CACHE;
+        
+        if (!entry->uso && entry->modificado)
+            return entry; 
+
+        if(PUNTERO_CLOCK == puntero_inicial)
+            vueltas++;
+    }
+
+    return list_get(_entradas_cache, puntero_inicial);
 }
 
 void limpiar_entrada(t_entrada_cache* entrada){

@@ -5,7 +5,6 @@
 #include "kernel_inicializacion.h"
 #include "conexion_cpu.h"
 #include "conexion_io.h"
-#include "syscalls.h"
 #include "planificador_a_corto_plazo.h"
 #include "inicializacion_estructuras_planificacion.h"
 
@@ -13,6 +12,8 @@ void iniciar_conexiones();
 
 t_log* kernel_log;
 t_config* kernel_config;
+t_config* kernel_config_base;
+char* path_config;
 
 uint32_t PID_GLOBAL;
 
@@ -22,8 +23,8 @@ char* PUERTO_MEMORIA;
 char* PUERTO_ESCUCHA_DISPATCH;
 char* PUERTO_ESCUCHA_INTERRUPT;
 char* PUERTO_ESCUCHA_IO;
-char* ALGORITMO_PLANIFICACION;
-char* ALGORITMO_COLA_NEW;
+char* ALGORITMO_CORTO_PLAZO;
+char* ALGORITMO_INGRESO_A_READY;
 double ALFA;
 uint64_t ESTIMACION_INICIAL;
 uint64_t TIEMPO_SUSPENSION;

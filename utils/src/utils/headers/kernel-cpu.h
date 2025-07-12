@@ -10,7 +10,6 @@ typedef struct {
 typedef struct {
     char* archivo;
     uint32_t tamanio;
-    uint32_t pc;
 } syscall_init_proc;
 
 typedef struct {
@@ -28,8 +27,8 @@ proceso_kernel_cpu* recibir_proceso_a_ejecucion(int fd);
 void enviar_syscall_EXIT(int fd_cliente);
 
 /************************* SYSCALL INIT_PROC ************************/
-t_paquete* crear_syscall_INIT_PROC(char* archivo, uint32_t tamanio, uint32_t pc);
-void enviar_syscall_INIT_PROC(char* archivo, uint32_t tamanio, uint32_t pc,int fd);
+t_paquete* crear_syscall_INIT_PROC(char* archivo, uint32_t tamanio);
+void enviar_syscall_INIT_PROC(char* archivo, uint32_t tamanio,int fd);
 syscall_init_proc* recibir_syscall_INIT_PROC(int fd);
 void liberar_syscall_INIT_PROC(syscall_init_proc* syscall_init_proc);
 

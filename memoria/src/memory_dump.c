@@ -1,6 +1,8 @@
 #include "../headers/memory_dump.h"
 
 void memory_dump(t_proceso* proceso) {
+    if(proceso->tamanio == 0) return;
+
     int* marcos = obtener_marcos_de_proceso(proceso);
     int paginas_totales = calcular_cantidad_de_paginas(proceso->tamanio);
 
@@ -20,15 +22,31 @@ void memory_dump(t_proceso* proceso) {
 }
 
 void escribir_archivo_dump(uint32_t pid, void* contenido, size_t tamanio) {
-    // Obtener timestamp
+    // 1. Normalizar el path
+    char* path_con_slash = string_ends_with(DUMP_PATH, "/")
+        ? strdup(DUMP_PATH)
+        : string_from_format("%s/", DUMP_PATH);
+
+    // 2. Verificar si el directorio existe
+    struct stat st = {0};
+    if (stat(path_con_slash, &st) == -1) {
+        if (mkdir(path_con_slash, 0755) == -1) {
+            log_error(memoria_log, "No se pudo crear el directorio %s", path_con_slash);
+            free(path_con_slash);
+            return;
+        }
+    }
+
+    // 3. Obtener timestamp
     time_t ahora = time(NULL);
     char timestamp[32];
     strftime(timestamp, sizeof(timestamp), "%Y-%m-%d-%H:%M:%S", localtime(&ahora));
 
-    // Crear nombre de archivo
-    char* nombre_archivo = string_from_format("%s<%d>-<%s>.dmp", DUMP_PATH, pid, timestamp);
+    // 4. Crear nombre de archivo completo
+    char* nombre_archivo = string_from_format("%s%d-%s.dmp", path_con_slash, pid, timestamp);
+    free(path_con_slash);
 
-    // Abrir archivo
+    // 5. Abrir archivo
     FILE* archivo = fopen(nombre_archivo, "wb");
     if (archivo == NULL) {
         log_error(memoria_log, "No se pudo crear el archivo de dump: %s", nombre_archivo);
@@ -36,11 +54,10 @@ void escribir_archivo_dump(uint32_t pid, void* contenido, size_t tamanio) {
         return;
     }
 
-    // Escribir contenido
+    // 6. Escribir contenido
     fwrite(contenido, tamanio, 1, archivo);
     fclose(archivo);
 
-    log_info(memoria_log, "Memory dump generado para PID %d en %s", pid, nombre_archivo);
-
+    log_debug(memoria_log, "Memory dump generado para PID %d en %s", pid, nombre_archivo);
     free(nombre_archivo);
 }

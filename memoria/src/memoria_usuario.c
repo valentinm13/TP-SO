@@ -2,13 +2,16 @@
 
 
 void crear_proceso_en_memoria(uint32_t pid, uint32_t tamanio, char* nombre_archivo){
-    t_proceso* proceso = crear_proceso(pid,tamanio);
+    t_proceso* proceso = crear_proceso(pid, tamanio);
     proceso->instrucciones = parsear_instrucciones(nombre_archivo);
     agregar_proceso(proceso);
-    int* marcos = reservar_marcos_para_proceso(proceso);
-    asignar_tablas_para_proceso(proceso,marcos);
-    loggear_tablas(proceso->tabla_raiz,1,0);
-    free(marcos);
+
+    if(tamanio > 0){
+        int* marcos = reservar_marcos_para_proceso(proceso);
+        asignar_tablas_para_proceso(proceso, marcos);
+        loggear_tablas(proceso->tabla_raiz,1,0);
+        free(marcos);
+    }
 }
 
 void eliminar_proceso_memoria(t_proceso* proceso){
@@ -16,6 +19,7 @@ void eliminar_proceso_memoria(t_proceso* proceso){
         liberar_instrucciones(proceso);
         liberar_memoria_proceso(proceso);
         liberar_paginas_en_swap(proceso);
+        free(proceso->metricas);
         free(proceso);
     }
 }

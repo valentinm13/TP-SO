@@ -12,7 +12,10 @@
 #include "utils/headers/kernel-cpu.h"
 #include "utils/headers/cpu-memoria.h"
 
+extern t_config* cpu_config_base;
 extern t_config* cpu_config;
+extern char* path_config;
+
 extern t_log* cpu_log;
 
 extern char* IP_MEMORIA;
@@ -42,7 +45,7 @@ extern int fd_dispatch;
 extern int fd_interrupt;
 extern int fd_memoria;
 
-extern void fetch();
+extern void iniciar_ciclo_instruccion();
 extern bool cache_habilitada();
 extern void iniciar_cache();
 extern void iniciar_mmu();
