@@ -19,7 +19,7 @@ void atender_kernel(int fd){
 
             case MEMORY_DUMP: 
                 uint32_t pid_memory_dump = recibir_solicitud_memory_dump(fd);
-                log_info(memoria_log,"MEMORY DUMP recibida de pid:%d",pid_memory_dump);
+                log_info(memoria_log,"## PID: %d - Memory Dump solicitado",pid_memory_dump);
                 ejecutar_memory_dump(pid_memory_dump,fd);
                 break;
 
