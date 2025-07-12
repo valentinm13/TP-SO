@@ -54,50 +54,71 @@ bool verificar_finalizacion_io(uint32_t pid,t_io* io){
 
 void finalizar_uso_io(t_io* io) {
     pthread_mutex_lock(&mutex_ios);
-    // Liberar la IO actual
+    pthread_mutex_lock(&mutex_cola_blocked_io);
     t_pcb* proceso_finalizado = io->proceso_actual;
-    io->proceso_actual = NULL;
-    io->estado = LIBRE;
-    pthread_mutex_unlock(&mutex_ios);
+    liberar_io(io);
+    log_trace(kernel_log, "IO %s se libera. Proceso %d finalizó su uso.", io->nombre, proceso_finalizado->pid);
+    liberar_io(io);
     remover_proceso_blocked_io(proceso_finalizado);
     cambiar_proceso_a_ready_correspondiente(proceso_finalizado);
-    log_trace(kernel_log, "IO %s se libera. Proceso %d finalizó su uso.", io->nombre, proceso_finalizado->pid);
-
-    // Buscar en la cola de bloqueados un proceso esperando por esta IO
+    liberar_io(io);
     buscar_proceso_bloqueado(io);
+    pthread_mutex_unlock(&mutex_cola_blocked_io);
+    pthread_mutex_unlock(&mutex_ios);
 }
 
 void buscar_proceso_bloqueado(t_io* io){
-    pthread_mutex_lock(&mutex_ios);
-    pthread_mutex_lock(&mutex_cola_blocked_io);
     for (int i = 0; i < list_size(cola_blocked_io); i++) {
         bloqueado_io* bloqueado = list_get(cola_blocked_io, i);
         if (string_equals_ignore_case(bloqueado->nombre_io,io->nombre) && bloqueado->estado == LIBRE) {
             bloqueado->estado = OCUPADO;
-            pthread_mutex_unlock(&mutex_cola_blocked_io);
-            io->estado = OCUPADO;
-            io->proceso_actual = bloqueado->proceso;
+            ocupar_io(io,bloqueado->proceso);
             log_debug(kernel_log, "IO %s [%d] se ocupa. Se encontro proceso[%d] en la cola blocked io.", io->nombre,io->fd,bloqueado->proceso->pid);
             enviar_solicitud_io(bloqueado->proceso->pid,bloqueado->tiempo,io->fd);
-            pthread_mutex_unlock(&mutex_ios);
             return;
         }
     }
-    pthread_mutex_unlock(&mutex_cola_blocked_io);
     log_debug(kernel_log, "IO %s [%d] queda libre. No se encontro ningun proceso en la cola blocked io.", io->nombre,io->fd);
-    pthread_mutex_unlock(&mutex_ios);
 }
 
 void desconectar_io(t_io* io){
+    pthread_mutex_lock(&mutex_cola_blocked_io);
+    pthread_mutex_lock(&mutex_ios);
     log_warning(kernel_log, "Se desconecta la IO %s", io->nombre);
-    // Si estaba ejecutando un proceso, se termina
+    finalizar_proceso_en_io(io); // Si estaba ejecutando un proceso, se termina
+    if(verificar_si_es_la_ultima_io(io)) finalizar_procesos_bloqueados_por_io(io);
+    eliminar_io(io);
+    pthread_mutex_unlock(&mutex_cola_blocked_io);
+    pthread_mutex_unlock(&mutex_ios);
+}
+
+
+void finalizar_procesos_bloqueados_por_io(t_io* io){
+    if(io == NULL){
+        return;
+    }
+    log_trace(kernel_log,"CANTIDAD DE BLOQUEADOS POR IO[%s]:%d",io->nombre,list_size(cola_blocked_io));
+    int i = 0;
+    while (i < list_size(cola_blocked_io)) {
+    bloqueado_io* proceso_bloqueado_io = list_get(cola_blocked_io, i);
+    if (string_equals_ignore_case(proceso_bloqueado_io->nombre_io, io->nombre)) {
+        t_pcb* proceso = proceso_bloqueado_io->proceso;
+        log_debug(kernel_log,"Se finaliza proceso PID<%d> esperando por IO:%s", proceso->pid, proceso_bloqueado_io->nombre_io);
+        remover_blocked_io(proceso_bloqueado_io);
+        syscall_EXIT(proceso);
+        // No incrementar i porque los elementos se corrieron
+    } else {
+        i++; // Sólo avanzás si no eliminaste nada
+    }
+}
+
+}
+
+void finalizar_proceso_en_io(t_io* io){
     if (io->proceso_actual != NULL) {
         t_pcb* proceso = io->proceso_actual;
         log_warning(kernel_log, "IO %s se desconectó mientras era usada por el proceso %d. Proceso finaliza.", io->nombre, proceso->pid);
         remover_proceso_blocked_io(io->proceso_actual);
         syscall_EXIT(io->proceso_actual);
     }
-    pthread_mutex_lock(&mutex_ios);
-    remover_io(io); // Eliminar la IO del diccionario
-    pthread_mutex_unlock(&mutex_ios);
 }

@@ -29,16 +29,15 @@ void enviar_syscall_EXIT(int fd){
 }
 
 /************************* SYSCALL INIT_PROC ************************/
-t_paquete* crear_syscall_INIT_PROC(char* archivo, uint32_t tamanio, uint32_t pc){
+t_paquete* crear_syscall_INIT_PROC(char* archivo, uint32_t tamanio){
     t_paquete * paquete = crear_paquete(SYSCALL_INIT_PROC);
     buffer_add_string(paquete->buffer,archivo);
     buffer_add_uint32(paquete->buffer,tamanio);
-    buffer_add_uint32(paquete->buffer,pc);
     return paquete;
 }
 
-void enviar_syscall_INIT_PROC(char* archivo, uint32_t tamanio, uint32_t pc,int fd){//TODO Borrar PC
-    t_paquete* paquete = crear_syscall_INIT_PROC(archivo,tamanio,pc);
+void enviar_syscall_INIT_PROC(char* archivo, uint32_t tamanio,int fd){//TODO Borrar PC
+    t_paquete* paquete = crear_syscall_INIT_PROC(archivo,tamanio);
     enviar_paquete(paquete,fd);
 
 }
@@ -48,7 +47,6 @@ syscall_init_proc* recibir_syscall_INIT_PROC(int fd){
     syscall_init_proc* syscall_init_proc= malloc(sizeof(syscall_init_proc));
     syscall_init_proc->archivo = buffer_read_string(buffer);
     syscall_init_proc->tamanio = buffer_read_uint32(buffer);
-    syscall_init_proc->pc= buffer_read_uint32(buffer);
     eliminar_buffer(buffer);
     return syscall_init_proc;
 }

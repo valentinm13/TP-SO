@@ -77,6 +77,9 @@ typedef struct{
     t_temporal* cronometro_actual;
     double rafaga_estimada;
     pthread_mutex_t mutex_estado;
+     // Campos para gestión del timer de suspensión
+    timer_t timer_suspension_id;
+    bool timer_suspension_activo;
 }t_pcb;
 
  //struct timespec marca_tiempo_estado;

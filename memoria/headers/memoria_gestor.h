@@ -63,11 +63,22 @@ typedef struct {
 }t_pagina_en_swap;
 
 typedef struct {
+    uint32_t accesos_tablas;
+    uint32_t instrucciones_solicitadas;
+    uint32_t bajadas_a_swap;
+    uint32_t subidas_a_memoria;
+    uint32_t lecturas;
+    uint32_t escrituras;
+} t_metricas_proceso;
+
+
+typedef struct {
     uint32_t pid;
     uint32_t tamanio;
     t_list* instrucciones;
     t_tabla_paginas* tabla_raiz;
     t_list* paginas_en_swap;
+    t_metricas_proceso* metricas;
 } t_proceso;
 typedef struct {
     char* codigo;  

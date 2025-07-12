@@ -7,6 +7,7 @@
 #include <string.h>
 #include <stdio.h>
 #include "conexion_memoria.h"
+#include "planificador_a_corto_plazo.h"
 
 
 /******************* PCB *****************************/
@@ -36,6 +37,7 @@ void iniciar_timer_suspension(t_pcb* proceso, uint64_t tiempo_suspension_ms);
 void handler_timer_suspension(union sigval val);
 /**********************BLOQUEADO IO************************/
 bloqueado_io* crear_bloqueado_io(t_pcb* proceso,char* nombre_io,uint32_t tiempo);
+void remover_blocked_io(bloqueado_io* bloqueado_io);
 void remover_proceso_blocked_io(t_pcb* proceso);
 void destruir_bloqueado_io(bloqueado_io* bloqueado);
 bloqueado_io* encontrar_bloqueado_io(t_pcb* proceso);
@@ -69,10 +71,28 @@ t_io* crear_io(char* nombre,int fd);
 t_io* registrar_io(char* nombre,int fd);
 t_io* encontrar_io_libre(t_list* lista_ios);
 bool io_esta_libre(void* elem);
-void remover_io();
-void eliminar_io();
+void liberar_io(t_io* io);
+void ocupar_io(t_io *io,t_pcb* proceso);
+void destruir_io(t_io* io);
+void eliminar_io(t_io* io);
+bool verificar_si_es_la_ultima_io(t_io* io);
 
 /**************** FUNCIONES AUXILIARES **************/
 void esperar_enter();
+
+// Funciones para agregar a lista
+
+void agregar_proceso_a_new(t_pcb* proceso);
+void manejar_planificacion_new(t_pcb* proceso);
+void aplicar_planificacion_cola_new_o_susp_ready(t_list* lista, t_pcb* proceso);
+bool intentar_cargar_en_memoria_y_ready(t_list* lista, t_pcb* proceso);
+void agregar_proceso_a_ready(t_pcb* proceso);
+void aplicar_planificacion_cola_ready(t_pcb* proceso);
+void agregar_proceso_a_susp_ready(t_pcb* proceso);
+void agregar_proceso_a_blocked_io(t_pcb* proceso,char* nombre_io, uint32_t tiempo);
+void cambiar_proceso_a_ready_correspondiente(t_pcb* proceso);
+
+bool hay_proceso_disponible(t_pcb** proceso, t_list** lista_origen);
+void intentar_iniciar_procesos();
 
 #endif

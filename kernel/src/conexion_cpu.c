@@ -34,7 +34,6 @@ void atender_cpu_dispatch(t_cpu* cpu) {
             case SYSCALL_INIT_PROC: // No se desaloja el proceso -> no libera CPU
                 log_debug(kernel_log, "SYSCALL INIT_PROC de CPU[%s] - Proceso<%d>",cpu->id,cpu->proceso_actual->pid);
                 syscall_init_proc* syscall_init_proc = recibir_syscall_INIT_PROC(cpu->fd_dispatch);
-                actualizar_pc_de_proceso(cpu->proceso_actual,syscall_init_proc->pc); 
                 syscall_INIT_PROC(syscall_init_proc->archivo,syscall_init_proc->tamanio);
                 liberar_syscall_INIT_PROC(syscall_init_proc);
                 break;
@@ -60,8 +59,10 @@ void atender_cpu_dispatch(t_cpu* cpu) {
                 t_pcb* proceso = cpu->proceso_actual;
                 liberar_cpu(cpu,true); // Libero la CPU lo mas rapido posible. 
                 log_debug(kernel_log, "Desalojo por Interrupcion de CPU[%s] - Proceso<%d>",cpu->id,proceso_desalojado->pid);
-                actualizar_pc_de_proceso(cpu->proceso_actual,recibir_PC(cpu->fd_dispatch));
+                actualizar_pc_de_proceso(cpu->proceso_actual,proceso_desalojado->pc);
                 agregar_proceso_a_ready(proceso); 
+                free(proceso_desalojado);
+
             case ERROR:
                 log_error(kernel_log, "Desconexión de CPU_DISPATCH [%s]", cpu->id);
                 return; 

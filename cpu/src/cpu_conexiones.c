@@ -155,8 +155,8 @@ void actualizar_pagina(uint32_t nro_pagina, void* contenido){
     uint32_t frame = get_marco(nro_pagina);
     log_info(cpu_log, "PID: %d - Memory Update - Pagina: %d - Frame: %d", PID, nro_pagina, frame);
 
-    uint32_t direccion_fisica = get_direccion_fisica_marco(frame);
-    enviar_actualizacion_pagina(direccion_fisica, tam_pagina, contenido, fd_memoria);
+    uint32_t direccion_fisica = get_direccion_fisica_pagina(nro_pagina);
+    enviar_actualizacion_pagina(PID,direccion_fisica, tam_pagina, contenido, fd_memoria);
 
     if(!recibir_respuesta_ok(fd_memoria))
         log_error(cpu_log, "Error al intentar actualizar la pagina %d en memoria.", nro_pagina);
@@ -167,7 +167,7 @@ void* get_contenido_pagina(uint32_t nro_pagina){
     if(direccion_fisica == -1)
         return NULL;
 
-    enviar_solicitud_contenido_pagina(direccion_fisica, fd_memoria);
+    enviar_solicitud_contenido_pagina(PID,direccion_fisica, fd_memoria);
     void* contenido = recibir_contenido_pagina(fd_memoria);
     return contenido;
 }

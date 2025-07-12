@@ -66,6 +66,7 @@ void nuevo_proceso_en_memoria(uint32_t pid, uint32_t tamanio, char* nombre_archi
 void ejecutar_finalizacion_proceso_en_memoria(uint32_t pid,int fd){
     t_proceso* proceso = buscar_proceso(pid);
     if(proceso != NULL){
+        loguear_metricas_proceso(proceso);
         eliminar_proceso_memoria(proceso);
         enviar_respuesta_ok(fd);
         return;
@@ -90,6 +91,8 @@ void ejecutar_suspension_proceso(uint32_t pid,int fd){
         return;
     }
     suspender_proceso(proceso);
+    proceso->metricas->bajadas_a_swap++;
+    usleep(RETARDO_SWAP * 1000);
     enviar_respuesta_ok(fd);
 }
 
@@ -100,6 +103,8 @@ void ejecutar_des_suspension_proceso(uint32_t pid,int fd){
         return;
     }
     des_suspender_proceso(proceso);
+    proceso->metricas->subidas_a_memoria++;
+    usleep(RETARDO_SWAP * 1000);
     enviar_respuesta_ok(fd);
 }
 

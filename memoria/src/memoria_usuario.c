@@ -19,6 +19,7 @@ void eliminar_proceso_memoria(t_proceso* proceso){
         liberar_instrucciones(proceso);
         liberar_memoria_proceso(proceso);
         liberar_paginas_en_swap(proceso);
+        free(proceso->metricas);
         free(proceso);
     }
 }

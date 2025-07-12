@@ -20,4 +20,6 @@ uint32_t calcular_offset_libre();
 t_pagina_en_swap* crear_pagina_en_swap(uint32_t pagina, uint32_t offset);
 void liberar_paginas_en_swap(t_proceso* proceso);
 
+void loguear_metricas_proceso(t_proceso* proceso);
+
 #endif // MEMORIA_FUNCIONES
