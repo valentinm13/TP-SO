@@ -82,17 +82,12 @@ uint32_t get_marco(uint32_t nro_pagina){
     }
     
     uint32_t* entradas_nivel = malloc(cant_niveles * sizeof(uint32_t));
-    char* entradas_log = string_new();
     for(int i = 1; i <= cant_niveles; i++){
         int exp = cant_niveles - i;
         int divisor = pow(cant_entradas_tabla, exp);
         entradas_nivel[i-1] = (uint32_t)floor(nro_pagina / divisor) % cant_entradas_tabla;
-        char* nivel_entrada = string_from_format("\n\tNivel %d - Entrada %d", i, entradas_nivel[i-1]);
-        string_append(&entradas_log, nivel_entrada);
-        free(nivel_entrada);
     }
 
-    log_debug(cpu_log, "PID: %d - solicitando marco %s", PID, entradas_log);
     uint32_t marco = traer_marco(nro_pagina, entradas_nivel);
     if(marco == -1){
         log_error(cpu_log, "PID: %d - Error al intentar obtener marco - pagina %d %s", PID, nro_pagina, entradas_log);

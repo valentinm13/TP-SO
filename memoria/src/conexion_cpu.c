@@ -13,6 +13,7 @@ void atender_CPU(int fd){
             case SOLICITUD_MARCO:
                 solicitud_de_marco* solicitud_de_marco = recibir_solicitud_de_marco(fd);
                 ejecutar_obtencion_de_marco(solicitud_de_marco->pid,solicitud_de_marco->entrada_nivel,fd);
+                free(solicitud_de_marco->entrada_nivel);
                 free(solicitud_de_marco);
                 break;
 

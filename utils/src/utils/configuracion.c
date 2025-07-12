@@ -47,6 +47,7 @@ t_config* crear_config_puntual(const char *subcarpeta, const char *nombre_archiv
         exit(EXIT_FAILURE);
     }
 
+    free(current_dir);
     return nuevo_config;
 }
 

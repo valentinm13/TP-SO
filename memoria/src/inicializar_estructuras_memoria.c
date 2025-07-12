@@ -20,7 +20,7 @@ void inicializar_memoria_usuario() {
     cantidad_marcos = TAM_MEMORIA / TAM_PAGINA;
     marcos_disponibles = cantidad_marcos;
 
-    memoria_usuario = malloc(TAM_MEMORIA); // Podria reserva solo la cantidad necesaria para los marcos
+    memoria_usuario = calloc(TAM_MEMORIA);
     if (!memoria_usuario) {
         log_error(memoria_log,"Error al reservar memoria de usuario");
         exit(EXIT_FAILURE);

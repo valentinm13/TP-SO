@@ -43,6 +43,7 @@ void decode_execute(t_buffer* buffer){
 
         char* datos = buffer_read_string(buffer);
         log_trace(cpu_log, "Recibido parametro datos %s", datos);
+        free(direccion_string);
         free(codigo);
         free(buffer);
 
@@ -57,6 +58,8 @@ void decode_execute(t_buffer* buffer){
         char* tamano_string = buffer_read_string(buffer);
         u_int32_t tamano = atoi(tamano_string);
         log_trace(cpu_log, "Recibido parametro tamano %d (%s)", tamano, tamano_string);
+        free(tamano_string);
+        free(direccion_string);
         free(codigo);
         free(buffer);
 
