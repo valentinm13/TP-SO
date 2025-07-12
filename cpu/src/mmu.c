@@ -90,7 +90,7 @@ uint32_t get_marco(uint32_t nro_pagina){
 
     uint32_t marco = traer_marco(nro_pagina, entradas_nivel);
     if(marco == -1){
-        log_error(cpu_log, "PID: %d - Error al intentar obtener marco - pagina %d %s", PID, nro_pagina, entradas_log);
+        log_error(cpu_log, "PID: %d - Error al intentar obtener marco - pagina %d", PID, nro_pagina);
         return -1;
     }
     

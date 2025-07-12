@@ -31,6 +31,7 @@ void instruccion_read(uint32_t direccion_logica, uint32_t tamano){
         enviar_solicitud_read(direccion_fisica, tamano, fd_memoria);
         char* datos_de_memoria = recibir_contenido_read(fd_memoria);
         log_info(cpu_log, "PID: %d - Acción: LEER - Dirección Física: %d - Valor: %s", PID, direccion_fisica, datos_de_memoria);
+        free(datos_de_memoria);
     }
 }
 
