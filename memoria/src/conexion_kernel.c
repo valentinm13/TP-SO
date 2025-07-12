@@ -47,7 +47,7 @@ void atender_kernel(int fd){
 }
 
 void nuevo_proceso_en_memoria(uint32_t pid, uint32_t tamanio, char* nombre_archivo, int fd){
-    if(tamanio >= memoria_max_por_proceso){
+    if(tamanio > memoria_max_por_proceso){
         log_warning(memoria_log,"EL proceso de PID %d supera el tamanio maximo que es posible para un proceso",pid);
         enviar_respuesta_error(fd);
         return;
@@ -102,6 +102,13 @@ void ejecutar_des_suspension_proceso(uint32_t pid,int fd){
         log_error(memoria_log, "No se encontró el proceso con PID %d", pid);
         return;
     }
+    
+    if(!hay_memoria_suficiente(proceso->tamanio)){
+        log_warning(memoria_log,"No hay suficiente memoria disponible para des-suspender el proceso de PID <%d>",pid);
+        enviar_respuesta_error(fd);
+        return;
+    }
+
     des_suspender_proceso(proceso);
     proceso->metricas->subidas_a_memoria++;
     usleep(RETARDO_SWAP * 1000);
