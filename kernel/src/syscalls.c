@@ -59,7 +59,6 @@ void* syscall_IO_hilo(void* arg) {
 void realizar_io(t_pcb* proceso,char* nombre_io,uint32_t tiempo) {
     pthread_mutex_lock(&mutex_ios);
 
-    // Verificar si existe una entrada con ese nombre
     if (!dictionary_has_key(IOs,nombre_io)) {
         log_warning(kernel_log, "No existe IO con nombre %s. Proceso %d finaliza.", nombre_io, proceso->pid);
         syscall_EXIT(proceso);
@@ -68,6 +67,7 @@ void realizar_io(t_pcb* proceso,char* nombre_io,uint32_t tiempo) {
     }
 
     agregar_proceso_a_blocked_io(proceso,nombre_io,tiempo);
+    log_info(kernel_log, "## (%d) - Bloqueado por IO: %s", proceso->pid, nombre_io);
 
     // Hay al menos una IO con ese nombre
     t_list* lista_ios = dictionary_get(IOs, nombre_io);
@@ -82,6 +82,7 @@ void realizar_io(t_pcb* proceso,char* nombre_io,uint32_t tiempo) {
         enviar_solicitud_io(proceso->pid,tiempo,io->fd);
         log_debug(kernel_log, "Proceso %d se envio a IO %s [%d].", proceso->pid,io->nombre,io->fd);
         pthread_mutex_unlock(&mutex_ios);
+
         return;
     }
     // No había IOs libres → el proceso queda en cola_blocked_io esperando

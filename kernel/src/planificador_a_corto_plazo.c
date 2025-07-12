@@ -74,7 +74,7 @@ t_cpu* buscar_cpu_victima(t_pcb* proceso){
     t_list* lista_cpus = dictionary_elements(CPUs);
     bool es_mayor_la_rafaga_del_proceso(void* ptr){
         t_cpu* cpu = (t_cpu*) ptr;
-        return proceso->rafaga_estimada < cpu->proceso_actual->rafaga_estimada - temporal_gettime(cpu->proceso_actual->cronometro_actual);
+        return proceso->rafaga_estimada < (cpu->proceso_actual->rafaga_estimada - temporal_gettime(cpu->proceso_actual->cronometro_actual));
     }
     return list_find(lista_cpus,es_mayor_la_rafaga_del_proceso);
 }
@@ -109,7 +109,7 @@ void aplicar_algoritmo_SRT_desalojo(t_pcb* proceso) {
 
     // Desalojo por SRT
     log_debug(kernel_log, "Proceso <%d> - Rafaga:%f - Desaloja", proceso->pid, proceso->rafaga_estimada);
-    log_debug(kernel_log, "Se envia interrupcion a CPU[%s]", cpu->id);
+    log_info(kernel_log, "Se envia interrupcion a CPU[%s]", cpu->id);
     enviar_interrupion(cpu->fd_interrupt);
     enviar_proceso_a_cpu(cpu, proceso);
 }

@@ -565,17 +565,18 @@ void esperar_enter(){
 // Funciones para agregar a lista
 
 void agregar_proceso_a_new(t_pcb* proceso){
+    pthread_mutex_lock(&mutex_cola_susp_ready);
     pthread_mutex_lock(&mutex_cola_new);
-    log_debug(kernel_log, "## (<%d>) Se crea el proceso - %s - Estado: NEW", proceso->pid,proceso->file_name);
+    log_info(kernel_log, "## (%d) Se crea el proceso - %s - Estado: NEW", proceso->pid,proceso->file_name);
     list_add(cola_new, proceso);
     log_debug(kernel_log, "## (<%d>) Se agrega el proceso a lista NEW", proceso->pid);
     manejar_planificacion_new(proceso);
     pthread_mutex_unlock(&mutex_cola_new);
+    pthread_mutex_unlock(&mutex_cola_susp_ready);
 }
 
 void manejar_planificacion_new(t_pcb* proceso) {
     log_debug(kernel_log, "## (<%d>) ENTRANDO A MANEJAR PLANIFICACION", proceso->pid);
-    pthread_mutex_lock(&mutex_cola_susp_ready);
     log_debug(kernel_log, "## (<%d>) ENTRE A MANEJAR PLANIFICACION", proceso->pid);
 
     bool susp_ready_vacia = list_is_empty(cola_susp_ready);
@@ -584,8 +585,6 @@ void manejar_planificacion_new(t_pcb* proceso) {
     } else if (string_equals_ignore_case(ALGORITMO_INGRESO_A_READY, "PMCP")) {
         ordenar_cola_PMCP(cola_new);
     }
-
-    pthread_mutex_unlock(&mutex_cola_susp_ready);
 }
 
 void aplicar_planificacion_cola_new_o_susp_ready(t_list* lista, t_pcb* proceso){

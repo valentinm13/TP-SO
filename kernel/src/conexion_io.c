@@ -58,6 +58,7 @@ void finalizar_uso_io(t_io* io) {
     t_pcb* proceso_finalizado = io->proceso_actual;
     liberar_io(io);
     log_trace(kernel_log, "IO %s se libera. Proceso %d finalizó su uso.", io->nombre, proceso_finalizado->pid);
+    log_info(kernel_log, "## (%d) finalizó IO y pasa a READY.", proceso_finalizado->pid);
     liberar_io(io);
     remover_proceso_blocked_io(proceso_finalizado);
     cambiar_proceso_a_ready_correspondiente(proceso_finalizado);
