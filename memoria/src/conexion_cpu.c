@@ -22,6 +22,8 @@ void atender_CPU(int fd){
             case SOLICITUD_READ:
                 solicitud_read* solicitud_read= recibir_solicitud_read(fd);
                 log_debug(memoria_log,"Se solicito READ:%d - PID<%d>",solicitud_read->direccion_fisica,solicitud_read->pid);
+                log_info(memoria_log,"## PID: %d - Lectura - Dir. Física: %d - Tamaño: %d", solicitud_read->pid, solicitud_read->direccion_fisica, solicitud_read->tamanio);
+                
                 ejecutar_solicitud_read(solicitud_read->pid, solicitud_read->direccion_fisica,solicitud_read->tamanio,fd);
                 free(solicitud_read);
                 break;
@@ -29,6 +31,8 @@ void atender_CPU(int fd){
             case SOLICITUD_WRITE:
                 solicitud_write* solicitud_write= recibir_solicitud_write(fd);
                 log_debug(memoria_log,"Se solicito WRITE:%d - PID<%d>",solicitud_write->direccion_fisica,solicitud_write->pid);
+                uint32_t tamanio = strlen(solicitud_write->contenido);
+                log_info(memoria_log,"## PID: %d - Escritura - Dir. Física: %d - Tamaño: %d", solicitud_write->pid, solicitud_write->direccion_fisica, tamanio);
                 ejecutar_solicitud_write(solicitud_write->pid,solicitud_write->direccion_fisica,solicitud_write->contenido,fd);
                 liberar_solicitud_write(solicitud_write);
                 break;
@@ -36,6 +40,7 @@ void atender_CPU(int fd){
             case SOLICITUD_CONTENIDO_PAGINA:
                 solicitud_contenido_pagina* solicitud_contenido = recibir_solicitud_contenido_pagina(fd);
                 log_debug(memoria_log,"Se solicito CONTENIDO PAGINA:%d - PID<%d>",solicitud_contenido->direccion_fisica,solicitud_contenido->pid);
+                log_info(memoria_log,"## PID: %d - Lectura - Dir. Física: %d - Tamaño: %d", solicitud_contenido->pid, solicitud_contenido->direccion_fisica, TAM_PAGINA);
                 ejecutar_solicitud_contenido_pagina(solicitud_contenido->pid,solicitud_contenido->direccion_fisica,fd);
                 free(solicitud_contenido);
                 break;
@@ -43,6 +48,7 @@ void atender_CPU(int fd){
             case ACTUALIZACION_PAGINA:
                 actualizacion_pagina* actualizacion_pagina = recibir_actualizacion_pagina(fd);
                 log_debug(memoria_log,"Se solicito ACTUALIZACION PAGINA:%d - PID<%d>",actualizacion_pagina->direccion_fisica,actualizacion_pagina->pid);
+                log_info(memoria_log,"## PID: %d - Escritura - Dir. Física: %d - Tamaño: %d", actualizacion_pagina->pid, actualizacion_pagina->direccion_fisica, TAM_PAGINA);
                 ejecutar_actualizacion_pagina(actualizacion_pagina->pid,actualizacion_pagina->direccion_fisica,actualizacion_pagina->contenido,fd);
                 liberar_actualizacion_pagina(actualizacion_pagina);
                 break;
@@ -63,6 +69,15 @@ void ejecutar_solicitud_instruccion(uint32_t pid, uint32_t pc, int fd){
     t_proceso* proceso = buscar_proceso(pid);
     if(instruccion != NULL && proceso!= NULL){
         proceso->metricas->instrucciones_solicitadas++;
+        char* paramstring = string_new();
+        if (instruccion->parametros != NULL)
+            for (int i = 0; instruccion->parametros[i] != NULL; i++)
+                string_append_with_format(&paramstring, " %s", instruccion->parametros[i]);
+
+        char* logstring = string_from_format("%s %s", instruccion->codigo, paramstring);
+        log_info(memoria_log, "## PID: %d - Obtener instrucción: %d - Instrucción: %s", pid, pc, logstring);
+        free(paramstring);
+        free(logstring);
         usleep(RETARDO_MEMORIA*1000);
         enviar_instruccion(instruccion->codigo,instruccion->parametros,fd);
     }

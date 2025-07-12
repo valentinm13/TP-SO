@@ -30,6 +30,7 @@ op_code recibir_handshake_memoria(int fd){
      }
      if(respuesta == HANDSHAKE_KERNEL_MEMORIA){
         enviar_respuesta_handshake_ok(memoria_log,fd,"Kernel");
+        log_info(memoria_log, "## Kernel Conectado - FD del socket: %d",fd);
         return HANDSHAKE_KERNEL_MEMORIA;
      }
      else{
