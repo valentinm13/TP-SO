@@ -593,10 +593,14 @@ void aplicar_planificacion_cola_new_o_susp_ready(t_list* lista, t_pcb* proceso){
         if (es_el_proceso_mas_chico(proceso, lista)) {
             intentar_cargar_en_memoria_y_ready(lista, proceso);
         }
-    } else if (string_equals_ignore_case(ALGORITMO_INGRESO_A_READY, "FIFO") && list_size(lista) == 1) {
+    }
+    
+    if (string_equals_ignore_case(ALGORITMO_INGRESO_A_READY, "FIFO") && list_size(lista) == 1) {
         intentar_cargar_en_memoria_y_ready(lista, proceso);
     }
-    else{
+    
+    if(!string_equals_ignore_case(ALGORITMO_INGRESO_A_READY, "FIFO") && 
+       !string_equals_ignore_case(ALGORITMO_INGRESO_A_READY, "PMCP")){
         log_error(kernel_log, "No se reconoce el ALGORITMO_INGRESO_A_READY %s", ALGORITMO_INGRESO_A_READY);
     }
 }
