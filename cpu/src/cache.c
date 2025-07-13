@@ -37,24 +37,17 @@ void cache_set(uint32_t nro_pag, uint32_t desplazamiento, char* valor){
 t_entrada_cache* get_entrada_cache(uint32_t nro_pagina){
     usleep(RETARDO_CACHE);
 
-    int puntero_inicial = PUNTERO_CLOCK;
-    int vueltas = 0;
-    while(vueltas == 0) {
-        if(PUNTERO_CLOCK >= list_size(_entradas_cache))
-            break;
+    bool _entry_match(void* ptr) {
+        t_entrada_cache* entry = (t_entrada_cache*) ptr;
+        return nro_pagina == entry->nro_pagina;
+    };
 
-        t_entrada_cache* entry = list_get(_entradas_cache, PUNTERO_CLOCK);
-        if(entry->nro_pagina == nro_pagina) {
-            log_info(cpu_log, "PID: %d - Cache Hit - Pagina: %d", PID, nro_pagina);
-            return entry;
-        }
-
-        PUNTERO_CLOCK = (PUNTERO_CLOCK + 1) % ENTRADAS_CACHE;
-
-        if(PUNTERO_CLOCK == puntero_inicial)
-            vueltas = 1;
+    t_entrada_cache* entry = list_find(_entradas_cache, _entry_match);
+    
+    if(entry!=NULL) {
+        log_info(cpu_log, "PID: %d - Cache Hit - Pagina: %d", PID, nro_pagina);
+        return entry;
     }
-
     log_info(cpu_log, "PID: %d - Cache Miss - Pagina: %d", PID, nro_pagina);
 
     void* contenido = get_contenido_pagina(nro_pagina);
