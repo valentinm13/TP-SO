@@ -72,24 +72,25 @@ void instruccion_io(char* dispositivo, uint32_t tiempo){
     log_info(cpu_log, "## PID: %d - Ejecutando: IO - %s %d", PID, dispositivo, tiempo);
     enviar_syscall_IO(dispositivo, tiempo, PC, fd_dispatch);
     free(dispositivo);
-    resetear();
+    desalojado_por_syscall = true;
 }
 
 void instruccion_dump_memory(){
     log_info(cpu_log, "## PID: %d - Ejecutando: DUMP_MEMORY", PID);
     enviar_syscall_DUMP_MEMORY(PC, fd_dispatch);
-    resetear();
+    desalojado_por_syscall = true;
 }
 
 void instruccion_exit(){
     log_info(cpu_log, "## PID: %d - Ejecutando: EXIT", PID);
-    resetear();
     enviar_syscall_EXIT(fd_dispatch);
+    desalojado_por_syscall = true;
 }
 
 void resetear(){
     log_debug(cpu_log, "PID: %d - abandona cpu", PID);
-    interrupcion_pendiente = false;
     PID = -1;
     PC = -1;
+    interrupcion_pendiente = false;
+    desalojado_por_syscall = false;
 }

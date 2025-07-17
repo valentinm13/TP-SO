@@ -24,6 +24,11 @@ void* realizar_dump_memory(void* arg);
 bool callback_dump_proceso(int fd, t_pcb* proceso);
 void handler_resultado_dump(t_pcb* proceso, bool exito);
 
+//DESALOJO DE PROCESO
+
+void procesar_proceso_desalojado(t_pcb* proceso);
+void* desalojo_de_proceso(void *arg);
+
 
 
 

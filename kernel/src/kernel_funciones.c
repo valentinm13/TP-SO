@@ -19,7 +19,12 @@ t_pcb *crear_pcb(char* file_name, uint32_t tamanio) {
     pcb->tamanio = tamanio;
     pcb->cronometro_actual = temporal_create();
     pcb->metricas = inicializar_metricas_estados();
-    pcb->rafaga_estimada = ESTIMACION_INICIAL;
+    if(string_equals_ignore_case(file_name,"CORTO")){
+        pcb->rafaga_estimada = 5.00;
+    }
+    else{
+        pcb->rafaga_estimada = ESTIMACION_INICIAL;
+    }
     pthread_mutex_init(&pcb->mutex_estado, NULL);
 
     // Inicializar timer como inactivo
@@ -55,12 +60,12 @@ void eliminar_pcb(t_pcb* pcb) {
 
 /*********************** METRICAS ***********************/
 
-void cambiar_de_estado(t_pcb *proceso, estado_pcb estado){
+void cambiar_de_estado(t_pcb *proceso, estado_pcb estado, bool fue_desalojado){
     log_info(kernel_log, "## (<%d>) Pasa del estado <%s> al estado <%s>", proceso->pid, estado_to_string(proceso->estado_actual), estado_to_string(estado)); 
-    actualizar_metricas_estado(proceso, estado);
+    actualizar_metricas_estado(proceso, estado,fue_desalojado);
 }
 
-void actualizar_metricas_estado(t_pcb *proceso, estado_pcb nuevo_estado){
+void actualizar_metricas_estado(t_pcb *proceso, estado_pcb nuevo_estado, bool fue_desalojado){
     if (proceso->cronometro_actual != NULL) {
         long tiempo_ms = temporal_gettime(proceso->cronometro_actual);
         t_estado_metricas *metricas = buscar_metricas_de_estado(proceso->metricas, proceso->estado_actual);
@@ -69,7 +74,12 @@ void actualizar_metricas_estado(t_pcb *proceso, estado_pcb nuevo_estado){
         proceso->cronometro_actual = NULL;
 
         if (proceso->estado_actual == EXEC) {
-            proceso->rafaga_estimada = estimar_siguiente_rafaga(proceso->rafaga_estimada, ALFA, tiempo_ms);
+            if(fue_desalojado){
+                proceso->rafaga_estimada = estimar_siguiente_rafaga_post_desalojo(proceso->rafaga_estimada,tiempo_ms);
+            }
+            else{
+                 proceso->rafaga_estimada = estimar_siguiente_rafaga(proceso->rafaga_estimada, ALFA, tiempo_ms);
+            }
         }
     }
 
@@ -158,10 +168,10 @@ void handler_timer_suspension(union sigval val) {
     pthread_mutex_lock(&proceso->mutex_estado);
     log_trace(kernel_log,"Se dispara el timer para intentar pasar a SUSP BLOCKED");
     if (proceso->estado_actual == BLOCKED ) {
-        temporal_stop(proceso->cronometro_actual);
+        detener_cronometro_de_proceso(proceso);
         proceso->timer_suspension_activo = false;
-        cambiar_de_estado(proceso, SUSP_BLOCKED);
         if(solicitar_suspension_de_proceso(proceso)){
+            cambiar_de_estado(proceso, SUSP_BLOCKED,false);
             intentar_iniciar_procesos();
         }
     }
@@ -260,12 +270,31 @@ const char *estado_to_string(estado_pcb estado){
     }
 }
 
+bool evaluar_estado_proceso(t_pcb* proceso, estado_pcb estado_actual){
+    if(proceso){
+        return proceso->estado_actual == estado_actual;
+    }
+    return false;
+}
+
 bool actualizar_pc_de_proceso(t_pcb* proceso, uint32_t pc){
     if(proceso){
         proceso->pc = pc;
         return true;
     }
     return false;
+}
+
+void detener_cronometro_de_proceso(t_pcb* proceso){
+    if(!proceso) return;
+    if(!proceso->cronometro_actual) return;
+    temporal_stop(proceso->cronometro_actual);
+}
+
+void reanudar_cronometro_de_proceso(t_pcb* proceso){
+    if(!proceso) return;
+    if(!proceso->cronometro_actual) return;
+    temporal_resume(proceso->cronometro_actual);
 }
 /**********************BLOQUEADO IO************************/
 
@@ -346,7 +375,13 @@ bool comparar_por_rafaga(void* a, void* b) {
 
     return pcb_a->rafaga_estimada <= pcb_b->rafaga_estimada;
 }
-
+double estimar_siguiente_rafaga_post_desalojo(double rafaga_anterior,double rafaga_real_ms){
+    double proxima_rafaga = rafaga_anterior - rafaga_real_ms;
+    if(proxima_rafaga < 0){
+        return 0;
+    }
+    return proxima_rafaga;
+}
 
 double estimar_siguiente_rafaga(double rafaga_anterior, double alfa, double rafaga_real_ms){
     return alfa * rafaga_real_ms + (1 - alfa) * rafaga_anterior;
@@ -365,7 +400,13 @@ t_cpu *crear_cpu(char *id, int fd_dispatch, int fd_interrupt){
     cpu->estado = LIBRE;
     cpu->fd_dispatch = fd_dispatch;
     cpu->fd_interrupt = fd_interrupt;
+    cpu->proceso_pendiente = NULL;
     cpu->proceso_actual = NULL;
+    if (pthread_mutex_init(&cpu->mutex_cpu_individual, NULL) != 0) {
+        log_error(kernel_log, "Error al inicializar mutex de CPU.");
+        free(cpu);
+        return NULL;
+    }
     // Inicializamos el semáforo individual en 1 (disponible)
     sem_init(&cpu->sem_cpu, 0, 1);
 
@@ -416,26 +457,32 @@ t_cpu *registar_cpu(char *id_cpu, int fd, bool es_dispatch){
 
 void liberar_cpu(t_cpu* cpu, bool por_desalojo){
     if(cpu){
+        pthread_mutex_lock(&cpu->mutex_cpu_individual);
         cpu->estado = LIBRE;
-        cpu->proceso_actual = NULL;
-        sem_post(&cpu->sem_cpu);      
-        if(!por_desalojo){
+        if(cpu->proceso_pendiente == NULL){
             sem_post(&sem_cpus_libres);
-            log_trace(kernel_log,"Se libera CPU:%s por syscall",cpu->id);
+        }
+        if(cpu->proceso_pendiente != NULL && por_desalojo){
+            agregar_proceso_a_ready_post_desalojo(cpu->proceso_actual);
         } 
+        cpu->proceso_actual = NULL;
+        pthread_mutex_unlock(&cpu->mutex_cpu_individual);
+        sem_post(&cpu->sem_cpu);
     }
 }
 
 void ocupar_cpu(t_cpu* cpu, t_pcb* proceso){
     if (cpu){
         sem_wait(&cpu->sem_cpu);
+        pthread_mutex_lock(&cpu->mutex_cpu_individual);
         cpu->estado = OCUPADO;
         cpu->proceso_actual = proceso;
+        if(cpu->proceso_pendiente == proceso){
+            cpu->proceso_pendiente = NULL;
+        }
+        pthread_mutex_unlock(&cpu->mutex_cpu_individual);
     }
 }
-
-
-
 
 /******************* IO *****************************/
 
@@ -546,23 +593,7 @@ void eliminar_io(t_io* io) {
     destruir_io(io);
 }
 
-
-/**************** FUNCIONES AUXILIARES **************/
-
-void esperar_enter(){
-    int c;
-    printf("Presione Enter para planificar...\n");
-    c = getchar();
-    while (c != '\n')
-    {
-        // Limpiar caracteres hasta el próximo '\n'
-        while ((c = getchar()) != '\n' && c != EOF);
-        printf("Por favor, presione Enter para planificar...\n");
-        c = getchar();
-    }
-}
-
-// Funciones para agregar a lista
+/**************** FUNCIONES PARA MANIPULAR COLAS**************/
 
 void agregar_proceso_a_new(t_pcb* proceso){
     pthread_mutex_lock(&mutex_cola_susp_ready);
@@ -576,9 +607,6 @@ void agregar_proceso_a_new(t_pcb* proceso){
 }
 
 void manejar_planificacion_new(t_pcb* proceso) {
-    log_debug(kernel_log, "## (<%d>) ENTRANDO A MANEJAR PLANIFICACION", proceso->pid);
-    log_debug(kernel_log, "## (<%d>) ENTRE A MANEJAR PLANIFICACION", proceso->pid);
-
     bool susp_ready_vacia = list_is_empty(cola_susp_ready);
     if (susp_ready_vacia) {
         aplicar_planificacion_cola_new_o_susp_ready(cola_new, proceso);
@@ -622,10 +650,18 @@ bool intentar_cargar_en_memoria_y_ready(t_list* lista, t_pcb* proceso) {
 
 void agregar_proceso_a_ready(t_pcb* proceso){
     pthread_mutex_lock(&mutex_cola_ready);
-    cambiar_de_estado(proceso,READY);
+    cambiar_de_estado(proceso,READY,false);
     list_add(cola_ready,proceso);
     aplicar_planificacion_cola_ready(proceso);
     pthread_mutex_unlock(&mutex_cola_ready);
+}
+
+void agregar_proceso_a_ready_post_desalojo(t_pcb* proceso){
+    pthread_mutex_lock(&proceso->mutex_estado);
+    cambiar_de_estado(proceso,READY,true);
+    pthread_mutex_unlock(&proceso->mutex_estado);
+    list_add(cola_ready,proceso);
+    aplicar_planificacion_cola_ready(proceso);
 }
 
 void aplicar_planificacion_cola_ready(t_pcb* proceso){
@@ -634,13 +670,17 @@ void aplicar_planificacion_cola_ready(t_pcb* proceso){
         return;
     }
     if(string_equals_ignore_case(ALGORITMO_CORTO_PLAZO, "SRT")){
-        aplicar_algoritmo_SRT_desalojo(proceso);
+        pthread_mutex_lock(&mutex_procesos_srt);
+        queue_push(procesos_srt,proceso);
+        pthread_mutex_unlock(&mutex_procesos_srt);
+        sem_post(&sem_planificador_srt);
+        return; 
     }
 }
 
 void agregar_proceso_a_susp_ready(t_pcb* proceso){
     pthread_mutex_lock(&mutex_cola_susp_ready);
-    cambiar_de_estado(proceso,SUSP_READY);
+    cambiar_de_estado(proceso,SUSP_READY,false); // Ya esta puesto el mutex
     list_add(cola_susp_ready, proceso);
     aplicar_planificacion_cola_new_o_susp_ready(cola_susp_ready,proceso);
     pthread_mutex_unlock(&mutex_cola_susp_ready);
@@ -648,7 +688,9 @@ void agregar_proceso_a_susp_ready(t_pcb* proceso){
 
 void agregar_proceso_a_blocked_io(t_pcb* proceso,char* nombre_io, uint32_t tiempo){
     pthread_mutex_lock(&mutex_cola_blocked_io);
-    cambiar_de_estado(proceso,BLOCKED);
+    pthread_mutex_lock(&proceso->mutex_estado);
+    cambiar_de_estado(proceso,BLOCKED,false);
+    pthread_mutex_unlock(&proceso->mutex_estado);
     bloqueado_io* bloqueado_io = crear_bloqueado_io(proceso,nombre_io,tiempo);
     list_add(cola_blocked_io,bloqueado_io);
     pthread_mutex_unlock(&mutex_cola_blocked_io);
@@ -701,5 +743,20 @@ void intentar_iniciar_procesos() {
             log_warning(kernel_log, "No se pudo cargar el proceso %d en memoria. Se detiene el intento de iniciar procesos.", proceso->pid);
             break;
         }
+    }
+}
+
+/**************** FUNCIONES AUXILIARES **************/
+
+void esperar_enter(){
+    int c;
+    printf("Presione Enter para planificar...\n");
+    c = getchar();
+    while (c != '\n')
+    {
+        // Limpiar caracteres hasta el próximo '\n'
+        while ((c = getchar()) != '\n' && c != EOF);
+        printf("Por favor, presione Enter para planificar...\n");
+        c = getchar();
     }
 }
