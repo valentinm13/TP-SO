@@ -32,8 +32,7 @@ void decode_execute(t_buffer* buffer){
 
     if (string_equals_ignore_case("NOOP", codigo)){
         free(codigo);
-        free(buffer->stream);
-        free(buffer);
+        eliminar_buffer(buffer);
         instruccion_noop();
     }
 
@@ -46,8 +45,7 @@ void decode_execute(t_buffer* buffer){
         log_trace(cpu_log, "Recibido parametro datos %s", datos);
         free(direccion_string);
         free(codigo);
-        free(buffer->stream);
-        free(buffer);
+        eliminar_buffer(buffer);
 
         instruccion_write(direccion, datos);
     }
@@ -63,8 +61,7 @@ void decode_execute(t_buffer* buffer){
         free(tamano_string);
         free(direccion_string);
         free(codigo);
-        free(buffer->stream);
-        free(buffer);
+        eliminar_buffer(buffer);
 
         instruccion_read(direccion, tamano);
     }
@@ -75,8 +72,7 @@ void decode_execute(t_buffer* buffer){
         log_trace(cpu_log, "Recibido parametro pc %d (%s)", nuevo_pc, pc_string);
         free(pc_string);
         free(codigo);
-        free(buffer->stream);
-        free(buffer);
+        eliminar_buffer(buffer);
 
         instruccion_goto(nuevo_pc);
     }
@@ -90,8 +86,7 @@ void decode_execute(t_buffer* buffer){
         log_trace(cpu_log, "Recibido parametro tiempo %d (%s)", tiempo, tiempo_string);
         free(tiempo_string);
         free(codigo);
-        free(buffer->stream);
-        free(buffer);
+        eliminar_buffer(buffer);
         
         instruccion_io(dispositivo, tiempo);
     }
@@ -105,37 +100,39 @@ void decode_execute(t_buffer* buffer){
         log_trace(cpu_log, "Recibido parametro tamano %d (%s)", tamano, tamano_string);
         free(tamano_string);
         free(codigo);
-        free(buffer->stream);
-        free(buffer);
+        eliminar_buffer(buffer);
         
         instruccion_init_proc(archivo, tamano);
     }
 
     else if(string_equals_ignore_case("DUMP_MEMORY", codigo)){
         free(codigo);
-        free(buffer->stream);
-        free(buffer);
+        eliminar_buffer(buffer);
         instruccion_dump_memory();
     }
     else if(string_equals_ignore_case("EXIT", codigo)) {
         free(codigo);
-        free(buffer->stream);
-        free(buffer);
+        eliminar_buffer(buffer);
         instruccion_exit();
     }
     else{
         log_error(cpu_log, "Codigo de instruccion no reconocido %s", codigo);
         free(codigo);
-        free(buffer->stream);
-        free(buffer);
+        eliminar_buffer(buffer);
     }
 }
 
 void chequear_interrupcion() {
-    log_debug(cpu_log, "Chequeando si hay interrupciones para pid %d", PID);
+    pthread_mutex_lock(&mutex_interrupcion);
+    log_debug(cpu_log, "Chequeando si hay interrupciones para PID <%d>", PID);
 
-    if(interrupcion_pendiente) {
+    bool desalojo_por_interrupcion = interrupcion_pendiente && !desalojado_por_syscall;
+
+    if (desalojo_por_interrupcion) {
         notificar_desalojo_interrupcion();
+    }
+    if (desalojo_por_interrupcion || desalojado_por_syscall) {
         resetear();
     }
+    pthread_mutex_unlock(&mutex_interrupcion);
 }

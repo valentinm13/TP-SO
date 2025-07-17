@@ -27,7 +27,9 @@ void syscall_EXIT(t_pcb* proceso){
 
 void* realizar_exit(void *arg){
     t_pcb* proceso = (t_pcb*) arg;
-    cambiar_de_estado(proceso,EXIT);
+    pthread_mutex_lock(&proceso->mutex_estado);
+    cambiar_de_estado(proceso,EXIT,false);
+    pthread_mutex_unlock(&proceso->mutex_estado);
     if(!solicitar_eliminar_memoria(proceso)) log_error(kernel_log,"Error al intentar eliminar de memoria al proceso %d", proceso->pid);
     log_info(kernel_log, "## (<%d>) - Finaliza el proceso",proceso->pid);
     log_metricas_proceso(proceso);
@@ -100,8 +102,10 @@ void syscall_DUMP_MEMORY(t_pcb* proceso){
 
 
 void* realizar_dump_memory(void* arg) {
-    t_pcb* proceso = (t_pcb*) arg; 
-    cambiar_de_estado(proceso, BLOCKED);
+    t_pcb* proceso = (t_pcb*) arg;
+    pthread_mutex_lock(&proceso->mutex_estado); 
+    cambiar_de_estado(proceso, BLOCKED,false);
+    pthread_mutex_unlock(&proceso->mutex_estado);
     ejecutar_con_conexion_memoria(proceso, callback_dump_proceso, "realizar MEMORY-DUMP",handler_resultado_dump);
     return NULL;
 }   
@@ -118,3 +122,4 @@ void handler_resultado_dump(t_pcb* proceso, bool exito) {
         syscall_EXIT(proceso);
 }
 
+/**************************** DESALOJO DE PROCESO ************************/

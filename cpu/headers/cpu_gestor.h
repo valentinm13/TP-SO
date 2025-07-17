@@ -37,6 +37,7 @@ extern uint32_t cant_niveles;
 extern uint32_t cant_entradas_tabla;
 
 extern bool interrupcion_pendiente;
+extern bool desalojado_por_syscall ;
 
 extern uint32_t PID;
 extern uint32_t PC;
@@ -50,5 +51,7 @@ extern bool cache_habilitada();
 extern void iniciar_cache();
 extern void iniciar_mmu();
 extern uint32_t get_nro_pagina(uint32_t direccion_logica);
+
+extern pthread_mutex_t mutex_interrupcion;
 
 #endif

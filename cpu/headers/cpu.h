@@ -32,7 +32,8 @@ uint32_t tam_pagina;
 uint32_t cant_niveles;
 uint32_t cant_entradas_tabla;
 
-bool interrupcion_pendiente;
+bool interrupcion_pendiente = false;
+bool desalojado_por_syscall = false; 
 sem_t sem_interrupciones;
 
 /************* FD - CONEXIONES *****************/
@@ -40,5 +41,9 @@ sem_t sem_interrupciones;
 int fd_dispatch;
 int fd_interrupt;
 int fd_memoria;
+
+/************* SEMAFOROS *************/
+
+pthread_mutex_t mutex_interrupcion = PTHREAD_MUTEX_INITIALIZER;
 
 #endif

@@ -86,8 +86,10 @@ void* atender_interrupt(void* arg) {
         int codigo = recibir_operacion(fd);
         switch (codigo) {
             case INTERRUPCION:
+                pthread_mutex_lock(&mutex_interrupcion);
                 log_info(cpu_log, "## Llega interrupcion al puerto Interrupt");
-                interrupcion_pendiente = true;
+                if(PID != -1) interrupcion_pendiente = true;
+                pthread_mutex_unlock(&mutex_interrupcion);
                 break;
             case ERROR:
                 log_error(cpu_log, "Se desconectó el Kernel (interrupt) en el fd: %d ", fd);
@@ -100,6 +102,7 @@ void* atender_interrupt(void* arg) {
 }
 
 void notificar_desalojo_interrupcion(){
+    log_info(cpu_log, "Desalojo proceso <%d>", PID);
     enviar_desalojo_interrupcion(PID, PC, fd_dispatch);
 }
 

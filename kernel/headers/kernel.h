@@ -40,6 +40,8 @@ t_list* cola_ready;
 t_list* cola_blocked_io;
 t_list* cola_susp_ready;
 
+t_queue* procesos_srt;
+
 /****************** SEMAFOROS ***********************/
 pthread_mutex_t mutex_cola_new = PTHREAD_MUTEX_INITIALIZER;
 pthread_mutex_t mutex_cola_ready = PTHREAD_MUTEX_INITIALIZER;
@@ -48,7 +50,9 @@ pthread_mutex_t mutex_cola_susp_ready = PTHREAD_MUTEX_INITIALIZER;
 pthread_mutex_t mutex_cpus = PTHREAD_MUTEX_INITIALIZER;
 pthread_mutex_t mutex_ios = PTHREAD_MUTEX_INITIALIZER;
 pthread_mutex_t mutex_PID_GLOBAL = PTHREAD_MUTEX_INITIALIZER;
+pthread_mutex_t mutex_procesos_srt;
 sem_t sem_procesos_ready;
 sem_t sem_cpus_libres;
+sem_t sem_planificador_srt;
 
 #endif

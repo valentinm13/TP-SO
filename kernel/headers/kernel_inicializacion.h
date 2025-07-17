@@ -1,7 +1,6 @@
 #ifndef KERNEL_INICIALIZACION_H
 #define KERNEL_INICIALIZACION_H
 
-#include "kernel_gestor.h"
 #include "syscalls.h"
 
 void inicializar_config_kernel();

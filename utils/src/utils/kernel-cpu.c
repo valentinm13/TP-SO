@@ -115,7 +115,7 @@ void enviar_desalojo_interrupcion(uint32_t pid, uint32_t pc, int fd){
 
 proceso_kernel_cpu* recibir_desalojo_interrupcion(int fd){
     t_buffer* buffer = recibir_buffer(fd);
-    proceso_kernel_cpu* proceso = malloc(sizeof(proceso));
+    proceso_kernel_cpu* proceso = malloc(sizeof(proceso_kernel_cpu));
     proceso->pid = buffer_read_uint32(buffer);
     proceso->pc = buffer_read_uint32(buffer);
     eliminar_buffer(buffer);
@@ -126,6 +126,6 @@ proceso_kernel_cpu* recibir_desalojo_interrupcion(int fd){
 
 void enviar_interrupion(int fd){
     t_paquete* paquete = crear_paquete(INTERRUPCION);
-    enviar_paquete(paquete,INTERRUPCION);
+    enviar_paquete(paquete,fd);
 }
 
