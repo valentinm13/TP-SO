@@ -25,6 +25,9 @@
     },
     {
       "path": "dump_files"
+    },
+    {
+      "path": "pruebas"
     }
   ],
   "settings": {
