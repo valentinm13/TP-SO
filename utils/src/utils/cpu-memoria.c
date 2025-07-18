@@ -48,22 +48,23 @@ t_buffer *recibir_instruccion(int fd)
 
 /********************** SOLICITUD DE MARCO *********************/
 
-t_paquete *crear_solicitud_de_marco(uint32_t pid, uint32_t *entradas_nivel, uint32_t cantidad_entradas)
+t_paquete *crear_solicitud_de_marco(uint32_t pid, uint32_t *entradas_nivel, uint32_t cant_niveles)
 {
     t_paquete *paquete = crear_paquete(SOLICITUD_MARCO);
     buffer_add_uint32(paquete->buffer, pid);
-    buffer_add_uint32(paquete->buffer, cantidad_entradas);
+    buffer_add_uint32(paquete->buffer, cant_niveles);
 
-    for (int i = 0; i < cantidad_entradas; i++)
+    for (int i = 0; i < cant_niveles; i++)
     {
         buffer_add_uint32(paquete->buffer, entradas_nivel[i]);
     }
+    free(entradas_nivel);
     return paquete;
 }
 
-void enviar_solicitud_de_marco(uint32_t pid, uint32_t *entradas_nivel, uint32_t cantidad_entradas, int fd)
+void enviar_solicitud_de_marco(uint32_t pid, uint32_t *entradas_nivel, uint32_t cant_niveles, int fd)
 {
-    t_paquete *paquete = crear_solicitud_de_marco(pid, entradas_nivel, cantidad_entradas);
+    t_paquete *paquete = crear_solicitud_de_marco(pid, entradas_nivel, cant_niveles);
     enviar_paquete(paquete, fd);
 }
 
@@ -247,19 +248,19 @@ void enviar_actualizacion_pagina(uint32_t pid, uint32_t direccion_fisica, uint32
 actualizacion_pagina *recibir_actualizacion_pagina(int fd)
 {
     t_buffer *buffer = recibir_buffer(fd);
-    actualizacion_pagina *actualizacion_pagina = malloc(sizeof(actualizacion_pagina));
-    actualizacion_pagina->pid = buffer_read_uint32(buffer);
-    actualizacion_pagina->direccion_fisica = buffer_read_uint32(buffer);
-    actualizacion_pagina->contenido = buffer_read_contenido(buffer);
+    actualizacion_pagina *actualizacion = malloc(sizeof(actualizacion_pagina));
+    actualizacion->pid = buffer_read_uint32(buffer);
+    actualizacion->direccion_fisica = buffer_read_uint32(buffer);
+    actualizacion->contenido = buffer_read_contenido(buffer);
     eliminar_buffer(buffer);
-    return actualizacion_pagina;
+    return actualizacion;
 }
 
-void liberar_actualizacion_pagina(actualizacion_pagina *actualizacion_pagina)
+void liberar_actualizacion_pagina(actualizacion_pagina *actualizacion)
 {
-    if (actualizacion_pagina != NULL)
+    if (actualizacion != NULL)
     {
-        free(actualizacion_pagina->contenido);
-        free(actualizacion_pagina);
+        free(actualizacion->contenido);
+        free(actualizacion);
     }
 }

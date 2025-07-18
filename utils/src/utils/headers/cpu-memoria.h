@@ -25,8 +25,8 @@ typedef struct {
     uint32_t* entrada_nivel;
 }solicitud_de_marco;
 
-t_paquete* crear_solicitud_de_marco(uint32_t pid, uint32_t* entradas_nivel, uint32_t cantidad_entradas);
-void enviar_solicitud_de_marco(uint32_t pid, uint32_t* entradas_nivel, uint32_t cantidad_entradas, int fd_cliente);
+t_paquete* crear_solicitud_de_marco(uint32_t pid, uint32_t* entradas_nivel, uint32_t cant_niveles);
+void enviar_solicitud_de_marco(uint32_t pid, uint32_t* entradas_nivel, uint32_t cant_niveles, int fd_cliente);
 solicitud_de_marco* recibir_solicitud_de_marco(int fd_cliente);
 
 /***************** MARCO********************/

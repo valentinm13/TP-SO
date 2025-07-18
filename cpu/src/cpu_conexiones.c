@@ -146,10 +146,9 @@ t_buffer* traer_instruccion(){
 }
 
 uint32_t traer_marco(uint32_t nro_pagina, uint32_t* entradas_nivel){
-    enviar_solicitud_de_marco(PID, entradas_nivel, cant_entradas_tabla, fd_memoria);
+    enviar_solicitud_de_marco(PID, entradas_nivel, cant_niveles, fd_memoria);
     uint32_t marco = recibir_marco(fd_memoria);
     log_info(cpu_log, "PID: %d - OBTENER MARCO - Pagina: %d - Marco: %d", PID, nro_pagina, marco);
-    free(entradas_nivel);
     return marco;
 }
 
