@@ -1,0 +1,186 @@
+==2871== Memcheck, a memory error detector
+==2871== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
+==2871== Using Valgrind-3.18.1 and LibVEX; rerun with -h for copyright info
+==2871== Command: ./bin/memoria estabilidad
+==2871== Parent PID: 1945
+==2871== 
+==2871== Thread 7:
+==2871== Invalid write of size 8
+==2871==    at 0x1102BE: recibir_solicitud_nuevo_proceso (kernel-memoria.c:23)
+==2871==    by 0x10C6CE: atender_kernel (conexion_kernel.c:9)
+==2871==    by 0x10BDE6: manejar_cliente (memoria_conexiones.c:17)
+==2871==    by 0x49F0AC2: start_thread (pthread_create.c:442)
+==2871==    by 0x4A81A03: clone (clone.S:100)
+==2871==  Address 0x4b96568 is 0 bytes after a block of size 8 alloc'd
+==2871==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==2871==    by 0x110284: recibir_solicitud_nuevo_proceso (kernel-memoria.c:20)
+==2871==    by 0x10C6CE: atender_kernel (conexion_kernel.c:9)
+==2871==    by 0x10BDE6: manejar_cliente (memoria_conexiones.c:17)
+==2871==    by 0x49F0AC2: start_thread (pthread_create.c:442)
+==2871==    by 0x4A81A03: clone (clone.S:100)
+==2871== 
+==2871== Invalid read of size 8
+==2871==    at 0x10C6FB: atender_kernel (conexion_kernel.c:11)
+==2871==    by 0x10BDE6: manejar_cliente (memoria_conexiones.c:17)
+==2871==    by 0x49F0AC2: start_thread (pthread_create.c:442)
+==2871==    by 0x4A81A03: clone (clone.S:100)
+==2871==  Address 0x4b96568 is 0 bytes after a block of size 8 alloc'd
+==2871==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==2871==    by 0x110284: recibir_solicitud_nuevo_proceso (kernel-memoria.c:20)
+==2871==    by 0x10C6CE: atender_kernel (conexion_kernel.c:9)
+==2871==    by 0x10BDE6: manejar_cliente (memoria_conexiones.c:17)
+==2871==    by 0x49F0AC2: start_thread (pthread_create.c:442)
+==2871==    by 0x4A81A03: clone (clone.S:100)
+==2871== 
+==2871== Invalid read of size 8
+==2871==    at 0x1102EF: liberar_solicitud_nuevo_proceso (kernel-memoria.c:30)
+==2871==    by 0x10C721: atender_kernel (conexion_kernel.c:12)
+==2871==    by 0x10BDE6: manejar_cliente (memoria_conexiones.c:17)
+==2871==    by 0x49F0AC2: start_thread (pthread_create.c:442)
+==2871==    by 0x4A81A03: clone (clone.S:100)
+==2871==  Address 0x4b96568 is 0 bytes after a block of size 8 alloc'd
+==2871==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==2871==    by 0x110284: recibir_solicitud_nuevo_proceso (kernel-memoria.c:20)
+==2871==    by 0x10C6CE: atender_kernel (conexion_kernel.c:9)
+==2871==    by 0x10BDE6: manejar_cliente (memoria_conexiones.c:17)
+==2871==    by 0x49F0AC2: start_thread (pthread_create.c:442)
+==2871==    by 0x4A81A03: clone (clone.S:100)
+==2871== 
+==2871== Thread 4:
+==2871== Invalid write of size 8
+==2871==    at 0x10ECF6: recibir_actualizacion_pagina (cpu-memoria.c:253)
+==2871==    by 0x10D3D1: atender_CPU (conexion_cpu.c:49)
+==2871==    by 0x10BDDA: manejar_cliente (memoria_conexiones.c:14)
+==2871==    by 0x49F0AC2: start_thread (pthread_create.c:442)
+==2871==    by 0x4A81A03: clone (clone.S:100)
+==2871==  Address 0x4c405a8 is 0 bytes after a block of size 8 alloc'd
+==2871==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==2871==    by 0x10ECBC: recibir_actualizacion_pagina (cpu-memoria.c:250)
+==2871==    by 0x10D3D1: atender_CPU (conexion_cpu.c:49)
+==2871==    by 0x10BDDA: manejar_cliente (memoria_conexiones.c:14)
+==2871==    by 0x49F0AC2: start_thread (pthread_create.c:442)
+==2871==    by 0x4A81A03: clone (clone.S:100)
+==2871== 
+==2871== Invalid read of size 8
+==2871==    at 0x10D433: atender_CPU (conexion_cpu.c:52)
+==2871==    by 0x10BDDA: manejar_cliente (memoria_conexiones.c:14)
+==2871==    by 0x49F0AC2: start_thread (pthread_create.c:442)
+==2871==    by 0x4A81A03: clone (clone.S:100)
+==2871==  Address 0x4c405a8 is 0 bytes after a block of size 8 alloc'd
+==2871==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==2871==    by 0x10ECBC: recibir_actualizacion_pagina (cpu-memoria.c:250)
+==2871==    by 0x10D3D1: atender_CPU (conexion_cpu.c:49)
+==2871==    by 0x10BDDA: manejar_cliente (memoria_conexiones.c:14)
+==2871==    by 0x49F0AC2: start_thread (pthread_create.c:442)
+==2871==    by 0x4A81A03: clone (clone.S:100)
+==2871== 
+==2871== Invalid read of size 8
+==2871==    at 0x10ED27: liberar_actualizacion_pagina (cpu-memoria.c:262)
+==2871==    by 0x10D459: atender_CPU (conexion_cpu.c:53)
+==2871==    by 0x10BDDA: manejar_cliente (memoria_conexiones.c:14)
+==2871==    by 0x49F0AC2: start_thread (pthread_create.c:442)
+==2871==    by 0x4A81A03: clone (clone.S:100)
+==2871==  Address 0x4c405a8 is 0 bytes after a block of size 8 alloc'd
+==2871==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==2871==    by 0x10ECBC: recibir_actualizacion_pagina (cpu-memoria.c:250)
+==2871==    by 0x10D3D1: atender_CPU (conexion_cpu.c:49)
+==2871==    by 0x10BDDA: manejar_cliente (memoria_conexiones.c:14)
+==2871==    by 0x49F0AC2: start_thread (pthread_create.c:442)
+==2871==    by 0x4A81A03: clone (clone.S:100)
+==2871== 
+==2871== Thread 3:
+==2871== Invalid read of size 4
+==2871==    at 0x10D969: encontrar_pid.0 (memoria_funciones.c:25)
+==2871==    by 0x486D873: list_iterator_advance_to_condition (list.c:445)
+==2871==    by 0x486C71D: list_find (list.c:93)
+==2871==    by 0x10D9ED: buscar_proceso (memoria_funciones.c:27)
+==2871==    by 0x10C649: obtener_instruccion (instrucciones.c:109)
+==2871==    by 0x10D4DA: ejecutar_solicitud_instruccion (conexion_cpu.c:68)
+==2871==    by 0x10D179: atender_CPU (conexion_cpu.c:10)
+==2871==    by 0x10BDDA: manejar_cliente (memoria_conexiones.c:14)
+==2871==    by 0x49F0AC2: start_thread (pthread_create.c:442)
+==2871==    by 0x4A81A03: clone (clone.S:100)
+==2871==  Address 0x4bd53c0 is 0 bytes inside a block of size 40 free'd
+==2871==    at 0x484B27F: free (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==2871==    by 0x10BF95: eliminar_proceso_memoria (memoria_usuario.c:23)
+==2871==    by 0x10C964: ejecutar_finalizacion_proceso_en_memoria (conexion_kernel.c:70)
+==2871==    by 0x10C763: atender_kernel (conexion_kernel.c:17)
+==2871==    by 0x10BDE6: manejar_cliente (memoria_conexiones.c:17)
+==2871==    by 0x49F0AC2: start_thread (pthread_create.c:442)
+==2871==    by 0x4A81A03: clone (clone.S:100)
+==2871==  Block was alloc'd at
+==2871==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==2871==    by 0x10D8C4: crear_proceso (memoria_funciones.c:5)
+==2871==    by 0x10BEC8: crear_proceso_en_memoria (memoria_usuario.c:5)
+==2871==    by 0x10C919: nuevo_proceso_en_memoria (conexion_kernel.c:62)
+==2871==    by 0x10C715: atender_kernel (conexion_kernel.c:11)
+==2871==    by 0x10BDE6: manejar_cliente (memoria_conexiones.c:17)
+==2871==    by 0x49F0AC2: start_thread (pthread_create.c:442)
+==2871==    by 0x4A81A03: clone (clone.S:100)
+==2871== 
+==2871== Thread 9:
+==2871== Invalid write of size 8
+==2871==    at 0x484FED3: memcpy@GLIBC_2.2.5 (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==2871==    by 0x10CBD6: memory_dump (memory_dump.c:14)
+==2871==    by 0x10C9D2: ejecutar_memory_dump (conexion_kernel.c:83)
+==2871==    by 0x10C7A5: atender_kernel (conexion_kernel.c:23)
+==2871==    by 0x10BDE6: manejar_cliente (memoria_conexiones.c:17)
+==2871==    by 0x49F0AC2: start_thread (pthread_create.c:442)
+==2871==    by 0x4A81A03: clone (clone.S:100)
+==2871==  Address 0x4f1a678 is 88 bytes inside a block of size 90 alloc'd
+==2871==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==2871==    by 0x10CB7D: memory_dump (memory_dump.c:9)
+==2871==    by 0x10C9D2: ejecutar_memory_dump (conexion_kernel.c:83)
+==2871==    by 0x10C7A5: atender_kernel (conexion_kernel.c:23)
+==2871==    by 0x10BDE6: manejar_cliente (memoria_conexiones.c:17)
+==2871==    by 0x49F0AC2: start_thread (pthread_create.c:442)
+==2871==    by 0x4A81A03: clone (clone.S:100)
+==2871== 
+==2871== 
+==2871== Process terminating with default action of signal 2 (SIGINT)
+==2871==    at 0x49ED117: __futex_abstimed_wait_common64 (futex-internal.c:57)
+==2871==    by 0x49ED117: __futex_abstimed_wait_common (futex-internal.c:87)
+==2871==    by 0x49ED117: __futex_abstimed_wait_cancelable64 (futex-internal.c:139)
+==2871==    by 0x49F2623: __pthread_clockjoin_ex (pthread_join_common.c:105)
+==2871==    by 0x10FFF8: iniciar_servidor_en_hilo (servidor.c:66)
+==2871==    by 0x10BD6E: iniciar_conexiones (memoria_conexiones.c:4)
+==2871==    by 0x10BD32: main (memoria.c:11)
+==2871== 
+==2871== HEAP SUMMARY:
+==2871==     in use at exit: 13,866 bytes in 145 blocks
+==2871==   total heap usage: 57,898 allocs, 57,753 frees, 2,609,989 bytes allocated
+==2871== 
+==2871== Thread 1:
+==2871== 272 bytes in 1 blocks are possibly lost in loss record 23 of 30
+==2871==    at 0x484DA83: calloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==2871==    by 0x40147D9: calloc (rtld-malloc.h:44)
+==2871==    by 0x40147D9: allocate_dtv (dl-tls.c:375)
+==2871==    by 0x40147D9: _dl_allocate_tls (dl-tls.c:634)
+==2871==    by 0x49F17B4: allocate_stack (allocatestack.c:430)
+==2871==    by 0x49F17B4: pthread_create@@GLIBC_2.34 (pthread_create.c:647)
+==2871==    by 0x10FFA8: iniciar_servidor_en_hilo (servidor.c:60)
+==2871==    by 0x10BD6E: iniciar_conexiones (memoria_conexiones.c:4)
+==2871==    by 0x10BD32: main (memoria.c:11)
+==2871== 
+==2871== 1,088 bytes in 4 blocks are possibly lost in loss record 28 of 30
+==2871==    at 0x484DA83: calloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==2871==    by 0x40147D9: calloc (rtld-malloc.h:44)
+==2871==    by 0x40147D9: allocate_dtv (dl-tls.c:375)
+==2871==    by 0x40147D9: _dl_allocate_tls (dl-tls.c:634)
+==2871==    by 0x49F17B4: allocate_stack (allocatestack.c:430)
+==2871==    by 0x49F17B4: pthread_create@@GLIBC_2.34 (pthread_create.c:647)
+==2871==    by 0x1100EF: aceptar_conexiones_multihilo (servidor.c:94)
+==2871==    by 0x49F0AC2: start_thread (pthread_create.c:442)
+==2871==    by 0x4A81A03: clone (clone.S:100)
+==2871== 
+==2871== LEAK SUMMARY:
+==2871==    definitely lost: 0 bytes in 0 blocks
+==2871==    indirectly lost: 0 bytes in 0 blocks
+==2871==      possibly lost: 1,360 bytes in 5 blocks
+==2871==    still reachable: 12,506 bytes in 140 blocks
+==2871==         suppressed: 0 bytes in 0 blocks
+==2871== Reachable blocks (those to which a pointer was found) are not shown.
+==2871== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==2871== 
+==2871== For lists of detected and suppressed errors, rerun with: -s
+==2871== ERROR SUMMARY: 21440 errors from 10 contexts (suppressed: 0 from 0)

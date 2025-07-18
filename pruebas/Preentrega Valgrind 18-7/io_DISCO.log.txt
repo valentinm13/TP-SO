@@ -1,0 +1,144 @@
+[INFO] 04:04:18:046 IO/(4820:4820): ## PID: <3> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:04:18:750 IO/(4956:4956): ## PID: <0> - Inicio de IO - Tiempo: <100>.
+[INFO] 04:04:18:757 IO/(4924:4924): ## PID: <4> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:04:18:828 IO/(4883:4883): ## PID: <2> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:04:19:114 IO/(4956:4956): ## PID: <0> - Fin de IO
+[INFO] 04:04:19:131 IO/(4956:4956): ## PID: <1> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:04:21:416 IO/(4820:4820): ## PID: <3> - Fin de IO
+[INFO] 04:04:22:076 IO/(4883:4883): ## PID: <2> - Fin de IO
+[INFO] 04:04:22:050 IO/(4924:4924): ## PID: <4> - Fin de IO
+[INFO] 04:04:22:132 IO/(4956:4956): ## PID: <1> - Fin de IO
+[INFO] 04:04:34:307 IO/(4820:4820): ## PID: <7> - Inicio de IO - Tiempo: <10000>.
+[INFO] 04:04:38:145 IO/(4883:4883): ## PID: <6> - Inicio de IO - Tiempo: <10000>.
+[INFO] 04:04:40:691 IO/(4956:4956): ## PID: <8> - Inicio de IO - Tiempo: <10000>.
+[INFO] 04:04:43:296 IO/(4924:4924): ## PID: <5> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:04:44:702 IO/(4820:4820): ## PID: <7> - Fin de IO
+[INFO] 04:04:46:344 IO/(4924:4924): ## PID: <5> - Fin de IO
+[INFO] 04:04:48:406 IO/(4883:4883): ## PID: <6> - Fin de IO
+[INFO] 04:04:49:121 IO/(4820:4820): ## PID: <9> - Inicio de IO - Tiempo: <10000>.
+[INFO] 04:04:50:775 IO/(4956:4956): ## PID: <8> - Fin de IO
+[INFO] 04:04:55:366 IO/(4883:4883): ## PID: <11> - Inicio de IO - Tiempo: <10000>.
+[INFO] 04:04:58:029 IO/(4924:4924): ## PID: <12> - Inicio de IO - Tiempo: <10000>.
+[INFO] 04:04:59:163 IO/(4820:4820): ## PID: <9> - Fin de IO
+[INFO] 04:05:00:996 IO/(4956:4956): ## PID: <13> - Inicio de IO - Tiempo: <10000>.
+[INFO] 04:05:03:389 IO/(4820:4820): ## PID: <16> - Inicio de IO - Tiempo: <20000>.
+[INFO] 04:05:05:420 IO/(4883:4883): ## PID: <11> - Fin de IO
+[INFO] 04:05:07:961 IO/(4883:4883): ## PID: <17> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:05:08:037 IO/(4924:4924): ## PID: <12> - Fin de IO
+[INFO] 04:05:10:597 IO/(4924:4924): ## PID: <0> - Inicio de IO - Tiempo: <100>.
+[INFO] 04:05:10:703 IO/(4924:4924): ## PID: <0> - Fin de IO
+[INFO] 04:05:10:965 IO/(4883:4883): ## PID: <17> - Fin de IO
+[INFO] 04:05:11:029 IO/(4956:4956): ## PID: <13> - Fin de IO
+[INFO] 04:05:13:250 IO/(4924:4924): ## PID: <14> - Inicio de IO - Tiempo: <999999>.
+[INFO] 04:05:15:895 IO/(4883:4883): ## PID: <18> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:05:18:906 IO/(4883:4883): ## PID: <18> - Fin de IO
+[INFO] 04:05:19:449 IO/(4956:4956): ## PID: <21> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:05:22:320 IO/(4883:4883): ## PID: <20> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:05:22:455 IO/(4956:4956): ## PID: <21> - Fin de IO
+[INFO] 04:05:23:417 IO/(4820:4820): ## PID: <16> - Fin de IO
+[INFO] 04:05:25:438 IO/(4883:4883): ## PID: <20> - Fin de IO
+[INFO] 04:05:26:036 IO/(4956:4956): ## PID: <19> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:05:28:812 IO/(4820:4820): ## PID: <22> - Inicio de IO - Tiempo: <10000>.
+[INFO] 04:05:29:081 IO/(4956:4956): ## PID: <19> - Fin de IO
+[INFO] 04:05:31:563 IO/(4883:4883): ## PID: <23> - Inicio de IO - Tiempo: <10000>.
+[INFO] 04:05:34:092 IO/(4956:4956): ## PID: <24> - Inicio de IO - Tiempo: <10000>.
+[INFO] 04:05:38:825 IO/(4820:4820): ## PID: <22> - Fin de IO
+[INFO] 04:05:41:574 IO/(4883:4883): ## PID: <23> - Fin de IO
+[INFO] 04:05:41:593 IO/(4820:4820): ## PID: <25> - Inicio de IO - Tiempo: <10000>.
+[INFO] 04:05:44:102 IO/(4956:4956): ## PID: <24> - Fin de IO
+[INFO] 04:05:44:124 IO/(4883:4883): ## PID: <27> - Inicio de IO - Tiempo: <10000>.
+[INFO] 04:05:46:663 IO/(4956:4956): ## PID: <28> - Inicio de IO - Tiempo: <10000>.
+[INFO] 04:05:51:594 IO/(4820:4820): ## PID: <25> - Fin de IO
+[INFO] 04:05:54:127 IO/(4883:4883): ## PID: <27> - Fin de IO
+[INFO] 04:05:54:128 IO/(4820:4820): ## PID: <29> - Inicio de IO - Tiempo: <10000>.
+[INFO] 04:05:56:666 IO/(4956:4956): ## PID: <28> - Fin de IO
+[INFO] 04:05:56:677 IO/(4883:4883): ## PID: <15> - Inicio de IO - Tiempo: <999999>.
+[INFO] 04:05:59:202 IO/(4956:4956): ## PID: <32> - Inicio de IO - Tiempo: <20000>.
+[INFO] 04:06:04:130 IO/(4820:4820): ## PID: <29> - Fin de IO
+[INFO] 04:06:06:684 IO/(4820:4820): ## PID: <3> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:06:09:688 IO/(4820:4820): ## PID: <3> - Fin de IO
+[INFO] 04:06:12:215 IO/(4820:4820): ## PID: <2> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:06:15:216 IO/(4820:4820): ## PID: <2> - Fin de IO
+[INFO] 04:06:17:753 IO/(4820:4820): ## PID: <1> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:06:19:204 IO/(4956:4956): ## PID: <32> - Fin de IO
+[INFO] 04:06:20:754 IO/(4820:4820): ## PID: <1> - Fin de IO
+[INFO] 04:06:21:747 IO/(4956:4956): ## PID: <4> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:06:24:279 IO/(4820:4820): ## PID: <30> - Inicio de IO - Tiempo: <999999>.
+[INFO] 04:06:24:762 IO/(4956:4956): ## PID: <4> - Fin de IO
+[INFO] 04:06:27:296 IO/(4956:4956): ## PID: <31> - Inicio de IO - Tiempo: <999999>.
+[INFO] 04:21:53:300 IO/(4924:4924): ## PID: <14> - Fin de IO
+[INFO] 04:21:56:000 IO/(4924:4924): ## PID: <5> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:21:59:008 IO/(4924:4924): ## PID: <5> - Fin de IO
+[INFO] 04:22:01:597 IO/(4924:4924): ## PID: <0> - Inicio de IO - Tiempo: <100>.
+[INFO] 04:22:01:709 IO/(4924:4924): ## PID: <0> - Fin de IO
+[INFO] 04:22:04:239 IO/(4924:4924): ## PID: <17> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:22:07:241 IO/(4924:4924): ## PID: <17> - Fin de IO
+[INFO] 04:22:12:382 IO/(4924:4924): ## PID: <33> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:22:15:403 IO/(4924:4924): ## PID: <33> - Fin de IO
+[INFO] 04:22:17:943 IO/(4924:4924): ## PID: <35> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:22:20:945 IO/(4924:4924): ## PID: <35> - Fin de IO
+[INFO] 04:22:23:487 IO/(4924:4924): ## PID: <34> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:22:26:497 IO/(4924:4924): ## PID: <34> - Fin de IO
+[INFO] 04:22:29:030 IO/(4924:4924): ## PID: <36> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:22:32:033 IO/(4924:4924): ## PID: <36> - Fin de IO
+[INFO] 04:22:34:556 IO/(4924:4924): ## PID: <37> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:22:36:700 IO/(4883:4883): ## PID: <15> - Fin de IO
+[INFO] 04:22:37:560 IO/(4924:4924): ## PID: <37> - Fin de IO
+[INFO] 04:22:39:250 IO/(4883:4883): ## PID: <38> - Inicio de IO - Tiempo: <10000>.
+[INFO] 04:22:41:775 IO/(4924:4924): ## PID: <39> - Inicio de IO - Tiempo: <10000>.
+[INFO] 04:22:49:253 IO/(4883:4883): ## PID: <38> - Fin de IO
+[INFO] 04:22:51:776 IO/(4924:4924): ## PID: <39> - Fin de IO
+[INFO] 04:22:51:777 IO/(4883:4883): ## PID: <40> - Inicio de IO - Tiempo: <10000>.
+[INFO] 04:22:54:302 IO/(4924:4924): ## PID: <41> - Inicio de IO - Tiempo: <10000>.
+[INFO] 04:23:01:779 IO/(4883:4883): ## PID: <40> - Fin de IO
+[INFO] 04:23:04:303 IO/(4924:4924): ## PID: <41> - Fin de IO
+[INFO] 04:23:04:307 IO/(4883:4883): ## PID: <43> - Inicio de IO - Tiempo: <10000>.
+[INFO] 04:23:04:315 IO/(4820:4820): ## PID: <30> - Fin de IO
+[INFO] 04:23:06:844 IO/(4924:4924): ## PID: <44> - Inicio de IO - Tiempo: <10000>.
+[INFO] 04:23:07:329 IO/(4956:4956): ## PID: <31> - Fin de IO
+[INFO] 04:23:09:368 IO/(4820:4820): ## PID: <45> - Inicio de IO - Tiempo: <10000>.
+[INFO] 04:23:11:939 IO/(4956:4956): ## PID: <48> - Inicio de IO - Tiempo: <20000>.
+[INFO] 04:23:14:310 IO/(4883:4883): ## PID: <43> - Fin de IO
+[INFO] 04:23:16:851 IO/(4924:4924): ## PID: <44> - Fin de IO
+[INFO] 04:23:16:857 IO/(4883:4883): ## PID: <47> - Inicio de IO - Tiempo: <999999>.
+[INFO] 04:23:19:372 IO/(4820:4820): ## PID: <45> - Fin de IO
+[INFO] 04:23:19:384 IO/(4924:4924): ## PID: <18> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:23:21:913 IO/(4820:4820): ## PID: <21> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:23:22:385 IO/(4924:4924): ## PID: <18> - Fin de IO
+[INFO] 04:23:24:919 IO/(4820:4820): ## PID: <21> - Fin de IO
+[INFO] 04:23:24:922 IO/(4924:4924): ## PID: <16> - Inicio de IO - Tiempo: <20000>.
+[INFO] 04:23:27:481 IO/(4820:4820): ## PID: <46> - Inicio de IO - Tiempo: <999999>.
+[INFO] 04:23:31:941 IO/(4956:4956): ## PID: <48> - Fin de IO
+[INFO] 04:23:34:468 IO/(4956:4956): ## PID: <20> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:23:37:471 IO/(4956:4956): ## PID: <20> - Fin de IO
+[INFO] 04:23:40:023 IO/(4956:4956): ## PID: <19> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:23:43:026 IO/(4956:4956): ## PID: <19> - Fin de IO
+[INFO] 04:23:44:926 IO/(4924:4924): ## PID: <16> - Fin de IO
+[INFO] 04:23:45:557 IO/(4956:4956): ## PID: <3> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:23:48:096 IO/(4924:4924): ## PID: <2> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:23:48:557 IO/(4956:4956): ## PID: <3> - Fin de IO
+[INFO] 04:23:51:081 IO/(4956:4956): ## PID: <32> - Inicio de IO - Tiempo: <20000>.
+[INFO] 04:23:51:099 IO/(4924:4924): ## PID: <2> - Fin de IO
+[INFO] 04:23:53:660 IO/(4924:4924): ## PID: <1> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:23:56:665 IO/(4924:4924): ## PID: <1> - Fin de IO
+[INFO] 04:23:59:213 IO/(4924:4924): ## PID: <4> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:24:02:214 IO/(4924:4924): ## PID: <4> - Fin de IO
+[INFO] 04:24:04:765 IO/(4924:4924): ## PID: <5> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:24:07:766 IO/(4924:4924): ## PID: <5> - Fin de IO
+[INFO] 04:24:10:309 IO/(4924:4924): ## PID: <49> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:24:11:085 IO/(4956:4956): ## PID: <32> - Fin de IO
+[INFO] 04:24:13:311 IO/(4924:4924): ## PID: <49> - Fin de IO
+[INFO] 04:24:13:631 IO/(4956:4956): ## PID: <50> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:24:16:166 IO/(4924:4924): ## PID: <51> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:24:16:637 IO/(4956:4956): ## PID: <50> - Fin de IO
+[INFO] 04:24:19:173 IO/(4924:4924): ## PID: <51> - Fin de IO
+[INFO] 04:24:19:341 IO/(4956:4956): ## PID: <53> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:24:21:866 IO/(4924:4924): ## PID: <52> - Inicio de IO - Tiempo: <3000>.
+[INFO] 04:24:22:351 IO/(4956:4956): ## PID: <53> - Fin de IO
+[INFO] 04:24:24:866 IO/(4924:4924): ## PID: <52> - Fin de IO
+[INFO] 04:24:24:878 IO/(4956:4956): ## PID: <54> - Inicio de IO - Tiempo: <10000>.
+[INFO] 04:24:27:434 IO/(4924:4924): ## PID: <55> - Inicio de IO - Tiempo: <10000>.
+[INFO] 04:24:34:886 IO/(4956:4956): ## PID: <54> - Fin de IO
+[INFO] 04:24:37:425 IO/(4956:4956): ## PID: <56> - Inicio de IO - Tiempo: <10000>.
+[INFO] 04:24:37:816 IO/(4924:4924): ## PID: <55> - Fin de IO
+[INFO] 04:24:40:346 IO/(4924:4924): ## PID: <57> - Inicio de IO - Tiempo: <10000>.

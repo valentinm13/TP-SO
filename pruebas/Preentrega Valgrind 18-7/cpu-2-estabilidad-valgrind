@@ -1,0 +1,85 @@
+==4121== Memcheck, a memory error detector
+==4121== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
+==4121== Using Valgrind-3.18.1 and LibVEX; rerun with -h for copyright info
+==4121== Command: ./bin/cpu 2 estabilidad
+==4121== Parent PID: 1939
+==4121== 
+==4121== Thread 3:
+==4121== Invalid read of size 4
+==4121==    at 0x10D758: crear_solicitud_de_marco (cpu-memoria.c:59)
+==4121==    by 0x10D7AA: enviar_solicitud_de_marco (cpu-memoria.c:66)
+==4121==    by 0x10B814: traer_marco (cpu_conexiones.c:149)
+==4121==    by 0x10CD84: get_marco (mmu.c:102)
+==4121==    by 0x10CE73: get_direccion_fisica_pagina (mmu.c:131)
+==4121==    by 0x10B92A: get_contenido_pagina (cpu_conexiones.c:168)
+==4121==    by 0x10BB4C: get_entrada_cache (cache.c:53)
+==4121==    by 0x10B9EE: cache_set (cache.c:28)
+==4121==    by 0x10C401: instruccion_write (cpu_funciones.c:43)
+==4121==    by 0x10AA2D: decode_execute (ciclo_instruccion.c:50)
+==4121==    by 0x10A877: iniciar_ciclo_instruccion (ciclo_instruccion.c:14)
+==4121==    by 0x10B4AF: atender_dispatch (cpu_conexiones.c:69)
+==4121==  Address 0x4ba01fc is 0 bytes after a block of size 12 alloc'd
+==4121==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==4121==    by 0x10CC85: get_marco (mmu.c:95)
+==4121==    by 0x10CE73: get_direccion_fisica_pagina (mmu.c:131)
+==4121==    by 0x10B92A: get_contenido_pagina (cpu_conexiones.c:168)
+==4121==    by 0x10BB4C: get_entrada_cache (cache.c:53)
+==4121==    by 0x10B9EE: cache_set (cache.c:28)
+==4121==    by 0x10C401: instruccion_write (cpu_funciones.c:43)
+==4121==    by 0x10AA2D: decode_execute (ciclo_instruccion.c:50)
+==4121==    by 0x10A877: iniciar_ciclo_instruccion (ciclo_instruccion.c:14)
+==4121==    by 0x10B4AF: atender_dispatch (cpu_conexiones.c:69)
+==4121==    by 0x49F0AC2: start_thread (pthread_create.c:442)
+==4121==    by 0x4A81A03: clone (clone.S:100)
+==4121== 
+==4121== 
+==4121== Process terminating with default action of signal 2 (SIGINT)
+==4121==    at 0x49ED117: __futex_abstimed_wait_common64 (futex-internal.c:57)
+==4121==    by 0x49ED117: __futex_abstimed_wait_common (futex-internal.c:87)
+==4121==    by 0x49ED117: __futex_abstimed_wait_cancelable64 (futex-internal.c:139)
+==4121==    by 0x49F2623: __pthread_clockjoin_ex (pthread_join_common.c:105)
+==4121==    by 0x10B428: atender_conexiones_kernel (cpu_conexiones.c:56)
+==4121==    by 0x10B283: conectar_a_kernel (cpu_conexiones.c:17)
+==4121==    by 0x10B1EA: iniciar_conexiones (cpu_conexiones.c:7)
+==4121==    by 0x10C71D: main (cpu.c:6)
+==4121== 
+==4121== HEAP SUMMARY:
+==4121==     in use at exit: 7,938 bytes in 85 blocks
+==4121==   total heap usage: 16,785 allocs, 16,700 frees, 489,294 bytes allocated
+==4121== 
+==4121== Thread 1:
+==4121== 272 bytes in 1 blocks are possibly lost in loss record 26 of 31
+==4121==    at 0x484DA83: calloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==4121==    by 0x40147D9: calloc (rtld-malloc.h:44)
+==4121==    by 0x40147D9: allocate_dtv (dl-tls.c:375)
+==4121==    by 0x40147D9: _dl_allocate_tls (dl-tls.c:634)
+==4121==    by 0x49F17B4: allocate_stack (allocatestack.c:430)
+==4121==    by 0x49F17B4: pthread_create@@GLIBC_2.34 (pthread_create.c:647)
+==4121==    by 0x10B3EC: atender_conexiones_kernel (cpu_conexiones.c:52)
+==4121==    by 0x10B283: conectar_a_kernel (cpu_conexiones.c:17)
+==4121==    by 0x10B1EA: iniciar_conexiones (cpu_conexiones.c:7)
+==4121==    by 0x10C71D: main (cpu.c:6)
+==4121== 
+==4121== 272 bytes in 1 blocks are possibly lost in loss record 27 of 31
+==4121==    at 0x484DA83: calloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==4121==    by 0x40147D9: calloc (rtld-malloc.h:44)
+==4121==    by 0x40147D9: allocate_dtv (dl-tls.c:375)
+==4121==    by 0x40147D9: _dl_allocate_tls (dl-tls.c:634)
+==4121==    by 0x49F17B4: allocate_stack (allocatestack.c:430)
+==4121==    by 0x49F17B4: pthread_create@@GLIBC_2.34 (pthread_create.c:647)
+==4121==    by 0x10B417: atender_conexiones_kernel (cpu_conexiones.c:55)
+==4121==    by 0x10B283: conectar_a_kernel (cpu_conexiones.c:17)
+==4121==    by 0x10B1EA: iniciar_conexiones (cpu_conexiones.c:7)
+==4121==    by 0x10C71D: main (cpu.c:6)
+==4121== 
+==4121== LEAK SUMMARY:
+==4121==    definitely lost: 0 bytes in 0 blocks
+==4121==    indirectly lost: 0 bytes in 0 blocks
+==4121==      possibly lost: 544 bytes in 2 blocks
+==4121==    still reachable: 7,394 bytes in 83 blocks
+==4121==         suppressed: 0 bytes in 0 blocks
+==4121== Reachable blocks (those to which a pointer was found) are not shown.
+==4121== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==4121== 
+==4121== For lists of detected and suppressed errors, rerun with: -s
+==4121== ERROR SUMMARY: 157 errors from 3 contexts (suppressed: 0 from 0)
