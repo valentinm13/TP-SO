@@ -15,6 +15,7 @@ typedef struct {
     uint32_t nro_pagina;
     uint32_t nro_marco;
     uint32_t indice_lru;
+    uint32_t indice_fifo;
 } t_entrada_tlb;
 
 #endif
