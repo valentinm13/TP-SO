@@ -90,7 +90,8 @@ void ejecutar_suspension_proceso(uint32_t pid,int fd){
         log_error(memoria_log, "No se encontró el proceso con PID %d", pid);
         return;
     }
-    suspender_proceso(proceso);
+    if(string_equals_ignore_case(SWAP_ADMINISTRADO,"SI")) suspender_proceso_administrado (proceso);
+    else suspender_proceso(proceso);
     proceso->metricas->bajadas_a_swap++;
     usleep(RETARDO_SWAP * 1000);
     enviar_respuesta_ok(fd);
@@ -108,8 +109,8 @@ void ejecutar_des_suspension_proceso(uint32_t pid,int fd){
         enviar_respuesta_error(fd);
         return;
     }
-
-    des_suspender_proceso(proceso);
+    if(string_equals_ignore_case(SWAP_ADMINISTRADO,"SI")) des_suspender_proceso_administrado(proceso);
+    else des_suspender_proceso(proceso);
     proceso->metricas->subidas_a_memoria++;
     usleep(RETARDO_SWAP * 1000);
     enviar_respuesta_ok(fd);

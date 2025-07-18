@@ -20,12 +20,14 @@ uint32_t CANTIDAD_NIVELES;
 uint32_t RETARDO_MEMORIA;
 char* PATH_SWAPFILE;
 uint32_t RETARDO_SWAP;
+char* SWAP_ADMINISTRADO;
 t_log_level LOG_LEVEL;
 char* DUMP_PATH;
 char* PATH_INSTRUCCIONES;
 
 //swap
 uint32_t offset_swap_actual = 0;
+t_bitarray* bitmap_swap;
 
 // Memoria de usuario
 void* memoria_usuario;
@@ -37,5 +39,6 @@ uint32_t memoria_max_por_proceso;
 
 
 t_list* procesos_en_memoria;
+
 
 #endif

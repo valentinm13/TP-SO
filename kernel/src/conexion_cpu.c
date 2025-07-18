@@ -28,8 +28,7 @@ void atender_cpu_dispatch(t_cpu* cpu) {
             case SYSCALL_EXIT:
                 log_debug(kernel_log, "SYSCALL EXIT de CPU[%s] - Proceso<%d>", cpu->id,cpu->proceso_actual->pid);
                 log_info(kernel_log, "## (%d) - Solicitó syscall: EXIT", cpu->proceso_actual->pid);
-                syscall_EXIT(cpu->proceso_actual);
-                liberar_cpu(cpu,false);
+                syscall_EXIT(cpu->proceso_actual,cpu);
                 break;
 
             case SYSCALL_INIT_PROC: // No se desaloja el proceso -> no libera CPU
@@ -45,25 +44,22 @@ void atender_cpu_dispatch(t_cpu* cpu) {
                 log_info(kernel_log, "## (%d) - Solicitó syscall: IO", cpu->proceso_actual->pid);
                 syscall_io* syscall_io = recibir_syscall_IO(cpu->fd_dispatch);
                 actualizar_pc_de_proceso(cpu->proceso_actual,syscall_io->pc); 
-                syscall_IO(cpu->proceso_actual,syscall_io->nombre_io,syscall_io->tiempo);
+                syscall_IO(cpu->proceso_actual,cpu,syscall_io->nombre_io,syscall_io->tiempo);
                 liberar_syscall_IO(syscall_io);
-                liberar_cpu(cpu,false);
                 break;
 
             case SYSCALL_DUMP_MEMORY:
                 log_debug(kernel_log, "SYSCALL DUMP MEMORY de CPU[%s] - Proceso<%d>",cpu->id,cpu->proceso_actual->pid);
                 log_info(kernel_log, "## (%d) - Solicitó syscall: DUMP_MEMORY", cpu->proceso_actual->pid);
                 actualizar_pc_de_proceso(cpu->proceso_actual,recibir_PC(cpu->fd_dispatch));  
-                syscall_DUMP_MEMORY(cpu->proceso_actual);  
-                liberar_cpu(cpu,false);
+                syscall_DUMP_MEMORY(cpu->proceso_actual,cpu);  
                 break;
 
             case DESALOJO_INTERRUPCION:
                 proceso_kernel_cpu* proceso_desalojado = recibir_desalojo_interrupcion(cpu->fd_dispatch);
-                t_pcb* proceso = cpu->proceso_actual;
                 log_info(kernel_log, "## (%d) - Desalojado por algoritmo SJF/SRT", proceso_desalojado->pid);
                 log_debug(kernel_log, "Desalojo por Interrupcion de CPU[%s] - Proceso<%d>",cpu->id,proceso_desalojado->pid);
-                actualizar_pc_de_proceso(proceso,proceso_desalojado->pc);
+                actualizar_pc_de_proceso(cpu->proceso_actual,proceso_desalojado->pc);
                 liberar_cpu(cpu,true);
                 free(proceso_desalojado);
                 break;
