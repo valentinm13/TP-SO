@@ -300,7 +300,7 @@ bloqueado_io *crear_bloqueado_io(t_pcb *proceso, char *nombre_io, uint32_t tiemp
     proceso_bloqueado->estado = LIBRE;
     proceso_bloqueado->proceso = proceso;
     proceso_bloqueado->tiempo = tiempo;
-    return proceso;
+    return proceso_bloqueado;
 }
 
 void remover_blocked_io(bloqueado_io* bloqueado_io){

@@ -116,10 +116,25 @@ void suspender_proceso_administrado(t_proceso* proceso) {
             free(vacia);
 
             // Expandimos el bitmap
-            int nuevo_tam = bitmap_swap->size + 1;
-            char* nuevo_mapa = realloc(bitmap_swap->bitarray, nuevo_tam);
-            bitmap_swap->bitarray = nuevo_mapa;
-            bitmap_swap->size = nuevo_tam;
+            int bits_actuales = bitarray_get_max_bit(bitmap_swap);
+            int bits_nuevos = bits_actuales + 1;  // agregamos al menos 1 bit
+            int nuevo_tam_bytes = (bits_nuevos + 7) / 8;
+            int viejo_tam_bytes = bitmap_swap->size;
+
+            if (nuevo_tam_bytes > viejo_tam_bytes) {
+                char* nuevo_mapa = realloc(bitmap_swap->bitarray, nuevo_tam_bytes);
+                if (!nuevo_mapa) {
+                    log_error(memoria_log, "Error al expandir el bitmap del SWAP");
+                    fclose(swap_file);
+                    free(marcos);
+                    return;
+                }
+
+                memset(nuevo_mapa + viejo_tam_bytes, 0, nuevo_tam_bytes - viejo_tam_bytes);
+                bitmap_swap->bitarray = nuevo_mapa;
+                bitmap_swap->size = nuevo_tam_bytes;
+            }
+
         }
 
         // Marcar como usada
