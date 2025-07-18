@@ -1,0 +1,455 @@
+==3953== Memcheck, a memory error detector
+==3953== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
+==3953== Using Valgrind-3.18.1 and LibVEX; rerun with -h for copyright info
+==3953== Command: ./bin/kernel ESTABILIDAD_GENERAL 0 estabilidad
+==3953== Parent PID: 1950
+==3953== 
+==3953== Thread 9:
+==3953== Invalid write of size 4
+==3953==    at 0x10FDF4: recibir_syscall_INIT_PROC (kernel-cpu.c:49)
+==3953==    by 0x10EBDC: atender_cpu_dispatch (conexion_cpu.c:38)
+==3953==    by 0x10EA9C: manejar_cliente_cpu_dispatch (conexion_cpu.c:16)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953==  Address 0x4ab5598 is 0 bytes after a block of size 8 alloc'd
+==3953==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x10FDCC: recibir_syscall_INIT_PROC (kernel-cpu.c:47)
+==3953==    by 0x10EBDC: atender_cpu_dispatch (conexion_cpu.c:38)
+==3953==    by 0x10EA9C: manejar_cliente_cpu_dispatch (conexion_cpu.c:16)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953== 
+==3953== Invalid read of size 4
+==3953==    at 0x10EBE5: atender_cpu_dispatch (conexion_cpu.c:39)
+==3953==    by 0x10EA9C: manejar_cliente_cpu_dispatch (conexion_cpu.c:16)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953==  Address 0x4ab5598 is 0 bytes after a block of size 8 alloc'd
+==3953==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x10FDCC: recibir_syscall_INIT_PROC (kernel-cpu.c:47)
+==3953==    by 0x10EBDC: atender_cpu_dispatch (conexion_cpu.c:38)
+==3953==    by 0x10EA9C: manejar_cliente_cpu_dispatch (conexion_cpu.c:16)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953== 
+==3953== Thread 15:
+==3953== Invalid write of size 4
+==3953==    at 0x10FF3C: recibir_syscall_IO (kernel-cpu.c:79)
+==3953==    by 0x10EC6B: atender_cpu_dispatch (conexion_cpu.c:46)
+==3953==    by 0x10EA9C: manejar_cliente_cpu_dispatch (conexion_cpu.c:16)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953==  Address 0x4ad8c18 is 0 bytes after a block of size 8 alloc'd
+==3953==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x10FF14: recibir_syscall_IO (kernel-cpu.c:77)
+==3953==    by 0x10EC6B: atender_cpu_dispatch (conexion_cpu.c:46)
+==3953==    by 0x10EA9C: manejar_cliente_cpu_dispatch (conexion_cpu.c:16)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953== 
+==3953== Invalid write of size 4
+==3953==    at 0x10FF4F: recibir_syscall_IO (kernel-cpu.c:80)
+==3953==    by 0x10EC6B: atender_cpu_dispatch (conexion_cpu.c:46)
+==3953==    by 0x10EA9C: manejar_cliente_cpu_dispatch (conexion_cpu.c:16)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953==  Address 0x4ad8c1c is 4 bytes after a block of size 8 alloc'd
+==3953==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x10FF14: recibir_syscall_IO (kernel-cpu.c:77)
+==3953==    by 0x10EC6B: atender_cpu_dispatch (conexion_cpu.c:46)
+==3953==    by 0x10EA9C: manejar_cliente_cpu_dispatch (conexion_cpu.c:16)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953== 
+==3953== Invalid read of size 4
+==3953==    at 0x10EC74: atender_cpu_dispatch (conexion_cpu.c:47)
+==3953==    by 0x10EA9C: manejar_cliente_cpu_dispatch (conexion_cpu.c:16)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953==  Address 0x4ad8c1c is 4 bytes after a block of size 8 alloc'd
+==3953==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x10FF14: recibir_syscall_IO (kernel-cpu.c:77)
+==3953==    by 0x10EC6B: atender_cpu_dispatch (conexion_cpu.c:46)
+==3953==    by 0x10EA9C: manejar_cliente_cpu_dispatch (conexion_cpu.c:16)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953== 
+==3953== Invalid read of size 4
+==3953==    at 0x10EC8D: atender_cpu_dispatch (conexion_cpu.c:48)
+==3953==    by 0x10EA9C: manejar_cliente_cpu_dispatch (conexion_cpu.c:16)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953==  Address 0x4ad8c18 is 0 bytes after a block of size 8 alloc'd
+==3953==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x10FF14: recibir_syscall_IO (kernel-cpu.c:77)
+==3953==    by 0x10EC6B: atender_cpu_dispatch (conexion_cpu.c:46)
+==3953==    by 0x10EA9C: manejar_cliente_cpu_dispatch (conexion_cpu.c:16)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953== 
+==3953== Thread 20:
+==3953== Invalid write of size 8
+==3953==    at 0x10C997: crear_bloqueado_io (kernel_funciones.c:304)
+==3953==    by 0x10D9DE: agregar_proceso_a_blocked_io (kernel_funciones.c:694)
+==3953==    by 0x10E2C6: realizar_io (syscalls.c:71)
+==3953==    by 0x10E215: syscall_IO_hilo (syscalls.c:55)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953==  Address 0x4adc6a8 is 0 bytes after a block of size 8 alloc'd
+==3953==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x10C982: crear_bloqueado_io (kernel_funciones.c:303)
+==3953==    by 0x10D9DE: agregar_proceso_a_blocked_io (kernel_funciones.c:694)
+==3953==    by 0x10E2C6: realizar_io (syscalls.c:71)
+==3953==    by 0x10E215: syscall_IO_hilo (syscalls.c:55)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953== 
+==3953== Invalid write of size 4
+==3953==    at 0x10C99F: crear_bloqueado_io (kernel_funciones.c:305)
+==3953==    by 0x10D9DE: agregar_proceso_a_blocked_io (kernel_funciones.c:694)
+==3953==    by 0x10E2C6: realizar_io (syscalls.c:71)
+==3953==    by 0x10E215: syscall_IO_hilo (syscalls.c:55)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953==  Address 0x4adc6b0 is 8 bytes after a block of size 8 alloc'd
+==3953==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x10C982: crear_bloqueado_io (kernel_funciones.c:303)
+==3953==    by 0x10D9DE: agregar_proceso_a_blocked_io (kernel_funciones.c:694)
+==3953==    by 0x10E2C6: realizar_io (syscalls.c:71)
+==3953==    by 0x10E215: syscall_IO_hilo (syscalls.c:55)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953== 
+==3953== Invalid write of size 4
+==3953==    at 0x10C9B8: crear_bloqueado_io (kernel_funciones.c:307)
+==3953==    by 0x10D9DE: agregar_proceso_a_blocked_io (kernel_funciones.c:694)
+==3953==    by 0x10E2C6: realizar_io (syscalls.c:71)
+==3953==    by 0x10E215: syscall_IO_hilo (syscalls.c:55)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953==  Address 0x4adc6b4 is 12 bytes after a block of size 8 alloc'd
+==3953==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x10C982: crear_bloqueado_io (kernel_funciones.c:303)
+==3953==    by 0x10D9DE: agregar_proceso_a_blocked_io (kernel_funciones.c:694)
+==3953==    by 0x10E2C6: realizar_io (syscalls.c:71)
+==3953==    by 0x10E215: syscall_IO_hilo (syscalls.c:55)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953== 
+==3953== Invalid write of size 4
+==3953==    at 0x10E344: realizar_io (syscalls.c:81)
+==3953==    by 0x10E215: syscall_IO_hilo (syscalls.c:55)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953==  Address 0x4adc6b0 is 8 bytes after a block of size 8 alloc'd
+==3953==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x10C982: crear_bloqueado_io (kernel_funciones.c:303)
+==3953==    by 0x10D9DE: agregar_proceso_a_blocked_io (kernel_funciones.c:694)
+==3953==    by 0x10E2C6: realizar_io (syscalls.c:71)
+==3953==    by 0x10E215: syscall_IO_hilo (syscalls.c:55)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953== 
+==3953== Thread 19:
+==3953== Invalid read of size 8
+==3953==    at 0x10CAFA: destruir_bloqueado_io (kernel_funciones.c:342)
+==3953==    by 0x10CA1D: remover_blocked_io (kernel_funciones.c:317)
+==3953==    by 0x10CA76: remover_proceso_blocked_io (kernel_funciones.c:326)
+==3953==    by 0x10AF64: finalizar_uso_io (conexion_io.c:63)
+==3953==    by 0x10ADFA: atender_io (conexion_io.c:33)
+==3953==    by 0x10AD51: manejar_cliente_io (conexion_io.c:16)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953==  Address 0x4ae3548 is 0 bytes after a block of size 8 alloc'd
+==3953==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x10C982: crear_bloqueado_io (kernel_funciones.c:303)
+==3953==    by 0x10D9DE: agregar_proceso_a_blocked_io (kernel_funciones.c:694)
+==3953==    by 0x10E2C6: realizar_io (syscalls.c:71)
+==3953==    by 0x10E215: syscall_IO_hilo (syscalls.c:55)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953== 
+==3953== Invalid read of size 8
+==3953==    at 0x10AFE9: buscar_proceso_bloqueado (conexion_io.c:74)
+==3953==    by 0x10AF88: finalizar_uso_io (conexion_io.c:66)
+==3953==    by 0x10ADFA: atender_io (conexion_io.c:33)
+==3953==    by 0x10AD51: manejar_cliente_io (conexion_io.c:16)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953==  Address 0x4adc6a8 is 0 bytes after a block of size 8 alloc'd
+==3953==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x10C982: crear_bloqueado_io (kernel_funciones.c:303)
+==3953==    by 0x10D9DE: agregar_proceso_a_blocked_io (kernel_funciones.c:694)
+==3953==    by 0x10E2C6: realizar_io (syscalls.c:71)
+==3953==    by 0x10E215: syscall_IO_hilo (syscalls.c:55)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953== 
+==3953== Invalid read of size 4
+==3953==    at 0x10B004: buscar_proceso_bloqueado (conexion_io.c:74)
+==3953==    by 0x10AF88: finalizar_uso_io (conexion_io.c:66)
+==3953==    by 0x10ADFA: atender_io (conexion_io.c:33)
+==3953==    by 0x10AD51: manejar_cliente_io (conexion_io.c:16)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953==  Address 0x4adc6b0 is 8 bytes after a block of size 8 alloc'd
+==3953==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x10C982: crear_bloqueado_io (kernel_funciones.c:303)
+==3953==    by 0x10D9DE: agregar_proceso_a_blocked_io (kernel_funciones.c:694)
+==3953==    by 0x10E2C6: realizar_io (syscalls.c:71)
+==3953==    by 0x10E215: syscall_IO_hilo (syscalls.c:55)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953== 
+==3953== Invalid write of size 4
+==3953==    at 0x10B010: buscar_proceso_bloqueado (conexion_io.c:75)
+==3953==    by 0x10AF88: finalizar_uso_io (conexion_io.c:66)
+==3953==    by 0x10ADFA: atender_io (conexion_io.c:33)
+==3953==    by 0x10AD51: manejar_cliente_io (conexion_io.c:16)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953==  Address 0x4ae51f0 is 8 bytes after a block of size 8 alloc'd
+==3953==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x10C982: crear_bloqueado_io (kernel_funciones.c:303)
+==3953==    by 0x10D9DE: agregar_proceso_a_blocked_io (kernel_funciones.c:694)
+==3953==    by 0x10E2C6: realizar_io (syscalls.c:71)
+==3953==    by 0x10E215: syscall_IO_hilo (syscalls.c:55)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953== 
+==3953== Invalid read of size 4
+==3953==    at 0x10B06D: buscar_proceso_bloqueado (conexion_io.c:78)
+==3953==    by 0x10AF88: finalizar_uso_io (conexion_io.c:66)
+==3953==    by 0x10ADFA: atender_io (conexion_io.c:33)
+==3953==    by 0x10AD51: manejar_cliente_io (conexion_io.c:16)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953==  Address 0x4ae51f4 is 12 bytes after a block of size 8 alloc'd
+==3953==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x10C982: crear_bloqueado_io (kernel_funciones.c:303)
+==3953==    by 0x10D9DE: agregar_proceso_a_blocked_io (kernel_funciones.c:694)
+==3953==    by 0x10E2C6: realizar_io (syscalls.c:71)
+==3953==    by 0x10E215: syscall_IO_hilo (syscalls.c:55)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953== 
+==3953== Thread 16:
+==3953== Invalid read of size 8
+==3953==    at 0x10CAFA: destruir_bloqueado_io (kernel_funciones.c:342)
+==3953==    by 0x10CA1D: remover_blocked_io (kernel_funciones.c:317)
+==3953==    by 0x10CA76: remover_proceso_blocked_io (kernel_funciones.c:326)
+==3953==    by 0x10B2D2: finalizar_proceso_en_io (conexion_io.c:122)
+==3953==    by 0x10B129: desconectar_io (conexion_io.c:89)
+==3953==    by 0x10AE31: atender_io (conexion_io.c:38)
+==3953==    by 0x10AD51: manejar_cliente_io (conexion_io.c:16)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953==  Address 0x4c18298 is 0 bytes after a block of size 8 alloc'd
+==3953==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x10C982: crear_bloqueado_io (kernel_funciones.c:303)
+==3953==    by 0x10D9DE: agregar_proceso_a_blocked_io (kernel_funciones.c:694)
+==3953==    by 0x10E2C6: realizar_io (syscalls.c:71)
+==3953==    by 0x10E215: syscall_IO_hilo (syscalls.c:55)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953== 
+==3953== Thread 19:
+==3953== Invalid read of size 8
+==3953==    at 0x10B1F0: finalizar_procesos_bloqueados_por_io (conexion_io.c:105)
+==3953==    by 0x10B145: desconectar_io (conexion_io.c:90)
+==3953==    by 0x10AE31: atender_io (conexion_io.c:38)
+==3953==    by 0x10AD51: manejar_cliente_io (conexion_io.c:16)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953==  Address 0x4c9f7d8 is 0 bytes after a block of size 8 alloc'd
+==3953==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x10C982: crear_bloqueado_io (kernel_funciones.c:303)
+==3953==    by 0x10D9DE: agregar_proceso_a_blocked_io (kernel_funciones.c:694)
+==3953==    by 0x10E2C6: realizar_io (syscalls.c:71)
+==3953==    by 0x10E215: syscall_IO_hilo (syscalls.c:55)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953== 
+==3953== Invalid read of size 8
+==3953==    at 0x10B212: finalizar_procesos_bloqueados_por_io (conexion_io.c:107)
+==3953==    by 0x10B145: desconectar_io (conexion_io.c:90)
+==3953==    by 0x10AE31: atender_io (conexion_io.c:38)
+==3953==    by 0x10AD51: manejar_cliente_io (conexion_io.c:16)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953==  Address 0x4c9f7d8 is 0 bytes after a block of size 8 alloc'd
+==3953==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x10C982: crear_bloqueado_io (kernel_funciones.c:303)
+==3953==    by 0x10D9DE: agregar_proceso_a_blocked_io (kernel_funciones.c:694)
+==3953==    by 0x10E2C6: realizar_io (syscalls.c:71)
+==3953==    by 0x10E215: syscall_IO_hilo (syscalls.c:55)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953== 
+==3953== Invalid read of size 8
+==3953==    at 0x10CAFA: destruir_bloqueado_io (kernel_funciones.c:342)
+==3953==    by 0x10CA1D: remover_blocked_io (kernel_funciones.c:317)
+==3953==    by 0x10B242: finalizar_procesos_bloqueados_por_io (conexion_io.c:108)
+==3953==    by 0x10B145: desconectar_io (conexion_io.c:90)
+==3953==    by 0x10AE31: atender_io (conexion_io.c:38)
+==3953==    by 0x10AD51: manejar_cliente_io (conexion_io.c:16)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953==  Address 0x4c9f7d8 is 0 bytes after a block of size 8 alloc'd
+==3953==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x10C982: crear_bloqueado_io (kernel_funciones.c:303)
+==3953==    by 0x10D9DE: agregar_proceso_a_blocked_io (kernel_funciones.c:694)
+==3953==    by 0x10E2C6: realizar_io (syscalls.c:71)
+==3953==    by 0x10E215: syscall_IO_hilo (syscalls.c:55)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953== 
+==3953== 
+==3953== Process terminating with default action of signal 2 (SIGINT)
+==3953==    at 0x4906117: __futex_abstimed_wait_common64 (futex-internal.c:57)
+==3953==    by 0x4906117: __futex_abstimed_wait_common (futex-internal.c:87)
+==3953==    by 0x4906117: __futex_abstimed_wait_cancelable64 (futex-internal.c:139)
+==3953==    by 0x490B623: __pthread_clockjoin_ex (pthread_join_common.c:105)
+==3953==    by 0x110F60: iniciar_servidor_en_hilo (servidor.c:66)
+==3953==    by 0x10AC9D: iniciar_conexion_io (conexion_io.c:5)
+==3953==    by 0x10EFD5: iniciar_conexiones (kernel.c:12)
+==3953==    by 0x10EFB2: main (kernel.c:6)
+==3953== 
+==3953== HEAP SUMMARY:
+==3953==     in use at exit: 12,061 bytes in 117 blocks
+==3953==   total heap usage: 31,217 allocs, 31,100 frees, 1,133,912 bytes allocated
+==3953== 
+==3953== Thread 1:
+==3953== 4 bytes in 2 blocks are definitely lost in loss record 5 of 53
+==3953==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x11052C: buffer_read_string (serializacion.c:115)
+==3953==    by 0x10F781: recibir_handshake_id (handshake.c:25)
+==3953==    by 0x10EA6B: manejar_cliente_cpu_dispatch (conexion_cpu.c:13)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953== 
+==3953== 4 bytes in 2 blocks are definitely lost in loss record 6 of 53
+==3953==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x11052C: buffer_read_string (serializacion.c:115)
+==3953==    by 0x10F781: recibir_handshake_id (handshake.c:25)
+==3953==    by 0x10EEBC: manejar_cliente_cpu_interrupt (conexion_cpu.c:85)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953== 
+==3953== 16 bytes in 1 blocks are definitely lost in loss record 18 of 53
+==3953==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x10C263: iniciar_timer_suspension (kernel_funciones.c:121)
+==3953==    by 0x10C1C7: actualizar_metricas_estado (kernel_funciones.c:102)
+==3953==    by 0x10C019: cambiar_de_estado (kernel_funciones.c:65)
+==3953==    by 0x10D9B8: agregar_proceso_a_blocked_io (kernel_funciones.c:692)
+==3953==    by 0x10E2C6: realizar_io (syscalls.c:71)
+==3953==    by 0x10E215: syscall_IO_hilo (syscalls.c:55)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953== 
+==3953== 80 bytes in 5 blocks are definitely lost in loss record 31 of 53
+==3953==    at 0x4848899: malloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x10C263: iniciar_timer_suspension (kernel_funciones.c:121)
+==3953==    by 0x10C1C7: actualizar_metricas_estado (kernel_funciones.c:102)
+==3953==    by 0x10C019: cambiar_de_estado (kernel_funciones.c:65)
+==3953==    by 0x10E49D: realizar_dump_memory (syscalls.c:107)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953== 
+==3953== 272 bytes in 1 blocks are possibly lost in loss record 42 of 53
+==3953==    at 0x484DA83: calloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x40147D9: calloc (rtld-malloc.h:44)
+==3953==    by 0x40147D9: allocate_dtv (dl-tls.c:375)
+==3953==    by 0x40147D9: _dl_allocate_tls (dl-tls.c:634)
+==3953==    by 0x490A7B4: allocate_stack (allocatestack.c:430)
+==3953==    by 0x490A7B4: pthread_create@@GLIBC_2.34 (pthread_create.c:647)
+==3953==    by 0x10B31D: iniciar_planificador_corto_plazo (planificador_a_corto_plazo.c:8)
+==3953==    by 0x10BCDE: inicializar_estructuras_planificadores (inicializacion_estructuras_planificacion.c:15)
+==3953==    by 0x10EFA8: main (kernel.c:5)
+==3953== 
+==3953== 272 bytes in 1 blocks are possibly lost in loss record 43 of 53
+==3953==    at 0x484DA83: calloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x40147D9: calloc (rtld-malloc.h:44)
+==3953==    by 0x40147D9: allocate_dtv (dl-tls.c:375)
+==3953==    by 0x40147D9: _dl_allocate_tls (dl-tls.c:634)
+==3953==    by 0x490A7B4: allocate_stack (allocatestack.c:430)
+==3953==    by 0x490A7B4: pthread_create@@GLIBC_2.34 (pthread_create.c:647)
+==3953==    by 0x10B92D: iniciar_planificador_SRT (planificador_a_corto_plazo.c:144)
+==3953==    by 0x10BD3E: inicializar_estructuras_planificadores (inicializacion_estructuras_planificacion.c:21)
+==3953==    by 0x10EFA8: main (kernel.c:5)
+==3953== 
+==3953== 272 bytes in 1 blocks are possibly lost in loss record 44 of 53
+==3953==    at 0x484DA83: calloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x40147D9: calloc (rtld-malloc.h:44)
+==3953==    by 0x40147D9: allocate_dtv (dl-tls.c:375)
+==3953==    by 0x40147D9: _dl_allocate_tls (dl-tls.c:634)
+==3953==    by 0x490A7B4: allocate_stack (allocatestack.c:430)
+==3953==    by 0x490A7B4: pthread_create@@GLIBC_2.34 (pthread_create.c:647)
+==3953==    by 0x110F10: iniciar_servidor_en_hilo (servidor.c:60)
+==3953==    by 0x10E9D8: iniciar_conexion_cpu (conexion_cpu.c:5)
+==3953==    by 0x10EFCB: iniciar_conexiones (kernel.c:11)
+==3953==    by 0x10EFB2: main (kernel.c:6)
+==3953== 
+==3953== 272 bytes in 1 blocks are possibly lost in loss record 45 of 53
+==3953==    at 0x484DA83: calloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x40147D9: calloc (rtld-malloc.h:44)
+==3953==    by 0x40147D9: allocate_dtv (dl-tls.c:375)
+==3953==    by 0x40147D9: _dl_allocate_tls (dl-tls.c:634)
+==3953==    by 0x490A7B4: allocate_stack (allocatestack.c:430)
+==3953==    by 0x490A7B4: pthread_create@@GLIBC_2.34 (pthread_create.c:647)
+==3953==    by 0x110F10: iniciar_servidor_en_hilo (servidor.c:60)
+==3953==    by 0x10EA05: iniciar_conexion_cpu (conexion_cpu.c:6)
+==3953==    by 0x10EFCB: iniciar_conexiones (kernel.c:11)
+==3953==    by 0x10EFB2: main (kernel.c:6)
+==3953== 
+==3953== 272 bytes in 1 blocks are possibly lost in loss record 46 of 53
+==3953==    at 0x484DA83: calloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x40147D9: calloc (rtld-malloc.h:44)
+==3953==    by 0x40147D9: allocate_dtv (dl-tls.c:375)
+==3953==    by 0x40147D9: _dl_allocate_tls (dl-tls.c:634)
+==3953==    by 0x490A7B4: allocate_stack (allocatestack.c:430)
+==3953==    by 0x490A7B4: pthread_create@@GLIBC_2.34 (pthread_create.c:647)
+==3953==    by 0x110F10: iniciar_servidor_en_hilo (servidor.c:60)
+==3953==    by 0x10AC9D: iniciar_conexion_io (conexion_io.c:5)
+==3953==    by 0x10EFD5: iniciar_conexiones (kernel.c:12)
+==3953==    by 0x10EFB2: main (kernel.c:6)
+==3953== 
+==3953== 272 bytes in 1 blocks are possibly lost in loss record 47 of 53
+==3953==    at 0x484DA83: calloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x40147D9: calloc (rtld-malloc.h:44)
+==3953==    by 0x40147D9: allocate_dtv (dl-tls.c:375)
+==3953==    by 0x40147D9: _dl_allocate_tls (dl-tls.c:634)
+==3953==    by 0x490A7B4: allocate_stack (allocatestack.c:430)
+==3953==    by 0x490A7B4: pthread_create@@GLIBC_2.34 (pthread_create.c:647)
+==3953==    by 0x4915C04: __timer_start_helper_thread (timer_routines.c:147)
+==3953==    by 0x490EEE7: __pthread_once_slow (pthread_once.c:116)
+==3953==    by 0x491560A: timer_create@@GLIBC_2.34 (timer_create.c:70)
+==3953==    by 0x10C2D6: iniciar_timer_suspension (kernel_funciones.c:133)
+==3953==    by 0x10C1C7: actualizar_metricas_estado (kernel_funciones.c:102)
+==3953==    by 0x10C019: cambiar_de_estado (kernel_funciones.c:65)
+==3953==    by 0x10D9B8: agregar_proceso_a_blocked_io (kernel_funciones.c:692)
+==3953==    by 0x10E2C6: realizar_io (syscalls.c:71)
+==3953==    by 0x10E215: syscall_IO_hilo (syscalls.c:55)
+==3953== 
+==3953== 1,088 bytes in 4 blocks are possibly lost in loss record 52 of 53
+==3953==    at 0x484DA83: calloc (in /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==3953==    by 0x40147D9: calloc (rtld-malloc.h:44)
+==3953==    by 0x40147D9: allocate_dtv (dl-tls.c:375)
+==3953==    by 0x40147D9: _dl_allocate_tls (dl-tls.c:634)
+==3953==    by 0x490A7B4: allocate_stack (allocatestack.c:430)
+==3953==    by 0x490A7B4: pthread_create@@GLIBC_2.34 (pthread_create.c:647)
+==3953==    by 0x111057: aceptar_conexiones_multihilo (servidor.c:94)
+==3953==    by 0x4909AC2: start_thread (pthread_create.c:442)
+==3953==    by 0x499AA03: clone (clone.S:100)
+==3953== 
+==3953== LEAK SUMMARY:
+==3953==    definitely lost: 104 bytes in 10 blocks
+==3953==    indirectly lost: 0 bytes in 0 blocks
+==3953==      possibly lost: 2,720 bytes in 10 blocks
+==3953==    still reachable: 9,237 bytes in 97 blocks
+==3953==         suppressed: 0 bytes in 0 blocks
+==3953== Reachable blocks (those to which a pointer was found) are not shown.
+==3953== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==3953== 
+==3953== For lists of detected and suppressed errors, rerun with: -s
+==3953== ERROR SUMMARY: 1735 errors from 30 contexts (suppressed: 0 from 0)
