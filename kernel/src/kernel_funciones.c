@@ -19,12 +19,7 @@ t_pcb *crear_pcb(char* file_name, uint32_t tamanio) {
     pcb->tamanio = tamanio;
     pcb->cronometro_actual = temporal_create();
     pcb->metricas = inicializar_metricas_estados();
-    if(string_equals_ignore_case(file_name,"CORTO")){
-        pcb->rafaga_estimada = 5.00;
-    }
-    else{
-        pcb->rafaga_estimada = ESTIMACION_INICIAL;
-    }
+    pcb->rafaga_estimada = ESTIMACION_INICIAL;
     pthread_mutex_init(&pcb->mutex_estado, NULL);
 
     // Inicializar timer como inactivo
@@ -300,12 +295,12 @@ void reanudar_cronometro_de_proceso(t_pcb* proceso){
 
 bloqueado_io *crear_bloqueado_io(t_pcb *proceso, char *nombre_io, uint32_t tiempo)
 {
-    bloqueado_io *bloqueado_io = malloc(sizeof(bloqueado_io));
-    bloqueado_io->nombre_io = string_duplicate(nombre_io);
-    bloqueado_io->estado = LIBRE;
-    bloqueado_io->proceso = proceso;
-    bloqueado_io->tiempo = tiempo;
-    return bloqueado_io;
+    bloqueado_io *proceso_bloqueado = malloc(sizeof(bloqueado_io));
+    proceso_bloqueado->nombre_io = string_duplicate(nombre_io);
+    proceso_bloqueado->estado = LIBRE;
+    proceso_bloqueado->proceso = proceso;
+    proceso_bloqueado->tiempo = tiempo;
+    return proceso;
 }
 
 void remover_blocked_io(bloqueado_io* bloqueado_io){

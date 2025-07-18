@@ -15,11 +15,11 @@ void enviar_proceso_a_ejecutar(uint32_t pid,uint32_t pc, int fd){
 
 proceso_kernel_cpu* recibir_proceso_a_ejecucion(int fd){
     t_buffer* buffer = recibir_buffer(fd);
-    proceso_kernel_cpu* proceso_kernel_cpu = malloc(sizeof(proceso_kernel_cpu));
-    proceso_kernel_cpu->pid = buffer_read_uint32(buffer);
-    proceso_kernel_cpu->pc = buffer_read_uint32(buffer);
+    proceso_kernel_cpu* proceso = malloc(sizeof(proceso_kernel_cpu));
+    proceso->pid = buffer_read_uint32(buffer);
+    proceso->pc = buffer_read_uint32(buffer);
     eliminar_buffer(buffer);
-    return proceso_kernel_cpu;
+    return proceso;
 }
 
 /************************* SYSCALL EXIT ************************/
@@ -44,11 +44,11 @@ void enviar_syscall_INIT_PROC(char* archivo, uint32_t tamanio,int fd){//TODO Bor
 
 syscall_init_proc* recibir_syscall_INIT_PROC(int fd){
     t_buffer* buffer = recibir_buffer(fd);
-    syscall_init_proc* syscall_init_proc= malloc(sizeof(syscall_init_proc));
-    syscall_init_proc->archivo = buffer_read_string(buffer);
-    syscall_init_proc->tamanio = buffer_read_uint32(buffer);
+    syscall_init_proc* init_proc= malloc(sizeof(syscall_init_proc));
+    init_proc->archivo = buffer_read_string(buffer);
+    init_proc->tamanio = buffer_read_uint32(buffer);
     eliminar_buffer(buffer);
-    return syscall_init_proc;
+    return init_proc;
 }
 
 void liberar_syscall_INIT_PROC(syscall_init_proc* syscall_init_proc){
@@ -74,12 +74,12 @@ void enviar_syscall_IO(char* nombre_io,uint32_t tiempo,uint32_t pc,int fd){
 
 syscall_io* recibir_syscall_IO(int fd){
     t_buffer* buffer = recibir_buffer(fd);
-    syscall_io* syscall_io = malloc(sizeof(syscall_io));
-    syscall_io->nombre_io = buffer_read_string(buffer);
-    syscall_io->tiempo = buffer_read_uint32(buffer);
-    syscall_io->pc = buffer_read_uint32(buffer);
+    syscall_io* syscall = malloc(sizeof(syscall_io));
+    syscall->nombre_io = buffer_read_string(buffer);
+    syscall->tiempo = buffer_read_uint32(buffer);
+    syscall->pc = buffer_read_uint32(buffer);
     eliminar_buffer(buffer);
-    return syscall_io;
+    return syscall;
 }
 
 void liberar_syscall_IO(syscall_io* syscall_io){
