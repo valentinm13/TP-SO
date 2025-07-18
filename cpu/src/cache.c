@@ -180,9 +180,11 @@ void limpiar_entrada(t_entrada_cache* entrada){
 }
 
 void limpiar_cache(){
-    void destroy_cache_entry(void* ptr){
-        t_entrada_cache* entrada = (t_entrada_cache*)ptr;
-        limpiar_entrada(entrada);
+    if(cache_habilitada()){
+        void destroy_cache_entry(void* ptr){
+            t_entrada_cache* entrada = (t_entrada_cache*)ptr;
+            limpiar_entrada(entrada);
+        }
+        list_destroy_and_destroy_elements(_entradas_cache, destroy_cache_entry);
     }
-    list_destroy_and_destroy_elements(_entradas_cache, destroy_cache_entry);
 }

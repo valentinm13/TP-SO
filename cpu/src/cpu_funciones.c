@@ -89,6 +89,8 @@ void instruccion_exit(){
 
 void resetear(){
     log_debug(cpu_log, "PID: %d - abandona cpu", PID);
+    limpiar_cache();
+    limpiar_tlb();
     PID = -1;
     PC = -1;
     interrupcion_pendiente = false;

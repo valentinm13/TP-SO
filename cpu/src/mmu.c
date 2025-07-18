@@ -73,6 +73,12 @@ t_entrada_tlb* tlb_get(uint32_t nro_pag){
     return entrada;
 }
 
+void limpiar_tlb(){
+    if(tlb_habilitada()){
+        list_destroy_and_destroy_elements(tlb, free);
+    }
+}
+
 uint32_t get_nro_pagina(uint32_t direccion_logica){
     return floor(direccion_logica / tam_pagina);
 }
