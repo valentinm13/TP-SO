@@ -486,21 +486,6 @@ void ocupar_cpu(t_cpu* cpu, t_pcb* proceso){
 
 /******************* IO *****************************/
 
-t_syscall_io_args* crear_t_syscall_io_args(t_pcb* proceso,char* nombre_io, uint32_t tiempo){
-    t_syscall_io_args* args = malloc(sizeof(t_syscall_io_args));
-    args->proceso = proceso;
-    args->nombre_io = strdup(nombre_io); 
-    args->tiempo = tiempo;
-    return args;
-}
-
-void eliminar_t_syscall_io_args(t_syscall_io_args* args){
-    if(args){
-        free(args->nombre_io); 
-        free(args);
-    }
-}
-
 t_io *crear_io(char *nombre, int fd){
     t_io *io = malloc(sizeof(t_io));
     if (!io)

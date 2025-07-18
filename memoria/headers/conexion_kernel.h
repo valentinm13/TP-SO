@@ -3,7 +3,7 @@
 
 #include "memoria_gestor.h"
 #include "memory_dump.h"
-#include "suspension.h"
+#include "swap.h"
 
 
 void atender_kernel(int fd);

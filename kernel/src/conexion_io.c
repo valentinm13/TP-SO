@@ -106,7 +106,7 @@ void finalizar_procesos_bloqueados_por_io(t_io* io){
         t_pcb* proceso = proceso_bloqueado_io->proceso;
         log_debug(kernel_log,"Se finaliza proceso PID<%d> esperando por IO:%s", proceso->pid, proceso_bloqueado_io->nombre_io);
         remover_blocked_io(proceso_bloqueado_io);
-        syscall_EXIT(proceso);
+        syscall_EXIT(proceso,NULL);
         // No incrementar i porque los elementos se corrieron
     } else {
         i++; // Sólo avanzás si no eliminaste nada
@@ -120,6 +120,6 @@ void finalizar_proceso_en_io(t_io* io){
         t_pcb* proceso = io->proceso_actual;
         log_warning(kernel_log, "IO %s se desconectó mientras era usada por el proceso %d. Proceso finaliza.", io->nombre, proceso->pid);
         remover_proceso_blocked_io(io->proceso_actual);
-        syscall_EXIT(io->proceso_actual);
+        syscall_EXIT(io->proceso_actual,NULL);
     }
 }

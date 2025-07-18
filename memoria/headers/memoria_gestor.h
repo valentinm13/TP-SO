@@ -26,12 +26,14 @@ extern uint32_t CANTIDAD_NIVELES;
 extern uint32_t RETARDO_MEMORIA;
 extern char* PATH_SWAPFILE;
 extern uint32_t RETARDO_SWAP;
+extern char* SWAP_ADMINISTRADO; 
 extern t_log_level LOG_LEVEL;
 extern char* DUMP_PATH;
 extern char* PATH_INSTRUCCIONES;
 
 //swap
 extern uint32_t offset_swap_actual;
+extern t_bitarray* bitmap_swap;
 
 
 //Memoria de usuario

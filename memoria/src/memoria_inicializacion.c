@@ -17,6 +17,7 @@ void inicializar_config_memoria(){
    DUMP_PATH = config_get_string(memoria_config, memoria_config_base,"DUMP_PATH");
    LOG_LEVEL = log_level_from_string(config_get_string(memoria_config, memoria_config_base,"LOG_LEVEL"));;
    PATH_INSTRUCCIONES = config_get_string(memoria_config, memoria_config_base,"PATH_INSTRUCCIONES");
+   SWAP_ADMINISTRADO = config_get_string(memoria_config, memoria_config_base,"SWAP_ADMINISTRADO");
 }
 
 void inicializar_log_memoria(){
