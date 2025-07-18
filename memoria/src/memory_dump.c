@@ -6,7 +6,7 @@ void memory_dump(t_proceso* proceso) {
     int* marcos = obtener_marcos_de_proceso(proceso);
     int paginas_totales = calcular_cantidad_de_paginas(proceso->tamanio);
 
-    void* buffer = malloc(proceso->tamanio);
+    void* buffer = malloc(paginas_totales * TAM_PAGINA);
     int offset = 0;
 
     for (int i = 0; i < paginas_totales; i++) {

@@ -17,7 +17,7 @@ void enviar_solicitud_nuevo_proceso(uint32_t pid, uint32_t tamanio, char* file_n
 
 solicitud_nuevo_proceso* recibir_solicitud_nuevo_proceso(int fd){
     t_buffer* buffer = recibir_buffer(fd);
-    solicitud_nuevo_proceso* solicitud = malloc(sizeof(solicitud));
+    solicitud_nuevo_proceso* solicitud = malloc(sizeof(solicitud_nuevo_proceso));
     solicitud->pid = buffer_read_uint32(buffer);
     solicitud->tamanio = buffer_read_uint32(buffer);
     solicitud->file_name = buffer_read_string(buffer);
