@@ -2,10 +2,12 @@
 
 t_list* tlb;
 int lru_index;
+int fifo_index;
 
 void iniciar_mmu(){
     tlb = list_create();
     lru_index = 0;
+    fifo_index = 0;
 }
 
 bool tlb_habilitada(){
@@ -26,7 +28,14 @@ bool es_tlb_lru(){
     return string_equals_ignore_case(REEMPLAZO_TLB, "LRU");
 }
 t_entrada_tlb* get_by_fifo(){
-    return list_get(tlb, 0);
+    void* _fifo_compare(void* a, void* b) {
+        t_entrada_tlb* entry_a = (t_entrada_tlb*) a;
+        t_entrada_tlb* entry_b = (t_entrada_tlb*) b;
+        return entry_a->indice_fifo <= entry_b->indice_fifo ? entry_a : entry_b;
+    }
+
+    t_entrada_tlb* entrada_fifo = list_get_minimum(tlb, _fifo_compare);
+    return entrada_fifo;
 }
 bool es_tlb_fifo(){
     return string_equals_ignore_case(REEMPLAZO_TLB, "FIFO");
@@ -38,10 +47,11 @@ void tlb_reemplazo(uint32_t nro_pag, uint32_t marco){
         es_tlb_lru() ? get_by_lru() : NULL;
     
     if(entrada_a_reemplazar == NULL) return;
-
+    log_info(cpu_log, "PID: %d - TLB Replace - Pagina: %d -> %d", PID, entrada_a_reemplazar->nro_pagina, nro_pag);
     entrada_a_reemplazar->nro_pagina = nro_pag;
     entrada_a_reemplazar->nro_marco = marco;
     entrada_a_reemplazar->indice_lru = ++lru_index;
+    entrada_a_reemplazar->indice_fifo = ++fifo_index;
 }
 
 void tlb_add(uint32_t nro_pag, uint32_t marco){
@@ -49,6 +59,7 @@ void tlb_add(uint32_t nro_pag, uint32_t marco){
     nueva_entrada->nro_pagina = nro_pag;
     nueva_entrada->nro_marco = marco;
     nueva_entrada->indice_lru = ++lru_index;
+    nueva_entrada->indice_fifo = ++fifo_index;
     list_add(tlb, nueva_entrada);
 }
 
