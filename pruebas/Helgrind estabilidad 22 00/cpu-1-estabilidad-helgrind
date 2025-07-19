@@ -1,0 +1,195 @@
+==14993== Helgrind, a thread error detector
+==14993== Copyright (C) 2007-2017, and GNU GPL'd, by OpenWorks LLP et al.
+==14993== Using Valgrind-3.18.1 and LibVEX; rerun with -h for copyright info
+==14993== Command: ./bin/cpu 4 estabilidad
+==14993== Parent PID: 9057
+==14993== 
+==14993== ---Thread-Announcement------------------------------------------
+==14993== 
+==14993== Thread #2 was created
+==14993==    at 0x4A889F3: clone (clone.S:76)
+==14993==    by 0x4A898EE: __clone_internal (clone-internal.c:83)
+==14993==    by 0x49F76D8: create_thread (pthread_create.c:295)
+==14993==    by 0x49F81FF: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==14993==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==14993==    by 0x10B3FC: atender_conexiones_kernel (cpu_conexiones.c:52)
+==14993==    by 0x10B293: conectar_a_kernel (cpu_conexiones.c:17)
+==14993==    by 0x10B1FA: iniciar_conexiones (cpu_conexiones.c:7)
+==14993==    by 0x10C736: main (cpu.c:6)
+==14993== 
+==14993== ---Thread-Announcement------------------------------------------
+==14993== 
+==14993== Thread #3 was created
+==14993==    at 0x4A889F3: clone (clone.S:76)
+==14993==    by 0x4A898EE: __clone_internal (clone-internal.c:83)
+==14993==    by 0x49F76D8: create_thread (pthread_create.c:295)
+==14993==    by 0x49F81FF: pthread_create@@GLIBC_2.34 (pthread_create.c:828)
+==14993==    by 0x4853767: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==14993==    by 0x10B427: atender_conexiones_kernel (cpu_conexiones.c:55)
+==14993==    by 0x10B293: conectar_a_kernel (cpu_conexiones.c:17)
+==14993==    by 0x10B1FA: iniciar_conexiones (cpu_conexiones.c:7)
+==14993==    by 0x10C736: main (cpu.c:6)
+==14993== 
+==14993== ----------------------------------------------------------------
+==14993== 
+==14993==  Lock at 0x114120 was first observed
+==14993==    at 0x4850CCF: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==14993==    by 0x10AE1E: chequear_interrupcion (ciclo_instruccion.c:126)
+==14993==    by 0x10A891: iniciar_ciclo_instruccion (ciclo_instruccion.c:17)
+==14993==    by 0x10B4BF: atender_dispatch (cpu_conexiones.c:69)
+==14993==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==14993==    by 0x49F7AC2: start_thread (pthread_create.c:442)
+==14993==    by 0x4A88A03: clone (clone.S:100)
+==14993==  Address 0x114120 is 0 bytes inside data symbol "mutex_interrupcion"
+==14993== 
+==14993== Possible data race during write of size 1 at 0x4B8F5F0 by thread #2
+==14993== Locks held: 1, at address 0x114120
+==14993==    at 0x48597B4: mempcpy (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==14993==    by 0x49EE664: _IO_new_file_xsputn (fileops.c:1235)
+==14993==    by 0x49EE664: _IO_file_xsputn@@GLIBC_2.2.5 (fileops.c:1196)
+==14993==    by 0x49E2A9C: fputs (iofputs.c:38)
+==14993==    by 0x48749FA: txt_write_in_file (txt.c:27)
+==14993==    by 0x48757A1: _log_write_in_level (log.c:158)
+==14993==    by 0x4875456: log_info (log.c:102)
+==14993==    by 0x10B57D: atender_interrupt (cpu_conexiones.c:90)
+==14993==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==14993==    by 0x49F7AC2: start_thread (pthread_create.c:442)
+==14993==    by 0x4A88A03: clone (clone.S:100)
+==14993== 
+==14993== This conflicts with a previous write of size 1 by thread #3
+==14993== Locks held: none
+==14993==    at 0x48597B4: mempcpy (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==14993==    by 0x49EE664: _IO_new_file_xsputn (fileops.c:1235)
+==14993==    by 0x49EE664: _IO_file_xsputn@@GLIBC_2.2.5 (fileops.c:1196)
+==14993==    by 0x49E2A9C: fputs (iofputs.c:38)
+==14993==    by 0x48749FA: txt_write_in_file (txt.c:27)
+==14993==    by 0x48757A1: _log_write_in_level (log.c:158)
+==14993==    by 0x4875456: log_info (log.c:102)
+==14993==    by 0x10A8D1: fetch (ciclo_instruccion.c:22)
+==14993==    by 0x10A850: iniciar_ciclo_instruccion (ciclo_instruccion.c:6)
+==14993==  Address 0x4b8f5f0 is 0 bytes inside a block of size 4,096 alloc'd
+==14993==    at 0x484A919: malloc (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==14993==    by 0x49E1BA3: _IO_file_doallocate (filedoalloc.c:101)
+==14993==    by 0x49F0CDF: _IO_doallocbuf (genops.c:347)
+==14993==    by 0x49EFF5F: _IO_file_overflow@@GLIBC_2.2.5 (fileops.c:744)
+==14993==    by 0x49EE6D4: _IO_new_file_xsputn (fileops.c:1243)
+==14993==    by 0x49EE6D4: _IO_file_xsputn@@GLIBC_2.2.5 (fileops.c:1196)
+==14993==    by 0x49E2A9C: fputs (iofputs.c:38)
+==14993==    by 0x48749FA: txt_write_in_file (txt.c:27)
+==14993==    by 0x48757A1: _log_write_in_level (log.c:158)
+==14993==    by 0x4875456: log_info (log.c:102)
+==14993==    by 0x10A8D1: fetch (ciclo_instruccion.c:22)
+==14993==    by 0x10A850: iniciar_ciclo_instruccion (ciclo_instruccion.c:6)
+==14993==    by 0x10B4BF: atender_dispatch (cpu_conexiones.c:69)
+==14993==  Block was alloc'd by thread #3
+==14993== 
+==14993== ----------------------------------------------------------------
+==14993== 
+==14993==  Lock at 0x114120 was first observed
+==14993==    at 0x4850CCF: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==14993==    by 0x10AE1E: chequear_interrupcion (ciclo_instruccion.c:126)
+==14993==    by 0x10A891: iniciar_ciclo_instruccion (ciclo_instruccion.c:17)
+==14993==    by 0x10B4BF: atender_dispatch (cpu_conexiones.c:69)
+==14993==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==14993==    by 0x49F7AC2: start_thread (pthread_create.c:442)
+==14993==    by 0x4A88A03: clone (clone.S:100)
+==14993==  Address 0x114120 is 0 bytes inside data symbol "mutex_interrupcion"
+==14993== 
+==14993== Possible data race during write of size 1 at 0x4B8E860 by thread #2
+==14993== Locks held: 1, at address 0x114120
+==14993==    at 0x48597B4: mempcpy (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==14993==    by 0x49EE664: _IO_new_file_xsputn (fileops.c:1235)
+==14993==    by 0x49EE664: _IO_file_xsputn@@GLIBC_2.2.5 (fileops.c:1196)
+==14993==    by 0x49DA00B: outstring_func (vfprintf-internal.c:239)
+==14993==    by 0x49DA00B: __vfprintf_internal (vfprintf-internal.c:1517)
+==14993==    by 0x49C379E: printf (printf.c:33)
+==14993==    by 0x4874A34: txt_write_in_stdout (txt.c:32)
+==14993==    by 0x48757EF: _log_write_in_level (log.c:166)
+==14993==    by 0x4875456: log_info (log.c:102)
+==14993==    by 0x10B57D: atender_interrupt (cpu_conexiones.c:90)
+==14993==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==14993==    by 0x49F7AC2: start_thread (pthread_create.c:442)
+==14993==    by 0x4A88A03: clone (clone.S:100)
+==14993== 
+==14993== This conflicts with a previous write of size 1 by thread #3
+==14993== Locks held: none
+==14993==    at 0x48597B4: mempcpy (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==14993==    by 0x49EE664: _IO_new_file_xsputn (fileops.c:1235)
+==14993==    by 0x49EE664: _IO_file_xsputn@@GLIBC_2.2.5 (fileops.c:1196)
+==14993==    by 0x49DA00B: outstring_func (vfprintf-internal.c:239)
+==14993==    by 0x49DA00B: __vfprintf_internal (vfprintf-internal.c:1517)
+==14993==    by 0x49C379E: printf (printf.c:33)
+==14993==    by 0x4874A34: txt_write_in_stdout (txt.c:32)
+==14993==    by 0x48757EF: _log_write_in_level (log.c:166)
+==14993==    by 0x4875456: log_info (log.c:102)
+==14993==    by 0x10A8D1: fetch (ciclo_instruccion.c:22)
+==14993==  Address 0x4b8e860 is 0 bytes inside a block of size 1,024 alloc'd
+==14993==    at 0x484A919: malloc (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==14993==    by 0x49E1BA3: _IO_file_doallocate (filedoalloc.c:101)
+==14993==    by 0x49F0CDF: _IO_doallocbuf (genops.c:347)
+==14993==    by 0x49EFF5F: _IO_file_overflow@@GLIBC_2.2.5 (fileops.c:744)
+==14993==    by 0x49EE6D4: _IO_new_file_xsputn (fileops.c:1243)
+==14993==    by 0x49EE6D4: _IO_file_xsputn@@GLIBC_2.2.5 (fileops.c:1196)
+==14993==    by 0x49DA00B: outstring_func (vfprintf-internal.c:239)
+==14993==    by 0x49DA00B: __vfprintf_internal (vfprintf-internal.c:1517)
+==14993==    by 0x49C379E: printf (printf.c:33)
+==14993==    by 0x4874A34: txt_write_in_stdout (txt.c:32)
+==14993==    by 0x48757EF: _log_write_in_level (log.c:166)
+==14993==    by 0x4875456: log_info (log.c:102)
+==14993==    by 0x10A8D1: fetch (ciclo_instruccion.c:22)
+==14993==    by 0x10A850: iniciar_ciclo_instruccion (ciclo_instruccion.c:6)
+==14993==  Block was alloc'd by thread #3
+==14993== 
+==14993== 
+==14993== Use --history-level=approx or =none to gain increased speed, at
+==14993== the cost of reduced accuracy of conflicting-access information
+==14993== For lists of detected and suppressed errors, rerun with: -s
+==14993== ERROR SUMMARY: 318 errors from 2 contexts (suppressed: 107 from 43)
+9EE664: _IO_new_file_xsputn (fileops.c:1235)
+==14935==    by 0x49EE664: _IO_file_xsputn@@GLIBC_2.2.5 (fileops.c:1196)
+==14935==    by 0x49DA00B: outstring_func (vfprintf-internal.c:239)
+==14935==    by 0x49DA00B: __vfprintf_internal (vfprintf-internal.c:1517)
+==14935==    by 0x49C379E: printf (printf.c:33)
+==14935==    by 0x4874A34: txt_write_in_stdout (txt.c:32)
+==14935==    by 0x48757EF: _log_write_in_level (log.c:166)
+==14935==    by 0x4875606: log_error (log.c:116)
+==14935==    by 0x10B5C1: atender_interrupt (cpu_conexiones.c:95)
+==14935==    by 0x485396A: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==14935==    by 0x49F7AC2: start_thread (pthread_create.c:442)
+==14935==    by 0x4A88A03: clone (clone.S:100)
+==14935== 
+==14935== This conflicts with a previous write of size 1 by thread #3
+==14935== Locks held: none
+==14935==    at 0x48597B4: mempcpy (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==14935==    by 0x49EE664: _IO_new_file_xsputn (fileops.c:1235)
+==14935==    by 0x49EE664: _IO_file_xsputn@@GLIBC_2.2.5 (fileops.c:1196)
+==14935==    by 0x49DA00B: outstring_func (vfprintf-internal.c:239)
+==14935==    by 0x49DA00B: __vfprintf_internal (vfprintf-internal.c:1517)
+==14935==    by 0x49C379E: printf (printf.c:33)
+==14935==    by 0x4874A34: txt_write_in_stdout (txt.c:32)
+===14859== 
+==14859== Use --history-level=approx or =none to gain increased speed, at
+==14859== the cost of reduced accuracy of conflicting-access information
+==14859== For lists of detected and suppressed errors, rerun with: -s
+==14859== ERROR SUMMARY: 635 errors from 3 contexts (suppressed: 763 from 42)
+d/vgpreload_helgrind-amd64-linux.so)
+==14935==    by 0x49E1BA3: _IO_file_doallocate (filedoalloc.c:101)
+==14935==    by 0x49F0CDF: _IO_doallocbuf (genops.c:347)
+==14935==    by 0x49EFF5F: _IO_file_overflow@@GLIBC_2.2.5 (fileops.c:744)
+==14935==    by 0x49EE6D4: _IO_new_file_xsputn (fileops.c:1243)
+==14935==    by 0x49EE6D4: _IO_file_xsputn@@GLIBC_2.2.5 (fileops.c:1196)
+==14935==    by 0x49DA00B: outstring_func (vfprintf-internal.c:239)
+==14935==    by 0x49DA00B: __vfprintf_internal (vfprintf-internal.c:1517)
+==14935==    by 0x49C379E: printf (printf.c:33)
+==14935==    by 0x4874A34: txt_write_in_stdout (txt.c:32)
+==14935==    by 0x48757EF: _log_write_in_level (log.c:166)
+==14935==    by 0x4875456: log_info (log.c:102)
+==14935==    by 0x10A8D1: fetch (ciclo_instruccion.c:22)
+==14935==    by 0x10A850: iniciar_ciclo_instruccion (ciclo_instruccion.c:6)
+==14935==  Block was alloc'd by thread #3
+==14935== 
+==14935== 
+==14935== Use --history-level=approx or =none to gain increased speed, at
+==14935== the cost of reduced accuracy of conflicting-access information
+==14935== For lists of detected and suppressed errors, rerun with: -s
+==14935== ERROR SUMMARY: 481 errors from 3 contexts (suppressed: 704 from 66)
