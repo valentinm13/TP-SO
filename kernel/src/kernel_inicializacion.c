@@ -58,6 +58,7 @@ args_proceso_inicial* recibir_args_de_proceso_inicial(char* argv[]){
 void* esperar_enter_para_iniciar_proceso(void* args) {
     args_proceso_inicial* proceso_inicial = (args_proceso_inicial*) args;
     esperar_enter();
+    cerrar_servidores_de_escucha_cpu();
     syscall_INIT_PROC(proceso_inicial->filename, proceso_inicial->tamanio);
     free(proceso_inicial);
     return NULL;
@@ -72,4 +73,11 @@ args_proceso_inicial* iniciar_args_proceso_inicial(char* argv[]){
     proceso_inicial->filename = argv[1];
     proceso_inicial->tamanio = atoi(argv[2]);
     return proceso_inicial;
+}
+
+void cerrar_servidores_de_escucha_cpu(){
+    shutdown(fd_escucha_cpu_dispatch, SHUT_RD);
+    shutdown(fd_escucha_cpu_interrupt, SHUT_RD);
+    liberar_conexion(fd_escucha_cpu_dispatch);
+    liberar_conexion(fd_escucha_cpu_interrupt);
 }

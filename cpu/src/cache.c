@@ -171,20 +171,27 @@ t_entrada_cache* get_reemplazo_by_clock_M() {
     return list_get(_entradas_cache, puntero_inicial);
 }
 
-void limpiar_entrada(t_entrada_cache* entrada){
-    if(entrada->modificado)
+void limpiar_entrada(t_entrada_cache* entrada) {
+    if (entrada == NULL) return;
+
+    if (entrada->modificado && entrada->contenido != NULL)
         actualizar_pagina(entrada->nro_pagina, entrada->contenido);
 
-    free(entrada->contenido);
+    if (entrada->contenido != NULL) {
+        free(entrada->contenido);
+        entrada->contenido = NULL;
+    }
+
     free(entrada);
 }
 
+
 void limpiar_cache(){
-    if(cache_habilitada()){
-        void destroy_cache_entry(void* ptr){
-            t_entrada_cache* entrada = (t_entrada_cache*)ptr;
+    if (cache_habilitada() && _entradas_cache != NULL) {
+        for (int i = 0; i < list_size(_entradas_cache); i++) {
+            t_entrada_cache* entrada = list_get(_entradas_cache, i);
             limpiar_entrada(entrada);
         }
-        list_destroy_and_destroy_elements(_entradas_cache, destroy_cache_entry);
+        list_clean(_entradas_cache); // no libera, solo vacía
     }
 }

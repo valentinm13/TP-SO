@@ -21,7 +21,7 @@ typedef struct {
 
 int iniciar_servidor(char *puerto, t_log* log, char* nombre_servidor) ;
 int esperar_cliente(int socket_servidor, t_log* log);
-void iniciar_servidor_en_hilo(char* puerto, t_log* log, char* nombre_servidor, cliente_handler_fn handler, bool join);
+int iniciar_servidor_en_hilo(char* puerto, t_log* log, char* nombre_servidor, cliente_handler_fn handler, bool join);
 void* aceptar_conexiones_multihilo(void* argumentos);
 
 args_servidor_t* crear_args_servidor(t_log* log,int fd_escucha,cliente_handler_fn handler);

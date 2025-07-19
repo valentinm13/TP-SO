@@ -17,6 +17,9 @@ char* path_config;
 
 uint32_t PID_GLOBAL;
 
+int fd_escucha_cpu_dispatch;
+int fd_escucha_cpu_interrupt;
+
 /************** PARAMETROS DE CONFIG *****************/
 char* IP_MEMORIA;
 char* PUERTO_MEMORIA;

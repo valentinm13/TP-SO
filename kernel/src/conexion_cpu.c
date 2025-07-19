@@ -2,8 +2,8 @@
 
 
 void iniciar_conexion_cpu(){
-    iniciar_servidor_en_hilo(PUERTO_ESCUCHA_DISPATCH, kernel_log, "CPU_DISPATCH", manejar_cliente_cpu_dispatch,false);
-    iniciar_servidor_en_hilo(PUERTO_ESCUCHA_INTERRUPT, kernel_log, "CPU_INTERRUPT", manejar_cliente_cpu_interrupt,false);
+    fd_escucha_cpu_dispatch = iniciar_servidor_en_hilo(PUERTO_ESCUCHA_DISPATCH, kernel_log, "CPU_DISPATCH", manejar_cliente_cpu_dispatch,false);
+    fd_escucha_cpu_interrupt = iniciar_servidor_en_hilo(PUERTO_ESCUCHA_INTERRUPT, kernel_log, "CPU_INTERRUPT", manejar_cliente_cpu_interrupt,false);
 }
 
 void* manejar_cliente_cpu_dispatch(void* arg) {

@@ -43,16 +43,13 @@ int iniciar_servidor(char *puerto, t_log* log, char* nombre_servidor) {
 
 int esperar_cliente(int socket_servidor, t_log* log) {
     int socket_cliente = accept(socket_servidor, NULL, NULL);
-    if (socket_cliente == -1) {
-        log_error(log, "Error en accept");
-        return -1;
+    if (socket_cliente > 0) {
+        log_debug(log, "¡Se conectó un cliente! fd:%d", socket_cliente);
     }
-
-    log_debug(log, "¡Se conectó un cliente! fd:%d", socket_cliente);
     return socket_cliente;
 }
 
-void iniciar_servidor_en_hilo(char* puerto, t_log* log, char* nombre_servidor, cliente_handler_fn handler, bool join){ // en hilo detach
+int iniciar_servidor_en_hilo(char* puerto, t_log* log, char* nombre_servidor, cliente_handler_fn handler, bool join){ // en hilo detach
     int fd_escucha = iniciar_servidor(puerto, log, nombre_servidor);
 
     args_servidor_t * args = crear_args_servidor(log,fd_escucha,handler);
@@ -68,6 +65,7 @@ void iniciar_servidor_en_hilo(char* puerto, t_log* log, char* nombre_servidor, c
     else {
         pthread_detach(hilo);
     }
+    return fd_escucha;
 }
 
 void* aceptar_conexiones_multihilo(void* argumentos) {
@@ -84,10 +82,14 @@ void* aceptar_conexiones_multihilo(void* argumentos) {
             continue;
         }
 
-        *fd_cliente = esperar_cliente(fd_escucha, log);
+        
+        *fd_cliente = esperar_cliente(fd_escucha,log);
+
         if (*fd_cliente == -1) {
             free(fd_cliente);
-            continue;
+            // El socket de escucha fue cerrado o hubo error, salgo del loop para terminar el hilo
+            log_debug(log, "Socket de escucha cerrado o error al aceptar cliente, terminando hilo de servidor.");
+            break;
         }
 
         pthread_t hilo_cliente;

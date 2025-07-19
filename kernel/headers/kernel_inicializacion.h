@@ -16,6 +16,7 @@ typedef struct {
 args_proceso_inicial* recibir_args_de_proceso_inicial(char* argv[]);
 void* esperar_enter_para_iniciar_proceso(void* args);
 args_proceso_inicial* iniciar_args_proceso_inicial(char* argv[]);
+void cerrar_servidores_de_escucha_cpu();
 
 
 

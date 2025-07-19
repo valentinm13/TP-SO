@@ -75,7 +75,7 @@ t_entrada_tlb* tlb_get(uint32_t nro_pag){
 
 void limpiar_tlb(){
     if(tlb_habilitada()){
-        list_destroy_and_destroy_elements(tlb, free);
+        list_clean_and_destroy_elements(tlb, free);
     }
 }
 

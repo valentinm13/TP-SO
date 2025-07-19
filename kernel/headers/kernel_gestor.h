@@ -20,6 +20,9 @@ extern t_config* kernel_config;
 extern t_config* kernel_config_base;
 extern char* path_config;
 
+extern int fd_escucha_cpu_dispatch;
+extern int fd_escucha_cpu_interrupt;
+
 extern char* IP_MEMORIA;
 extern char* PUERTO_MEMORIA;
 extern char* PUERTO_ESCUCHA_DISPATCH;
