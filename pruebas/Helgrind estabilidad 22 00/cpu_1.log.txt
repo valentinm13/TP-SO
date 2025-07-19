@@ -1,0 +1,1022 @@
+[INFO] 01:14:46:502 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 0
+[INFO] 01:14:46:736 CPU/(14770:14794): ## PID: 0 - Ejecutando: NOOP
+[INFO] 01:14:46:741 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 1
+[INFO] 01:14:46:856 CPU/(14770:14794): ## PID: 0 - Ejecutando: INIT_PROC - PLANI_CP_FIN_LARGO 1
+[INFO] 01:14:46:864 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 2
+[INFO] 01:14:46:974 CPU/(14770:14794): ## PID: 0 - Ejecutando: INIT_PROC - PLANI_CP_FIN_LARGO 1
+[INFO] 01:14:46:976 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 3
+[INFO] 01:14:47:084 CPU/(14770:14794): ## PID: 0 - Ejecutando: INIT_PROC - PLANI_CP_LARGO 1
+[INFO] 01:14:47:088 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 4
+[INFO] 01:14:47:191 CPU/(14770:14794): ## PID: 0 - Ejecutando: INIT_PROC - PLANI_CP_LARGO 1
+[INFO] 01:14:47:192 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 5
+[INFO] 01:14:47:301 CPU/(14770:14794): ## PID: 0 - Ejecutando: INIT_PROC - PLANI_CP_CORTO 1
+[INFO] 01:14:47:302 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 6
+[INFO] 01:14:47:408 CPU/(14770:14794): ## PID: 0 - Ejecutando: INIT_PROC - PLANI_LYM_IO 32
+[INFO] 01:14:47:410 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 7
+[INFO] 01:14:47:513 CPU/(14770:14794): ## PID: 0 - Ejecutando: INIT_PROC - PLANI_LYM_IO 64
+[INFO] 01:14:47:515 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 8
+[INFO] 01:14:47:626 CPU/(14770:14794): ## PID: 0 - Ejecutando: INIT_PROC - PLANI_LYM_IO 128
+[INFO] 01:14:47:627 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 9
+[INFO] 01:14:47:729 CPU/(14770:14794): ## PID: 0 - Ejecutando: INIT_PROC - PLANI_LYM_IO 32
+[INFO] 01:14:47:730 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 10
+[INFO] 01:14:47:832 CPU/(14770:14794): ## PID: 0 - Ejecutando: INIT_PROC - PLANI_LYM_CPU 256
+[INFO] 01:14:47:833 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 11
+[INFO] 01:14:47:937 CPU/(14770:14794): ## PID: 0 - Ejecutando: INIT_PROC - PLANI_LYM_IO 64
+[INFO] 01:14:47:941 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 12
+[INFO] 01:14:48:045 CPU/(14770:14794): ## PID: 0 - Ejecutando: INIT_PROC - PLANI_LYM_IO 32
+[INFO] 01:14:48:046 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 13
+[INFO] 01:14:48:149 CPU/(14770:14794): ## PID: 0 - Ejecutando: INIT_PROC - PLANI_LYM_IO 32
+[INFO] 01:14:48:150 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 14
+[INFO] 01:14:48:257 CPU/(14770:14794): ## PID: 0 - Ejecutando: INIT_PROC - MEMORIA_BASE 256
+[INFO] 01:14:48:258 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 15
+[INFO] 01:14:48:360 CPU/(14770:14794): ## PID: 0 - Ejecutando: INIT_PROC - MEMORIA_BASE 256
+[INFO] 01:14:48:361 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 16
+[INFO] 01:14:48:463 CPU/(14770:14794): ## PID: 0 - Ejecutando: INIT_PROC - MEMORIA_IO 90
+[INFO] 01:14:48:465 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 17
+[INFO] 01:14:48:569 CPU/(14770:14794): ## PID: 0 - Ejecutando: IO - DISCO 100
+[INFO] 01:14:48:588 CPU/(14770:14794): ## PID: 11 - FETCH - Program Counter: 0
+[INFO] 01:14:48:691 CPU/(14770:14794): ## PID: 11 - Ejecutando: NOOP
+[INFO] 01:14:48:692 CPU/(14770:14794): ## PID: 11 - FETCH - Program Counter: 1
+[INFO] 01:14:48:795 CPU/(14770:14794): ## PID: 11 - Ejecutando: IO - DISCO 10000
+[INFO] 01:14:48:814 CPU/(14770:14794): ## PID: 15 - FETCH - Program Counter: 0
+[INFO] 01:14:48:916 CPU/(14770:14794): ## PID: 15 - Ejecutando: NOOP
+[INFO] 01:14:48:917 CPU/(14770:14794): ## PID: 15 - FETCH - Program Counter: 1
+[INFO] 01:14:49:023 CPU/(14770:14794): ## PID: 15 - Ejecutando: WRITE - 0 PRUEVA_DE_MEMORIA
+[INFO] 01:14:49:028 CPU/(14770:14794): PID: 15 - Cache Miss - Pagina: 0
+[INFO] 01:14:49:033 CPU/(14770:14794): PID: 15 - TLB MISS - Pagina: 0
+[INFO] 01:14:49:375 CPU/(14770:14794): PID: 15 - OBTENER MARCO - Pagina: 0 - Marco: 33
+[INFO] 01:14:49:492 CPU/(14770:14794): PID: 15 - Cache Add - Pagina: 0
+[INFO] 01:14:49:500 CPU/(14770:14794): PID: 15 - Acción: ESCRIBIR cache: pagina 0 desplazamiento 0 - Valor: PRUEVA_DE_MEMORIA
+[INFO] 01:14:49:503 CPU/(14770:14794): ## PID: 15 - FETCH - Program Counter: 2
+[INFO] 01:14:49:607 CPU/(14770:14794): ## PID: 15 - Ejecutando: WRITE - 32 TODOS
+[INFO] 01:14:49:611 CPU/(14770:14794): PID: 15 - Cache Miss - Pagina: 1
+[INFO] 01:14:49:613 CPU/(14770:14794): PID: 15 - TLB MISS - Pagina: 1
+[INFO] 01:14:49:917 CPU/(14770:14794): PID: 15 - OBTENER MARCO - Pagina: 1 - Marco: 34
+[INFO] 01:14:50:023 CPU/(14770:14794): PID: 15 - Cache Add - Pagina: 1
+[INFO] 01:14:50:036 CPU/(14770:14794): PID: 15 - Acción: ESCRIBIR cache: pagina 1 desplazamiento 0 - Valor: TODOS
+[INFO] 01:14:50:037 CPU/(14770:14794): ## PID: 15 - FETCH - Program Counter: 3
+[INFO] 01:14:50:145 CPU/(14770:14794): ## PID: 15 - Ejecutando: WRITE - 64 QUEREMOS
+[INFO] 01:14:50:147 CPU/(14770:14794): PID: 15 - Cache Miss - Pagina: 2
+[INFO] 01:14:50:148 CPU/(14770:14794): PID: 15 - TLB MISS - Pagina: 2
+[INFO] 01:14:50:450 CPU/(14770:14794): PID: 15 - OBTENER MARCO - Pagina: 2 - Marco: 35
+[INFO] 01:14:50:556 CPU/(14770:14794): PID: 15 - Cache Replace - Pagina: 0 -> 2
+[INFO] 01:14:50:565 CPU/(14770:14794): PID: 15 - Cache Add - Pagina: 2
+[INFO] 01:14:50:568 CPU/(14770:14794): PID: 15 - TLB HIT - Pagina: 0
+[INFO] 01:14:50:570 CPU/(14770:14794): PID: 15 - Memory Update - Pagina: 0 - Frame: 33
+[INFO] 01:14:50:680 CPU/(14770:14794): PID: 15 - Acción: ESCRIBIR cache: pagina 2 desplazamiento 0 - Valor: QUEREMOS
+[INFO] 01:14:50:682 CPU/(14770:14794): ## PID: 15 - FETCH - Program Counter: 4
+[INFO] 01:14:50:785 CPU/(14770:14794): ## PID: 15 - Ejecutando: WRITE - 96 LA_SWITCH_2
+[INFO] 01:14:50:787 CPU/(14770:14794): PID: 15 - Cache Miss - Pagina: 3
+[INFO] 01:14:50:788 CPU/(14770:14794): PID: 15 - TLB MISS - Pagina: 3
+[INFO] 01:14:51:090 CPU/(14770:14794): PID: 15 - OBTENER MARCO - Pagina: 3 - Marco: 36
+[INFO] 01:14:51:193 CPU/(14770:14794): PID: 15 - Cache Replace - Pagina: 1 -> 3
+[INFO] 01:14:51:194 CPU/(14770:14794): PID: 15 - Cache Add - Pagina: 3
+[INFO] 01:14:51:195 CPU/(14770:14794): PID: 15 - TLB HIT - Pagina: 1
+[INFO] 01:14:51:196 CPU/(14770:14794): PID: 15 - Memory Update - Pagina: 1 - Frame: 34
+[INFO] 01:14:51:301 CPU/(14770:14794): PID: 15 - Acción: ESCRIBIR cache: pagina 3 desplazamiento 0 - Valor: LA_SWITCH_2
+[INFO] 01:14:51:302 CPU/(14770:14794): ## PID: 15 - FETCH - Program Counter: 5
+[INFO] 01:14:51:406 CPU/(14770:14794): ## PID: 15 - Ejecutando: WRITE - 128 CON_EL_JUEGO
+[INFO] 01:14:51:408 CPU/(14770:14794): PID: 15 - Cache Miss - Pagina: 4
+[INFO] 01:14:51:409 CPU/(14770:14794): PID: 15 - TLB MISS - Pagina: 4
+[INFO] 01:14:51:713 CPU/(14770:14794): PID: 15 - OBTENER MARCO - Pagina: 4 - Marco: 37
+[INFO] 01:14:51:719 CPU/(14770:14794): PID: 15 - TLB Replace - Pagina: 0 -> 4
+[INFO] 01:14:51:825 CPU/(14770:14794): PID: 15 - Cache Replace - Pagina: 2 -> 4
+[INFO] 01:14:51:825 CPU/(14770:14794): PID: 15 - Cache Add - Pagina: 4
+[INFO] 01:14:51:826 CPU/(14770:14794): PID: 15 - TLB HIT - Pagina: 2
+[INFO] 01:14:51:826 CPU/(14770:14794): PID: 15 - Memory Update - Pagina: 2 - Frame: 35
+[INFO] 01:14:51:928 CPU/(14770:14794): PID: 15 - Acción: ESCRIBIR cache: pagina 4 desplazamiento 0 - Valor: CON_EL_JUEGO
+[INFO] 01:14:51:930 CPU/(14770:14794): ## PID: 15 - FETCH - Program Counter: 6
+[INFO] 01:14:52:034 CPU/(14770:14794): ## PID: 15 - Ejecutando: WRITE - 160 MARIO_KART
+[INFO] 01:14:52:039 CPU/(14770:14794): PID: 15 - Cache Miss - Pagina: 5
+[INFO] 01:14:52:041 CPU/(14770:14794): PID: 15 - TLB MISS - Pagina: 5
+[INFO] 01:14:52:344 CPU/(14770:14794): PID: 15 - OBTENER MARCO - Pagina: 5 - Marco: 38
+[INFO] 01:14:52:345 CPU/(14770:14794): PID: 15 - TLB Replace - Pagina: 1 -> 5
+[INFO] 01:14:52:449 CPU/(14770:14794): PID: 15 - Cache Replace - Pagina: 3 -> 5
+[INFO] 01:14:52:450 CPU/(14770:14794): PID: 15 - Cache Add - Pagina: 5
+[INFO] 01:14:52:451 CPU/(14770:14794): PID: 15 - TLB HIT - Pagina: 3
+[INFO] 01:14:52:452 CPU/(14770:14794): PID: 15 - Memory Update - Pagina: 3 - Frame: 36
+[INFO] 01:14:52:559 CPU/(14770:14794): PID: 15 - Acción: ESCRIBIR cache: pagina 5 desplazamiento 0 - Valor: MARIO_KART
+[INFO] 01:14:52:560 CPU/(14770:14794): ## PID: 15 - FETCH - Program Counter: 7
+[INFO] 01:14:52:663 CPU/(14770:14794): ## PID: 15 - Ejecutando: WRITE - 192 Y_EL_JUEGO
+[INFO] 01:14:52:666 CPU/(14770:14794): PID: 15 - Cache Miss - Pagina: 6
+[INFO] 01:14:52:667 CPU/(14770:14794): PID: 15 - TLB MISS - Pagina: 6
+[INFO] 01:14:52:969 CPU/(14770:14794): PID: 15 - OBTENER MARCO - Pagina: 6 - Marco: 39
+[INFO] 01:14:52:969 CPU/(14770:14794): PID: 15 - TLB Replace - Pagina: 2 -> 6
+[INFO] 01:14:53:072 CPU/(14770:14794): PID: 15 - Cache Replace - Pagina: 4 -> 6
+[INFO] 01:14:53:073 CPU/(14770:14794): PID: 15 - Cache Add - Pagina: 6
+[INFO] 01:14:53:074 CPU/(14770:14794): PID: 15 - TLB HIT - Pagina: 4
+[INFO] 01:14:53:075 CPU/(14770:14794): PID: 15 - Memory Update - Pagina: 4 - Frame: 37
+[INFO] 01:14:53:179 CPU/(14770:14794): PID: 15 - Acción: ESCRIBIR cache: pagina 6 desplazamiento 0 - Valor: Y_EL_JUEGO
+[INFO] 01:14:53:180 CPU/(14770:14794): ## PID: 15 - FETCH - Program Counter: 8
+[INFO] 01:14:53:283 CPU/(14770:14794): ## PID: 15 - Ejecutando: WRITE - 224 POKEMON_LEGENDS
+[INFO] 01:14:53:284 CPU/(14770:14794): PID: 15 - Cache Miss - Pagina: 7
+[INFO] 01:14:53:284 CPU/(14770:14794): PID: 15 - TLB MISS - Pagina: 7
+[INFO] 01:14:53:585 CPU/(14770:14794): PID: 15 - OBTENER MARCO - Pagina: 7 - Marco: 40
+[INFO] 01:14:53:585 CPU/(14770:14794): PID: 15 - TLB Replace - Pagina: 3 -> 7
+[INFO] 01:14:53:688 CPU/(14770:14794): PID: 15 - Cache Replace - Pagina: 5 -> 7
+[INFO] 01:14:53:690 CPU/(14770:14794): PID: 15 - Cache Add - Pagina: 7
+[INFO] 01:14:53:691 CPU/(14770:14794): PID: 15 - TLB HIT - Pagina: 5
+[INFO] 01:14:53:691 CPU/(14770:14794): PID: 15 - Memory Update - Pagina: 5 - Frame: 38
+[INFO] 01:14:53:794 CPU/(14770:14794): PID: 15 - Acción: ESCRIBIR cache: pagina 7 desplazamiento 0 - Valor: POKEMON_LEGENDS
+[INFO] 01:14:53:796 CPU/(14770:14794): ## PID: 15 - FETCH - Program Counter: 9
+[INFO] 01:14:53:903 CPU/(14770:14794): ## PID: 15 - Ejecutando: NOOP
+[INFO] 01:14:53:904 CPU/(14770:14794): ## PID: 15 - FETCH - Program Counter: 10
+[INFO] 01:14:54:009 CPU/(14770:14794): ## PID: 15 - Ejecutando: NOOP
+[INFO] 01:14:54:011 CPU/(14770:14794): ## PID: 15 - FETCH - Program Counter: 11
+[INFO] 01:14:54:117 CPU/(14770:14794): ## PID: 15 - Ejecutando: READ - 128 12
+[INFO] 01:14:54:120 CPU/(14770:14794): PID: 15 - Cache Miss - Pagina: 4
+[INFO] 01:14:54:120 CPU/(14770:14794): PID: 15 - TLB HIT - Pagina: 4
+[INFO] 01:14:54:222 CPU/(14770:14794): PID: 15 - Cache Replace - Pagina: 6 -> 4
+[INFO] 01:14:54:223 CPU/(14770:14794): PID: 15 - Cache Add - Pagina: 4
+[INFO] 01:14:54:224 CPU/(14770:14794): PID: 15 - TLB HIT - Pagina: 6
+[INFO] 01:14:54:227 CPU/(14770:14794): PID: 15 - Memory Update - Pagina: 6 - Frame: 39
+[INFO] 01:14:54:333 CPU/(14770:14794): PID: 15 - Acción: LEER de cache: pagina 4 desplazamiento 0 - Valor: CON_EL_JUEGO
+[INFO] 01:14:54:336 CPU/(14770:14794): ## PID: 15 - FETCH - Program Counter: 12
+[INFO] 01:14:54:441 CPU/(14770:14794): ## PID: 15 - Ejecutando: WRITE - 4 B
+[INFO] 01:14:54:443 CPU/(14770:14794): PID: 15 - Cache Miss - Pagina: 0
+[INFO] 01:14:54:444 CPU/(14770:14794): PID: 15 - TLB MISS - Pagina: 0
+[INFO] 01:14:54:746 CPU/(14770:14794): PID: 15 - OBTENER MARCO - Pagina: 0 - Marco: 33
+[INFO] 01:14:54:747 CPU/(14770:14794): PID: 15 - TLB Replace - Pagina: 4 -> 0
+[INFO] 01:14:54:850 CPU/(14770:14794): PID: 15 - Cache Replace - Pagina: 7 -> 0
+[INFO] 01:14:54:852 CPU/(14770:14794): PID: 15 - Cache Add - Pagina: 0
+[INFO] 01:14:54:853 CPU/(14770:14794): PID: 15 - TLB HIT - Pagina: 7
+[INFO] 01:14:54:854 CPU/(14770:14794): PID: 15 - Memory Update - Pagina: 7 - Frame: 40
+[INFO] 01:14:54:958 CPU/(14770:14794): PID: 15 - Acción: ESCRIBIR cache: pagina 0 desplazamiento 4 - Valor: B
+[INFO] 01:14:54:959 CPU/(14770:14794): ## PID: 15 - FETCH - Program Counter: 13
+[INFO] 01:14:55:062 CPU/(14770:14794): ## PID: 15 - Ejecutando: NOOP
+[INFO] 01:14:55:063 CPU/(14770:14794): ## PID: 15 - FETCH - Program Counter: 14
+[INFO] 01:14:55:168 CPU/(14770:14794): ## PID: 15 - Ejecutando: WRITE - 35 A
+[INFO] 01:14:55:169 CPU/(14770:14794): PID: 15 - Cache Miss - Pagina: 1
+[INFO] 01:14:55:170 CPU/(14770:14794): PID: 15 - TLB MISS - Pagina: 1
+[INFO] 01:14:55:472 CPU/(14770:14794): PID: 15 - OBTENER MARCO - Pagina: 1 - Marco: 34
+[INFO] 01:14:55:473 CPU/(14770:14794): PID: 15 - TLB Replace - Pagina: 5 -> 1
+[INFO] 01:14:55:576 CPU/(14770:14794): PID: 15 - Cache Replace - Pagina: 4 -> 1
+[INFO] 01:14:55:576 CPU/(14770:14794): PID: 15 - Cache Add - Pagina: 1
+[INFO] 01:14:55:577 CPU/(14770:14794): PID: 15 - Acción: ESCRIBIR cache: pagina 1 desplazamiento 3 - Valor: A
+[INFO] 01:14:55:577 CPU/(14770:14794): ## PID: 15 - FETCH - Program Counter: 15
+[INFO] 01:14:55:680 CPU/(14770:14794): ## PID: 15 - Ejecutando: WRITE - 32 TOD@S
+[INFO] 01:14:55:681 CPU/(14770:14794): PID: 15 - Cache Hit - Pagina: 1
+[INFO] 01:14:55:682 CPU/(14770:14794): PID: 15 - Acción: ESCRIBIR cache: pagina 1 desplazamiento 0 - Valor: TOD@S
+[INFO] 01:14:55:683 CPU/(14770:14794): ## PID: 15 - FETCH - Program Counter: 16
+[INFO] 01:14:55:786 CPU/(14770:14794): ## PID: 15 - Ejecutando: READ - 224 7
+[INFO] 01:14:55:788 CPU/(14770:14794): PID: 15 - Cache Miss - Pagina: 7
+[INFO] 01:14:55:789 CPU/(14770:14794): PID: 15 - TLB HIT - Pagina: 7
+[INFO] 01:14:55:892 CPU/(14770:14794): PID: 15 - Cache Replace - Pagina: 0 -> 7
+[INFO] 01:14:55:893 CPU/(14770:14794): PID: 15 - Cache Add - Pagina: 7
+[INFO] 01:14:55:894 CPU/(14770:14794): PID: 15 - TLB HIT - Pagina: 0
+[INFO] 01:14:55:895 CPU/(14770:14794): PID: 15 - Memory Update - Pagina: 0 - Frame: 33
+[INFO] 01:14:55:997 CPU/(14770:14794): PID: 15 - Acción: LEER de cache: pagina 7 desplazamiento 0 - Valor: POKEMON
+[INFO] 01:14:55:999 CPU/(14770:14794): ## PID: 15 - FETCH - Program Counter: 17
+[INFO] 01:14:56:102 CPU/(14770:14794): ## PID: 15 - Ejecutando: READ - 106 1
+[INFO] 01:14:56:104 CPU/(14770:14794): PID: 15 - Cache Miss - Pagina: 3
+[INFO] 01:14:56:105 CPU/(14770:14794): PID: 15 - TLB MISS - Pagina: 3
+[INFO] 01:14:56:406 CPU/(14770:14794): PID: 15 - OBTENER MARCO - Pagina: 3 - Marco: 36
+[INFO] 01:14:56:407 CPU/(14770:14794): PID: 15 - TLB Replace - Pagina: 6 -> 3
+[INFO] 01:14:56:511 CPU/(14770:14794): PID: 15 - Cache Replace - Pagina: 1 -> 3
+[INFO] 01:14:56:515 CPU/(14770:14794): PID: 15 - Cache Add - Pagina: 3
+[INFO] 01:14:56:516 CPU/(14770:14794): PID: 15 - TLB HIT - Pagina: 1
+[INFO] 01:14:56:518 CPU/(14770:14794): PID: 15 - Memory Update - Pagina: 1 - Frame: 34
+[INFO] 01:14:56:620 CPU/(14770:14794): PID: 15 - Acción: LEER de cache: pagina 3 desplazamiento 10 - Valor: 2
+[INFO] 01:14:56:621 CPU/(14770:14794): ## PID: 15 - FETCH - Program Counter: 18
+[INFO] 01:14:56:724 CPU/(14770:14794): ## PID: 15 - Ejecutando: NOOP
+[INFO] 01:14:56:726 CPU/(14770:14794): ## PID: 15 - FETCH - Program Counter: 19
+[INFO] 01:14:56:829 CPU/(14770:14794): ## PID: 15 - Ejecutando: NOOP
+[INFO] 01:14:56:830 CPU/(14770:14794): ## PID: 15 - FETCH - Program Counter: 20
+[INFO] 01:14:56:932 CPU/(14770:14794): ## PID: 15 - Ejecutando: READ - 96 11
+[INFO] 01:14:56:934 CPU/(14770:14794): PID: 15 - Cache Hit - Pagina: 3
+[INFO] 01:14:56:935 CPU/(14770:14794): PID: 15 - Acción: LEER de cache: pagina 3 desplazamiento 0 - Valor: LA_SWITCH_2
+[INFO] 01:14:56:936 CPU/(14770:14794): ## PID: 15 - FETCH - Program Counter: 21
+[INFO] 01:14:57:039 CPU/(14770:14794): ## PID: 15 - Ejecutando: READ - 224 15
+[INFO] 01:14:57:041 CPU/(14770:14794): PID: 15 - Cache Hit - Pagina: 7
+[INFO] 01:14:57:042 CPU/(14770:14794): PID: 15 - Acción: LEER de cache: pagina 7 desplazamiento 0 - Valor: POKEMON_LEGENDS
+[INFO] 01:14:57:045 CPU/(14770:14794): ## PID: 15 - FETCH - Program Counter: 22
+[INFO] 01:14:57:148 CPU/(14770:14794): ## PID: 15 - Ejecutando: READ - 0 17
+[INFO] 01:14:57:150 CPU/(14770:14794): PID: 15 - Cache Miss - Pagina: 0
+[INFO] 01:14:57:152 CPU/(14770:14794): PID: 15 - TLB HIT - Pagina: 0
+[INFO] 01:14:57:255 CPU/(14770:14794): PID: 15 - Cache Replace - Pagina: 3 -> 0
+[INFO] 01:14:57:256 CPU/(14770:14794): PID: 15 - Cache Add - Pagina: 0
+[INFO] 01:14:57:257 CPU/(14770:14794): PID: 15 - Acción: LEER de cache: pagina 0 desplazamiento 0 - Valor: PRUEBA_DE_MEMORIA
+[INFO] 01:14:57:258 CPU/(14770:14794): ## PID: 15 - FETCH - Program Counter: 23
+[INFO] 01:14:57:362 CPU/(14770:14794): ## PID: 15 - Ejecutando: NOOP
+[INFO] 01:14:57:363 CPU/(14770:14794): ## PID: 15 - FETCH - Program Counter: 24
+[INFO] 01:14:57:468 CPU/(14770:14794): ## PID: 15 - Ejecutando: IO - DISCO 999999
+[INFO] 01:15:03:723 CPU/(14770:14794): ## PID: 6 - FETCH - Program Counter: 2
+[INFO] 01:15:03:829 CPU/(14770:14794): ## PID: 6 - Ejecutando: NOOP
+[INFO] 01:15:03:830 CPU/(14770:14794): ## PID: 6 - FETCH - Program Counter: 3
+[INFO] 01:15:03:933 CPU/(14770:14794): ## PID: 6 - Ejecutando: NOOP
+[INFO] 01:15:03:935 CPU/(14770:14794): ## PID: 6 - FETCH - Program Counter: 4
+[INFO] 01:15:04:037 CPU/(14770:14794): ## PID: 6 - Ejecutando: NOOP
+[INFO] 01:15:04:038 CPU/(14770:14794): ## PID: 6 - FETCH - Program Counter: 5
+[INFO] 01:15:04:139 CPU/(14770:14794): ## PID: 6 - Ejecutando: NOOP
+[INFO] 01:15:04:141 CPU/(14770:14794): ## PID: 6 - FETCH - Program Counter: 6
+[INFO] 01:15:04:244 CPU/(14770:14794): ## PID: 6 - Ejecutando: NOOP
+[INFO] 01:15:04:245 CPU/(14770:14794): ## PID: 6 - FETCH - Program Counter: 7
+[INFO] 01:15:04:349 CPU/(14770:14794): ## PID: 6 - Ejecutando: EXIT
+[INFO] 01:15:06:271 CPU/(14770:14794): ## PID: 5 - FETCH - Program Counter: 3
+[INFO] 01:15:06:374 CPU/(14770:14794): ## PID: 5 - Ejecutando: GOTO - 0
+[INFO] 01:15:06:375 CPU/(14770:14794): ## PID: 5 - FETCH - Program Counter: 0
+[INFO] 01:15:06:478 CPU/(14770:14794): ## PID: 5 - Ejecutando: NOOP
+[INFO] 01:15:06:480 CPU/(14770:14794): ## PID: 5 - FETCH - Program Counter: 1
+[INFO] 01:15:06:583 CPU/(14770:14794): ## PID: 5 - Ejecutando: NOOP
+[INFO] 01:15:06:584 CPU/(14770:14794): ## PID: 5 - FETCH - Program Counter: 2
+[INFO] 01:15:06:687 CPU/(14770:14794): ## PID: 5 - Ejecutando: IO - DISCO 3000
+[INFO] 01:15:13:899 CPU/(14770:14794): ## PID: 7 - FETCH - Program Counter: 2
+[INFO] 01:15:14:001 CPU/(14770:14794): ## PID: 7 - Ejecutando: NOOP
+[INFO] 01:15:14:003 CPU/(14770:14794): ## PID: 7 - FETCH - Program Counter: 3
+[INFO] 01:15:14:107 CPU/(14770:14794): ## PID: 7 - Ejecutando: NOOP
+[INFO] 01:15:14:108 CPU/(14770:14794): ## PID: 7 - FETCH - Program Counter: 4
+[INFO] 01:15:14:211 CPU/(14770:14794): ## PID: 7 - Ejecutando: NOOP
+[INFO] 01:15:14:212 CPU/(14770:14794): ## PID: 7 - FETCH - Program Counter: 5
+[INFO] 01:15:14:316 CPU/(14770:14794): ## PID: 7 - Ejecutando: NOOP
+[INFO] 01:15:14:317 CPU/(14770:14794): ## PID: 7 - FETCH - Program Counter: 6
+[INFO] 01:15:14:431 CPU/(14770:14794): ## PID: 7 - Ejecutando: NOOP
+[INFO] 01:15:14:432 CPU/(14770:14794): ## PID: 7 - FETCH - Program Counter: 7
+[INFO] 01:15:14:534 CPU/(14770:14794): ## PID: 7 - Ejecutando: EXIT
+[INFO] 01:15:14:559 CPU/(14770:14794): ## PID: 20 - FETCH - Program Counter: 0
+[INFO] 01:15:14:663 CPU/(14770:14794): ## PID: 20 - Ejecutando: NOOP
+[INFO] 01:15:14:663 CPU/(14770:14794): ## PID: 20 - FETCH - Program Counter: 1
+[INFO] 01:15:14:766 CPU/(14770:14794): ## PID: 20 - Ejecutando: NOOP
+[INFO] 01:15:14:766 CPU/(14770:14794): ## PID: 20 - FETCH - Program Counter: 2
+[INFO] 01:15:14:871 CPU/(14770:14794): ## PID: 20 - Ejecutando: NOOP
+[INFO] 01:15:14:871 CPU/(14770:14794): ## PID: 20 - FETCH - Program Counter: 3
+[INFO] 01:15:14:973 CPU/(14770:14794): ## PID: 20 - Ejecutando: NOOP
+[INFO] 01:15:14:974 CPU/(14770:14794): ## PID: 20 - FETCH - Program Counter: 4
+[INFO] 01:15:15:076 CPU/(14770:14794): ## PID: 20 - Ejecutando: NOOP
+[INFO] 01:15:15:077 CPU/(14770:14794): ## PID: 20 - FETCH - Program Counter: 5
+[INFO] 01:15:15:182 CPU/(14770:14794): ## PID: 20 - Ejecutando: IO - DISCO 3000
+[INFO] 01:15:15:197 CPU/(14770:14794): ## PID: 29 - FETCH - Program Counter: 0
+[INFO] 01:15:15:300 CPU/(14770:14794): ## PID: 29 - Ejecutando: NOOP
+[INFO] 01:15:15:301 CPU/(14770:14794): ## PID: 29 - FETCH - Program Counter: 1
+[INFO] 01:15:15:404 CPU/(14770:14794): ## PID: 29 - Ejecutando: IO - DISCO 10000
+[INFO] 01:15:15:424 CPU/(14770:14794): ## PID: 32 - FETCH - Program Counter: 0
+[INFO] 01:15:15:528 CPU/(14770:14794): ## PID: 32 - Ejecutando: NOOP
+[INFO] 01:15:15:529 CPU/(14770:14794): ## PID: 32 - FETCH - Program Counter: 1
+[INFO] 01:15:15:633 CPU/(14770:14794): ## PID: 32 - Ejecutando: WRITE - 0 SUSPE1
+[INFO] 01:15:15:635 CPU/(14770:14794): PID: 32 - Cache Miss - Pagina: 0
+[INFO] 01:15:15:636 CPU/(14770:14794): PID: 32 - TLB MISS - Pagina: 0
+[INFO] 01:15:15:938 CPU/(14770:14794): PID: 32 - OBTENER MARCO - Pagina: 0 - Marco: 43
+[INFO] 01:15:16:042 CPU/(14770:14794): PID: 32 - Cache Add - Pagina: 0
+[INFO] 01:15:16:043 CPU/(14770:14794): PID: 32 - Acción: ESCRIBIR cache: pagina 0 desplazamiento 0 - Valor: SUSPE1
+[INFO] 01:15:16:043 CPU/(14770:14794): ## PID: 32 - FETCH - Program Counter: 2
+[INFO] 01:15:16:147 CPU/(14770:14794): ## PID: 32 - Ejecutando: WRITE - 32 SUSPE2
+[INFO] 01:15:16:149 CPU/(14770:14794): PID: 32 - Cache Miss - Pagina: 1
+[INFO] 01:15:16:150 CPU/(14770:14794): PID: 32 - TLB MISS - Pagina: 1
+[INFO] 01:15:16:452 CPU/(14770:14794): PID: 32 - OBTENER MARCO - Pagina: 1 - Marco: 44
+[INFO] 01:15:16:556 CPU/(14770:14794): PID: 32 - Cache Add - Pagina: 1
+[INFO] 01:15:16:557 CPU/(14770:14794): PID: 32 - Acción: ESCRIBIR cache: pagina 1 desplazamiento 0 - Valor: SUSPE2
+[INFO] 01:15:16:558 CPU/(14770:14794): ## PID: 32 - FETCH - Program Counter: 3
+[INFO] 01:15:16:661 CPU/(14770:14794): ## PID: 32 - Ejecutando: WRITE - 64 SUSPE3
+[INFO] 01:15:16:663 CPU/(14770:14794): PID: 32 - Cache Miss - Pagina: 2
+[INFO] 01:15:16:664 CPU/(14770:14794): PID: 32 - TLB MISS - Pagina: 2
+[INFO] 01:15:16:966 CPU/(14770:14794): PID: 32 - OBTENER MARCO - Pagina: 2 - Marco: 45
+[INFO] 01:15:17:070 CPU/(14770:14794): PID: 32 - Cache Replace - Pagina: 0 -> 2
+[INFO] 01:15:17:071 CPU/(14770:14794): PID: 32 - Cache Add - Pagina: 2
+[INFO] 01:15:17:072 CPU/(14770:14794): PID: 32 - TLB HIT - Pagina: 0
+[INFO] 01:15:17:073 CPU/(14770:14794): PID: 32 - Memory Update - Pagina: 0 - Frame: 43
+[INFO] 01:15:17:176 CPU/(14770:14794): PID: 32 - Acción: ESCRIBIR cache: pagina 2 desplazamiento 0 - Valor: SUSPE3
+[INFO] 01:15:17:177 CPU/(14770:14794): ## PID: 32 - FETCH - Program Counter: 4
+[INFO] 01:15:17:279 CPU/(14770:14794): ## PID: 32 - Ejecutando: IO - DISCO 20000
+[INFO] 01:15:17:280 CPU/(14770:14794): PID: 32 - TLB HIT - Pagina: 2
+[INFO] 01:15:17:280 CPU/(14770:14794): PID: 32 - Memory Update - Pagina: 2 - Frame: 45
+[INFO] 01:15:17:383 CPU/(14770:14794): PID: 32 - TLB HIT - Pagina: 1
+[INFO] 01:15:17:384 CPU/(14770:14794): PID: 32 - Memory Update - Pagina: 1 - Frame: 44
+[INFO] 01:15:18:836 CPU/(14770:14794): ## PID: 8 - FETCH - Program Counter: 2
+[INFO] 01:15:18:941 CPU/(14770:14794): ## PID: 8 - Ejecutando: NOOP
+[INFO] 01:15:18:943 CPU/(14770:14794): ## PID: 8 - FETCH - Program Counter: 3
+[INFO] 01:15:19:048 CPU/(14770:14794): ## PID: 8 - Ejecutando: NOOP
+[INFO] 01:15:19:051 CPU/(14770:14794): ## PID: 8 - FETCH - Program Counter: 4
+[INFO] 01:15:19:155 CPU/(14770:14794): ## PID: 8 - Ejecutando: NOOP
+[INFO] 01:15:19:157 CPU/(14770:14794): ## PID: 8 - FETCH - Program Counter: 5
+[INFO] 01:15:19:261 CPU/(14770:14794): ## PID: 8 - Ejecutando: NOOP
+[INFO] 01:15:19:262 CPU/(14770:14794): ## PID: 8 - FETCH - Program Counter: 6
+[INFO] 01:15:19:366 CPU/(14770:14794): ## PID: 8 - Ejecutando: NOOP
+[INFO] 01:15:19:367 CPU/(14770:14794): ## PID: 8 - FETCH - Program Counter: 7
+[INFO] 01:15:19:469 CPU/(14770:14794): ## PID: 8 - Ejecutando: EXIT
+[INFO] 01:15:21:412 CPU/(14770:14794): ## PID: 9 - FETCH - Program Counter: 2
+[INFO] 01:15:21:515 CPU/(14770:14794): ## PID: 9 - Ejecutando: NOOP
+[INFO] 01:15:21:519 CPU/(14770:14794): ## PID: 9 - FETCH - Program Counter: 3
+[INFO] 01:15:21:622 CPU/(14770:14794): ## PID: 9 - Ejecutando: NOOP
+[INFO] 01:15:21:623 CPU/(14770:14794): ## PID: 9 - FETCH - Program Counter: 4
+[INFO] 01:15:21:726 CPU/(14770:14794): ## PID: 9 - Ejecutando: NOOP
+[INFO] 01:15:21:728 CPU/(14770:14794): ## PID: 9 - FETCH - Program Counter: 5
+[INFO] 01:15:21:831 CPU/(14770:14794): ## PID: 9 - Ejecutando: NOOP
+[INFO] 01:15:21:832 CPU/(14770:14794): ## PID: 9 - FETCH - Program Counter: 6
+[INFO] 01:15:21:937 CPU/(14770:14794): ## PID: 9 - Ejecutando: NOOP
+[INFO] 01:15:21:938 CPU/(14770:14794): ## PID: 9 - FETCH - Program Counter: 7
+[INFO] 01:15:22:042 CPU/(14770:14794): ## PID: 9 - Ejecutando: EXIT
+[INFO] 01:15:23:940 CPU/(14770:14794): ## PID: 12 - FETCH - Program Counter: 2
+[INFO] 01:15:24:045 CPU/(14770:14794): ## PID: 12 - Ejecutando: NOOP
+[INFO] 01:15:24:047 CPU/(14770:14794): ## PID: 12 - FETCH - Program Counter: 3
+[INFO] 01:15:24:152 CPU/(14770:14794): ## PID: 12 - Ejecutando: NOOP
+[INFO] 01:15:24:153 CPU/(14770:14794): ## PID: 12 - FETCH - Program Counter: 4
+[INFO] 01:15:24:256 CPU/(14770:14794): ## PID: 12 - Ejecutando: NOOP
+[INFO] 01:15:24:258 CPU/(14770:14794): ## PID: 12 - FETCH - Program Counter: 5
+[INFO] 01:15:24:362 CPU/(14770:14794): ## PID: 12 - Ejecutando: NOOP
+[INFO] 01:15:24:364 CPU/(14770:14794): ## PID: 12 - FETCH - Program Counter: 6
+[INFO] 01:15:24:468 CPU/(14770:14794): ## PID: 12 - Ejecutando: NOOP
+[INFO] 01:15:24:469 CPU/(14770:14794): ## PID: 12 - FETCH - Program Counter: 7
+[INFO] 01:15:24:572 CPU/(14770:14794): ## PID: 12 - Ejecutando: EXIT
+[INFO] 01:15:26:479 CPU/(14770:14794): ## PID: 11 - FETCH - Program Counter: 2
+[INFO] 01:15:26:581 CPU/(14770:14794): ## PID: 11 - Ejecutando: NOOP
+[INFO] 01:15:26:583 CPU/(14770:14794): ## PID: 11 - FETCH - Program Counter: 3
+[INFO] 01:15:26:685 CPU/(14770:14794): ## PID: 11 - Ejecutando: NOOP
+[INFO] 01:15:26:687 CPU/(14770:14794): ## PID: 11 - FETCH - Program Counter: 4
+[INFO] 01:15:26:789 CPU/(14770:14794): ## PID: 11 - Ejecutando: NOOP
+[INFO] 01:15:26:790 CPU/(14770:14794): ## PID: 11 - FETCH - Program Counter: 5
+[INFO] 01:15:26:892 CPU/(14770:14794): ## PID: 11 - Ejecutando: NOOP
+[INFO] 01:15:26:894 CPU/(14770:14794): ## PID: 11 - FETCH - Program Counter: 6
+[INFO] 01:15:26:997 CPU/(14770:14794): ## PID: 11 - Ejecutando: NOOP
+[INFO] 01:15:26:998 CPU/(14770:14794): ## PID: 11 - FETCH - Program Counter: 7
+[INFO] 01:15:27:102 CPU/(14770:14794): ## PID: 11 - Ejecutando: EXIT
+[INFO] 01:15:32:081 CPU/(14770:14794): ## PID: 13 - FETCH - Program Counter: 2
+[INFO] 01:15:32:186 CPU/(14770:14794): ## PID: 13 - Ejecutando: NOOP
+[INFO] 01:15:32:187 CPU/(14770:14794): ## PID: 13 - FETCH - Program Counter: 3
+[INFO] 01:15:32:290 CPU/(14770:14794): ## PID: 13 - Ejecutando: NOOP
+[INFO] 01:15:32:294 CPU/(14770:14794): ## PID: 13 - FETCH - Program Counter: 4
+[INFO] 01:15:32:396 CPU/(14770:14794): ## PID: 13 - Ejecutando: NOOP
+[INFO] 01:15:32:398 CPU/(14770:14794): ## PID: 13 - FETCH - Program Counter: 5
+[INFO] 01:15:32:500 CPU/(14770:14794): ## PID: 13 - Ejecutando: NOOP
+[INFO] 01:15:32:501 CPU/(14770:14794): ## PID: 13 - FETCH - Program Counter: 6
+[INFO] 01:15:32:604 CPU/(14770:14794): ## PID: 13 - Ejecutando: NOOP
+[INFO] 01:15:32:604 CPU/(14770:14794): ## PID: 13 - FETCH - Program Counter: 7
+[INFO] 01:15:32:706 CPU/(14770:14794): ## PID: 13 - Ejecutando: EXIT
+[INFO] 01:15:43:247 CPU/(14770:14794): ## PID: 3 - FETCH - Program Counter: 6
+[INFO] 01:15:43:350 CPU/(14770:14794): ## PID: 3 - Ejecutando: GOTO - 0
+[INFO] 01:15:43:352 CPU/(14770:14794): ## PID: 3 - FETCH - Program Counter: 0
+[INFO] 01:15:43:455 CPU/(14770:14794): ## PID: 3 - Ejecutando: NOOP
+[INFO] 01:15:43:457 CPU/(14770:14794): ## PID: 3 - FETCH - Program Counter: 1
+[INFO] 01:15:43:560 CPU/(14770:14794): ## PID: 3 - Ejecutando: NOOP
+[INFO] 01:15:43:561 CPU/(14770:14794): ## PID: 3 - FETCH - Program Counter: 2
+[INFO] 01:15:43:664 CPU/(14770:14794): ## PID: 3 - Ejecutando: NOOP
+[INFO] 01:15:43:668 CPU/(14770:14794): ## PID: 3 - FETCH - Program Counter: 3
+[INFO] 01:15:43:770 CPU/(14770:14794): ## PID: 3 - Ejecutando: NOOP
+[INFO] 01:15:43:771 CPU/(14770:14794): ## PID: 3 - FETCH - Program Counter: 4
+[INFO] 01:15:43:874 CPU/(14770:14794): ## PID: 3 - Ejecutando: NOOP
+[INFO] 01:15:43:875 CPU/(14770:14794): ## PID: 3 - FETCH - Program Counter: 5
+[INFO] 01:15:43:978 CPU/(14770:14794): ## PID: 3 - Ejecutando: IO - DISCO 3000
+[INFO] 01:15:45:986 CPU/(14770:14794): ## PID: 16 - FETCH - Program Counter: 6
+[INFO] 01:15:46:089 CPU/(14770:14794): ## PID: 16 - Ejecutando: NOOP
+[INFO] 01:15:46:090 CPU/(14770:14794): ## PID: 16 - FETCH - Program Counter: 7
+[INFO] 01:15:46:199 CPU/(14770:14794): ## PID: 16 - Ejecutando: WRITE - 6 SUSPE4
+[INFO] 01:15:46:201 CPU/(14770:14794): PID: 16 - Cache Miss - Pagina: 0
+[INFO] 01:15:46:202 CPU/(14770:14794): PID: 16 - TLB MISS - Pagina: 0
+[INFO] 01:15:46:505 CPU/(14770:14794): PID: 16 - OBTENER MARCO - Pagina: 0 - Marco: 0
+[INFO] 01:15:46:608 CPU/(14770:14794): PID: 16 - Cache Add - Pagina: 0
+[INFO] 01:15:46:610 CPU/(14770:14794): PID: 16 - Acción: ESCRIBIR cache: pagina 0 desplazamiento 6 - Valor: SUSPE4
+[INFO] 01:15:46:611 CPU/(14770:14794): ## PID: 16 - FETCH - Program Counter: 8
+[INFO] 01:15:46:714 CPU/(14770:14794): ## PID: 16 - Ejecutando: WRITE - 38 SUSPE5
+[INFO] 01:15:46:716 CPU/(14770:14794): PID: 16 - Cache Miss - Pagina: 1
+[INFO] 01:15:46:718 CPU/(14770:14794): PID: 16 - TLB MISS - Pagina: 1
+[INFO] 01:15:47:020 CPU/(14770:14794): PID: 16 - OBTENER MARCO - Pagina: 1 - Marco: 2
+[INFO] 01:15:47:122 CPU/(14770:14794): PID: 16 - Cache Add - Pagina: 1
+[INFO] 01:15:47:124 CPU/(14770:14794): PID: 16 - Acción: ESCRIBIR cache: pagina 1 desplazamiento 6 - Valor: SUSPE5
+[INFO] 01:15:47:125 CPU/(14770:14794): ## PID: 16 - FETCH - Program Counter: 9
+[INFO] 01:15:47:231 CPU/(14770:14794): ## PID: 16 - Ejecutando: WRITE - 70 SUSPE6
+[INFO] 01:15:47:233 CPU/(14770:14794): PID: 16 - Cache Miss - Pagina: 2
+[INFO] 01:15:47:234 CPU/(14770:14794): PID: 16 - TLB MISS - Pagina: 2
+[INFO] 01:15:47:536 CPU/(14770:14794): PID: 16 - OBTENER MARCO - Pagina: 2 - Marco: 3
+[INFO] 01:15:47:640 CPU/(14770:14794): PID: 16 - Cache Replace - Pagina: 0 -> 2
+[INFO] 01:15:47:641 CPU/(14770:14794): PID: 16 - Cache Add - Pagina: 2
+[INFO] 01:15:47:642 CPU/(14770:14794): PID: 16 - TLB HIT - Pagina: 0
+[INFO] 01:15:47:644 CPU/(14770:14794): PID: 16 - Memory Update - Pagina: 0 - Frame: 0
+[INFO] 01:15:47:749 CPU/(14770:14794): PID: 16 - Acción: ESCRIBIR cache: pagina 2 desplazamiento 6 - Valor: SUSPE6
+[INFO] 01:15:47:751 CPU/(14770:14794): ## PID: 16 - FETCH - Program Counter: 10
+[INFO] 01:15:47:856 CPU/(14770:14794): ## PID: 16 - Ejecutando: IO - DISCO 20000
+[INFO] 01:15:47:858 CPU/(14770:14794): PID: 16 - TLB HIT - Pagina: 2
+[INFO] 01:15:47:859 CPU/(14770:14794): PID: 16 - Memory Update - Pagina: 2 - Frame: 3
+[INFO] 01:15:47:961 CPU/(14770:14794): PID: 16 - TLB HIT - Pagina: 1
+[INFO] 01:15:47:963 CPU/(14770:14794): PID: 16 - Memory Update - Pagina: 1 - Frame: 2
+[INFO] 01:15:51:366 CPU/(14770:14794): ## PID: 4 - FETCH - Program Counter: 6
+[INFO] 01:15:51:472 CPU/(14770:14794): ## PID: 4 - Ejecutando: GOTO - 0
+[INFO] 01:15:51:474 CPU/(14770:14794): ## PID: 4 - FETCH - Program Counter: 0
+[INFO] 01:15:51:577 CPU/(14770:14794): ## PID: 4 - Ejecutando: NOOP
+[INFO] 01:15:51:579 CPU/(14770:14794): ## PID: 4 - FETCH - Program Counter: 1
+[INFO] 01:15:51:682 CPU/(14770:14794): ## PID: 4 - Ejecutando: NOOP
+[INFO] 01:15:51:684 CPU/(14770:14794): ## PID: 4 - FETCH - Program Counter: 2
+[INFO] 01:15:51:786 CPU/(14770:14794): ## PID: 4 - Ejecutando: NOOP
+[INFO] 01:15:51:787 CPU/(14770:14794): ## PID: 4 - FETCH - Program Counter: 3
+[INFO] 01:15:51:890 CPU/(14770:14794): ## PID: 4 - Ejecutando: NOOP
+[INFO] 01:15:51:891 CPU/(14770:14794): ## PID: 4 - FETCH - Program Counter: 4
+[INFO] 01:15:51:994 CPU/(14770:14794): ## PID: 4 - Ejecutando: NOOP
+[INFO] 01:15:51:996 CPU/(14770:14794): ## PID: 4 - FETCH - Program Counter: 5
+[INFO] 01:15:52:100 CPU/(14770:14794): ## PID: 4 - Ejecutando: IO - DISCO 3000
+[INFO] 01:15:54:370 CPU/(14770:14794): ## PID: 34 - FETCH - Program Counter: 0
+[INFO] 01:15:54:476 CPU/(14770:14794): ## PID: 34 - Ejecutando: NOOP
+[INFO] 01:15:54:479 CPU/(14770:14794): ## PID: 34 - FETCH - Program Counter: 1
+[INFO] 01:15:54:586 CPU/(14770:14794): ## PID: 34 - Ejecutando: NOOP
+[INFO] 01:15:54:588 CPU/(14770:14794): ## PID: 34 - FETCH - Program Counter: 2
+[INFO] 01:15:54:693 CPU/(14770:14794): ## PID: 34 - Ejecutando: NOOP
+[INFO] 01:15:54:695 CPU/(14770:14794): ## PID: 34 - FETCH - Program Counter: 3
+[INFO] 01:15:54:800 CPU/(14770:14794): ## PID: 34 - Ejecutando: NOOP
+[INFO] 01:15:54:802 CPU/(14770:14794): ## PID: 34 - FETCH - Program Counter: 4
+[INFO] 01:15:54:908 CPU/(14770:14794): ## PID: 34 - Ejecutando: NOOP
+[INFO] 01:15:54:909 CPU/(14770:14794): ## PID: 34 - FETCH - Program Counter: 5
+[INFO] 01:15:55:014 CPU/(14770:14794): ## PID: 34 - Ejecutando: IO - DISCO 3000
+[INFO] 01:15:57:049 CPU/(14770:14794): ## PID: 35 - FETCH - Program Counter: 0
+[INFO] 01:15:57:168 CPU/(14770:14794): ## PID: 35 - Ejecutando: NOOP
+[INFO] 01:15:57:169 CPU/(14770:14794): ## PID: 35 - FETCH - Program Counter: 1
+[INFO] 01:15:57:277 CPU/(14770:14794): ## PID: 35 - Ejecutando: NOOP
+[INFO] 01:15:57:278 CPU/(14770:14794): ## PID: 35 - FETCH - Program Counter: 2
+[INFO] 01:15:57:386 CPU/(14770:14794): ## PID: 35 - Ejecutando: NOOP
+[INFO] 01:15:57:388 CPU/(14770:14794): ## PID: 35 - FETCH - Program Counter: 3
+[INFO] 01:15:57:493 CPU/(14770:14794): ## PID: 35 - Ejecutando: NOOP
+[INFO] 01:15:57:494 CPU/(14770:14794): ## PID: 35 - FETCH - Program Counter: 4
+[INFO] 01:15:57:601 CPU/(14770:14794): ## PID: 35 - Ejecutando: NOOP
+[INFO] 01:15:57:602 CPU/(14770:14794): ## PID: 35 - FETCH - Program Counter: 5
+[INFO] 01:15:57:704 CPU/(14770:14794): ## PID: 35 - Ejecutando: IO - DISCO 3000
+[INFO] 01:16:00:279 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 0
+[INFO] 01:16:00:381 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:00:381 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 1
+[INFO] 01:16:00:484 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:00:484 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 2
+[INFO] 01:16:00:587 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:00:589 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 3
+[INFO] 01:16:00:694 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:00:696 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 4
+[INFO] 01:16:00:799 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:00:802 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 5
+[INFO] 01:16:00:908 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:00:909 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 6
+[INFO] 01:16:01:013 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:01:014 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 7
+[INFO] 01:16:01:117 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:01:119 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 8
+[INFO] 01:16:01:221 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:01:222 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 9
+[INFO] 01:16:01:325 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:01:326 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 10
+[INFO] 01:16:01:429 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:01:430 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 11
+[INFO] 01:16:01:533 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:01:534 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 12
+[INFO] 01:16:01:636 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:01:638 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 13
+[INFO] 01:16:01:741 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:01:742 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 14
+[INFO] 01:16:01:845 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:01:846 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 15
+[INFO] 01:16:01:951 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:01:953 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 16
+[INFO] 01:16:02:056 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:02:057 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 17
+[INFO] 01:16:02:159 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:02:161 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 18
+[INFO] 01:16:02:263 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:02:265 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 19
+[INFO] 01:16:02:368 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:02:370 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 20
+[INFO] 01:16:02:472 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:02:474 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 21
+[INFO] 01:16:02:576 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:02:578 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 22
+[INFO] 01:16:02:680 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:02:682 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 23
+[INFO] 01:16:02:786 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:02:787 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 24
+[INFO] 01:16:02:890 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:02:892 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 25
+[INFO] 01:16:02:995 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:02:995 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 26
+[INFO] 01:16:03:097 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:03:098 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 27
+[INFO] 01:16:03:201 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:03:202 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 28
+[INFO] 01:16:03:307 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:03:307 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 29
+[INFO] 01:16:03:414 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:03:416 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 30
+[INFO] 01:16:03:520 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:03:521 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 31
+[INFO] 01:16:03:624 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:03:625 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 32
+[INFO] 01:16:03:729 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:03:730 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 33
+[INFO] 01:16:03:834 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:03:835 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 34
+[INFO] 01:16:03:938 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:03:940 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 35
+[INFO] 01:16:04:045 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:04:047 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 36
+[INFO] 01:16:04:149 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:04:150 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 37
+[INFO] 01:16:04:254 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:04:254 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 38
+[INFO] 01:16:04:356 CPU/(14770:14794): ## PID: 42 - Ejecutando: NOOP
+[INFO] 01:16:04:358 CPU/(14770:14794): ## PID: 42 - FETCH - Program Counter: 39
+[INFO] 01:16:04:461 CPU/(14770:14794): ## PID: 42 - Ejecutando: EXIT
+[INFO] 01:16:04:546 CPU/(14770:14794): ## PID: 17 - FETCH - Program Counter: 9
+[INFO] 01:16:04:650 CPU/(14770:14794): ## PID: 17 - Ejecutando: NOOP
+[INFO] 01:16:04:651 CPU/(14770:14794): ## PID: 17 - FETCH - Program Counter: 10
+[INFO] 01:16:04:754 CPU/(14770:14794): ## PID: 17 - Ejecutando: NOOP
+[INFO] 01:16:04:755 CPU/(14770:14794): ## PID: 17 - FETCH - Program Counter: 11
+[INFO] 01:16:04:857 CPU/(14770:14794): ## PID: 17 - Ejecutando: IO - DISCO 3000
+[INFO] 01:16:05:047 CPU/(14770:14794): ## PID: 18 - FETCH - Program Counter: 6
+[INFO] 01:16:05:151 CPU/(14770:14794): ## PID: 18 - Ejecutando: NOOP
+[INFO] 01:16:05:152 CPU/(14770:14794): ## PID: 18 - FETCH - Program Counter: 7
+[INFO] 01:16:05:256 CPU/(14770:14794): ## PID: 18 - Ejecutando: NOOP
+[INFO] 01:16:05:259 CPU/(14770:14794): ## PID: 18 - FETCH - Program Counter: 8
+[INFO] 01:16:05:363 CPU/(14770:14794): ## PID: 18 - Ejecutando: NOOP
+[INFO] 01:16:05:363 CPU/(14770:14794): ## PID: 18 - FETCH - Program Counter: 9
+[INFO] 01:16:05:468 CPU/(14770:14794): ## PID: 18 - Ejecutando: NOOP
+[INFO] 01:16:05:470 CPU/(14770:14794): ## PID: 18 - FETCH - Program Counter: 10
+[INFO] 01:16:05:573 CPU/(14770:14794): ## PID: 18 - Ejecutando: NOOP
+[INFO] 01:16:05:575 CPU/(14770:14794): ## PID: 18 - FETCH - Program Counter: 11
+[INFO] 01:16:05:683 CPU/(14770:14794): ## PID: 18 - Ejecutando: IO - DISCO 3000
+[INFO] 01:16:18:407 CPU/(14770:14794): ## PID: 21 - FETCH - Program Counter: 3
+[INFO] 01:16:18:530 CPU/(14770:14794): ## PID: 21 - Ejecutando: GOTO - 0
+[INFO] 01:16:18:531 CPU/(14770:14794): ## PID: 21 - FETCH - Program Counter: 0
+[INFO] 01:16:18:635 CPU/(14770:14794): ## PID: 21 - Ejecutando: NOOP
+[INFO] 01:16:18:636 CPU/(14770:14794): ## PID: 21 - FETCH - Program Counter: 1
+[INFO] 01:16:18:738 CPU/(14770:14794): ## PID: 21 - Ejecutando: NOOP
+[INFO] 01:16:18:740 CPU/(14770:14794): ## PID: 21 - FETCH - Program Counter: 2
+[INFO] 01:16:18:842 CPU/(14770:14794): ## PID: 21 - Ejecutando: IO - DISCO 3000
+[INFO] 01:16:30:973 CPU/(14770:14794): ## PID: 25 - FETCH - Program Counter: 2
+[INFO] 01:16:31:098 CPU/(14770:14794): ## PID: 25 - Ejecutando: NOOP
+[INFO] 01:16:31:099 CPU/(14770:14794): ## PID: 25 - FETCH - Program Counter: 3
+[INFO] 01:16:31:204 CPU/(14770:14794): ## PID: 25 - Ejecutando: NOOP
+[INFO] 01:16:31:205 CPU/(14770:14794): ## PID: 25 - FETCH - Program Counter: 4
+[INFO] 01:16:31:307 CPU/(14770:14794): ## PID: 25 - Ejecutando: NOOP
+[INFO] 01:16:31:309 CPU/(14770:14794): ## PID: 25 - FETCH - Program Counter: 5
+[INFO] 01:16:31:411 CPU/(14770:14794): ## PID: 25 - Ejecutando: NOOP
+[INFO] 01:16:31:411 CPU/(14770:14794): ## PID: 25 - FETCH - Program Counter: 6
+[INFO] 01:16:31:513 CPU/(14770:14794): ## PID: 25 - Ejecutando: NOOP
+[INFO] 01:16:31:513 CPU/(14770:14794): ## PID: 25 - FETCH - Program Counter: 7
+[INFO] 01:16:31:615 CPU/(14770:14794): ## PID: 25 - Ejecutando: EXIT
+[INFO] 01:16:43:551 CPU/(14770:14794): ## PID: 27 - FETCH - Program Counter: 2
+[INFO] 01:16:43:656 CPU/(14770:14794): ## PID: 27 - Ejecutando: NOOP
+[INFO] 01:16:43:658 CPU/(14770:14794): ## PID: 27 - FETCH - Program Counter: 3
+[INFO] 01:16:43:762 CPU/(14770:14794): ## PID: 27 - Ejecutando: NOOP
+[INFO] 01:16:43:763 CPU/(14770:14794): ## PID: 27 - FETCH - Program Counter: 4
+[INFO] 01:16:43:866 CPU/(14770:14794): ## PID: 27 - Ejecutando: NOOP
+[INFO] 01:16:43:868 CPU/(14770:14794): ## PID: 27 - FETCH - Program Counter: 5
+[INFO] 01:16:43:970 CPU/(14770:14794): ## PID: 27 - Ejecutando: NOOP
+[INFO] 01:16:43:972 CPU/(14770:14794): ## PID: 27 - FETCH - Program Counter: 6
+[INFO] 01:16:44:074 CPU/(14770:14794): ## PID: 27 - Ejecutando: NOOP
+[INFO] 01:16:44:075 CPU/(14770:14794): ## PID: 27 - FETCH - Program Counter: 7
+[INFO] 01:16:44:177 CPU/(14770:14794): ## PID: 27 - Ejecutando: EXIT
+[INFO] 01:16:56:108 CPU/(14770:14794): ## PID: 29 - FETCH - Program Counter: 2
+[INFO] 01:16:56:223 CPU/(14770:14794): ## PID: 29 - Ejecutando: NOOP
+[INFO] 01:16:56:224 CPU/(14770:14794): ## PID: 29 - FETCH - Program Counter: 3
+[INFO] 01:16:56:327 CPU/(14770:14794): ## PID: 29 - Ejecutando: NOOP
+[INFO] 01:16:56:328 CPU/(14770:14794): ## PID: 29 - FETCH - Program Counter: 4
+[INFO] 01:16:56:431 CPU/(14770:14794): ## PID: 29 - Ejecutando: NOOP
+[INFO] 01:16:56:433 CPU/(14770:14794): ## PID: 29 - FETCH - Program Counter: 5
+[INFO] 01:16:56:535 CPU/(14770:14794): ## PID: 29 - Ejecutando: NOOP
+[INFO] 01:16:56:537 CPU/(14770:14794): ## PID: 29 - FETCH - Program Counter: 6
+[INFO] 01:16:56:639 CPU/(14770:14794): ## PID: 29 - Ejecutando: NOOP
+[INFO] 01:16:56:640 CPU/(14770:14794): ## PID: 29 - FETCH - Program Counter: 7
+[INFO] 01:16:56:743 CPU/(14770:14794): ## PID: 29 - Ejecutando: EXIT
+[INFO] 01:17:08:829 CPU/(14770:14794): ## PID: 32 - FETCH - Program Counter: 6
+[INFO] 01:17:08:932 CPU/(14770:14794): ## PID: 32 - Ejecutando: NOOP
+[INFO] 01:17:08:933 CPU/(14770:14794): ## PID: 32 - FETCH - Program Counter: 7
+[INFO] 01:17:09:037 CPU/(14770:14794): ## PID: 32 - Ejecutando: WRITE - 6 SUSPE4
+[INFO] 01:17:09:039 CPU/(14770:14794): PID: 32 - Cache Miss - Pagina: 0
+[INFO] 01:17:09:040 CPU/(14770:14794): PID: 32 - TLB MISS - Pagina: 0
+[INFO] 01:17:09:342 CPU/(14770:14794): PID: 32 - OBTENER MARCO - Pagina: 0 - Marco: 0
+[INFO] 01:17:09:445 CPU/(14770:14794): PID: 32 - Cache Add - Pagina: 0
+[INFO] 01:17:09:446 CPU/(14770:14794): PID: 32 - Acción: ESCRIBIR cache: pagina 0 desplazamiento 6 - Valor: SUSPE4
+[INFO] 01:17:09:448 CPU/(14770:14794): ## PID: 32 - FETCH - Program Counter: 8
+[INFO] 01:17:09:550 CPU/(14770:14794): ## PID: 32 - Ejecutando: WRITE - 38 SUSPE5
+[INFO] 01:17:09:552 CPU/(14770:14794): PID: 32 - Cache Miss - Pagina: 1
+[INFO] 01:17:09:554 CPU/(14770:14794): PID: 32 - TLB MISS - Pagina: 1
+[INFO] 01:17:09:855 CPU/(14770:14794): PID: 32 - OBTENER MARCO - Pagina: 1 - Marco: 1
+[INFO] 01:17:09:957 CPU/(14770:14794): PID: 32 - Cache Add - Pagina: 1
+[INFO] 01:17:09:958 CPU/(14770:14794): PID: 32 - Acción: ESCRIBIR cache: pagina 1 desplazamiento 6 - Valor: SUSPE5
+[INFO] 01:17:09:960 CPU/(14770:14794): ## PID: 32 - FETCH - Program Counter: 9
+[INFO] 01:17:10:063 CPU/(14770:14794): ## PID: 32 - Ejecutando: WRITE - 70 SUSPE6
+[INFO] 01:17:10:065 CPU/(14770:14794): PID: 32 - Cache Miss - Pagina: 2
+[INFO] 01:17:10:066 CPU/(14770:14794): PID: 32 - TLB MISS - Pagina: 2
+[INFO] 01:17:10:368 CPU/(14770:14794): PID: 32 - OBTENER MARCO - Pagina: 2 - Marco: 2
+[INFO] 01:17:10:471 CPU/(14770:14794): PID: 32 - Cache Replace - Pagina: 0 -> 2
+[INFO] 01:17:10:472 CPU/(14770:14794): PID: 32 - Cache Add - Pagina: 2
+[INFO] 01:17:10:473 CPU/(14770:14794): PID: 32 - TLB HIT - Pagina: 0
+[INFO] 01:17:10:474 CPU/(14770:14794): PID: 32 - Memory Update - Pagina: 0 - Frame: 0
+[INFO] 01:17:10:578 CPU/(14770:14794): PID: 32 - Acción: ESCRIBIR cache: pagina 2 desplazamiento 6 - Valor: SUSPE6
+[INFO] 01:17:10:582 CPU/(14770:14794): ## PID: 32 - FETCH - Program Counter: 10
+[INFO] 01:17:10:691 CPU/(14770:14794): ## PID: 32 - Ejecutando: IO - DISCO 20000
+[INFO] 01:17:10:693 CPU/(14770:14794): PID: 32 - TLB HIT - Pagina: 2
+[INFO] 01:17:10:695 CPU/(14770:14794): PID: 32 - Memory Update - Pagina: 2 - Frame: 2
+[INFO] 01:17:10:797 CPU/(14770:14794): PID: 32 - TLB HIT - Pagina: 1
+[INFO] 01:17:10:801 CPU/(14770:14794): PID: 32 - Memory Update - Pagina: 1 - Frame: 1
+[INFO] 01:20:27:468 CPU/(14770:14794): ## PID: 2 - FETCH - Program Counter: 18
+[INFO] 01:20:27:577 CPU/(14770:14794): ## PID: 2 - Ejecutando: NOOP
+[INFO] 01:20:27:578 CPU/(14770:14794): ## PID: 2 - FETCH - Program Counter: 19
+[INFO] 01:20:27:681 CPU/(14770:14794): ## PID: 2 - Ejecutando: NOOP
+[INFO] 01:20:27:682 CPU/(14770:14794): ## PID: 2 - FETCH - Program Counter: 20
+[INFO] 01:20:27:785 CPU/(14770:14794): ## PID: 2 - Ejecutando: NOOP
+[INFO] 01:20:27:786 CPU/(14770:14794): ## PID: 2 - FETCH - Program Counter: 21
+[INFO] 01:20:27:888 CPU/(14770:14794): ## PID: 2 - Ejecutando: NOOP
+[INFO] 01:20:27:889 CPU/(14770:14794): ## PID: 2 - FETCH - Program Counter: 22
+[INFO] 01:20:27:992 CPU/(14770:14794): ## PID: 2 - Ejecutando: NOOP
+[INFO] 01:20:27:992 CPU/(14770:14794): ## PID: 2 - FETCH - Program Counter: 23
+[INFO] 01:20:28:098 CPU/(14770:14794): ## PID: 2 - Ejecutando: IO - DISCO 3000
+[INFO] 01:20:55:599 CPU/(14770:14794): ## PID: 16 - FETCH - Program Counter: 11
+[INFO] 01:20:55:730 CPU/(14770:14794): ## PID: 16 - Ejecutando: DUMP_MEMORY
+[INFO] 01:21:01:171 CPU/(14770:14794): ## PID: 5 - FETCH - Program Counter: 3
+[INFO] 01:21:01:276 CPU/(14770:14794): ## PID: 5 - Ejecutando: GOTO - 0
+[INFO] 01:21:01:277 CPU/(14770:14794): ## PID: 5 - FETCH - Program Counter: 0
+[INFO] 01:21:01:380 CPU/(14770:14794): ## PID: 5 - Ejecutando: NOOP
+[INFO] 01:21:01:381 CPU/(14770:14794): ## PID: 5 - FETCH - Program Counter: 1
+[INFO] 01:21:01:483 CPU/(14770:14794): ## PID: 5 - Ejecutando: NOOP
+[INFO] 01:21:01:485 CPU/(14770:14794): ## PID: 5 - FETCH - Program Counter: 2
+[INFO] 01:21:01:588 CPU/(14770:14794): ## PID: 5 - Ejecutando: IO - DISCO 3000
+[INFO] 01:21:12:278 CPU/(14770:14794): ## PID: 33 - FETCH - Program Counter: 6
+[INFO] 01:21:12:397 CPU/(14770:14794): ## PID: 33 - Ejecutando: NOOP
+[INFO] 01:21:12:398 CPU/(14770:14794): ## PID: 33 - FETCH - Program Counter: 7
+[INFO] 01:21:12:500 CPU/(14770:14794): ## PID: 33 - Ejecutando: NOOP
+[INFO] 01:21:12:501 CPU/(14770:14794): ## PID: 33 - FETCH - Program Counter: 8
+[INFO] 01:21:12:604 CPU/(14770:14794): ## PID: 33 - Ejecutando: NOOP
+[INFO] 01:21:12:605 CPU/(14770:14794): ## PID: 33 - FETCH - Program Counter: 9
+[INFO] 01:21:12:708 CPU/(14770:14794): ## PID: 33 - Ejecutando: NOOP
+[INFO] 01:21:12:709 CPU/(14770:14794): ## PID: 33 - FETCH - Program Counter: 10
+[INFO] 01:21:12:812 CPU/(14770:14794): ## PID: 33 - Ejecutando: NOOP
+[INFO] 01:21:12:813 CPU/(14770:14794): ## PID: 33 - FETCH - Program Counter: 11
+[INFO] 01:21:12:916 CPU/(14770:14794): ## PID: 33 - Ejecutando: IO - DISCO 3000
+[INFO] 01:21:20:510 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 18
+[INFO] 01:21:20:636 CPU/(14770:14794): ## PID: 0 - Ejecutando: GOTO - 0
+[INFO] 01:21:20:638 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 0
+[INFO] 01:21:20:741 CPU/(14770:14794): ## PID: 0 - Ejecutando: NOOP
+[INFO] 01:21:20:742 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 1
+[INFO] 01:21:20:846 CPU/(14770:14794): ## PID: 0 - Ejecutando: INIT_PROC - PLANI_CP_FIN_LARGO 1
+[INFO] 01:21:20:849 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 2
+[INFO] 01:21:20:953 CPU/(14770:14794): ## PID: 0 - Ejecutando: INIT_PROC - PLANI_CP_FIN_LARGO 1
+[INFO] 01:21:20:955 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 3
+[INFO] 01:21:21:059 CPU/(14770:14794): ## PID: 0 - Ejecutando: INIT_PROC - PLANI_CP_LARGO 1
+[INFO] 01:21:21:061 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 4
+[INFO] 01:21:21:165 CPU/(14770:14794): ## PID: 0 - Ejecutando: INIT_PROC - PLANI_CP_LARGO 1
+[INFO] 01:21:21:167 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 5
+[INFO] 01:21:21:244 CPU/(14770:14793): ## Llega interrupcion al puerto Interrupt
+[INFO] 01:21:21:271 CPU/(14770:14794): ## PID: 0 - Ejecutando: INIT_PROC - PLANI_CP_CORTO 1
+[INFO] 01:21:21:274 CPU/(14770:14794): Desalojo proceso <0>
+[INFO] 01:21:21:279 CPU/(14770:14794): ## PID: 52 - FETCH - Program Counter: 0
+[INFO] 01:21:21:393 CPU/(14770:14794): ## PID: 52 - Ejecutando: NOOP
+[INFO] 01:21:21:395 CPU/(14770:14794): ## PID: 52 - FETCH - Program Counter: 1
+[INFO] 01:21:21:498 CPU/(14770:14794): ## PID: 52 - Ejecutando: NOOP
+[INFO] 01:21:21:500 CPU/(14770:14794): ## PID: 52 - FETCH - Program Counter: 2
+[INFO] 01:21:21:604 CPU/(14770:14794): ## PID: 52 - Ejecutando: NOOP
+[INFO] 01:21:21:605 CPU/(14770:14794): ## PID: 52 - FETCH - Program Counter: 3
+[INFO] 01:21:21:709 CPU/(14770:14794): ## PID: 52 - Ejecutando: NOOP
+[INFO] 01:21:21:710 CPU/(14770:14794): ## PID: 52 - FETCH - Program Counter: 4
+[INFO] 01:21:21:813 CPU/(14770:14794): ## PID: 52 - Ejecutando: NOOP
+[INFO] 01:21:21:814 CPU/(14770:14794): ## PID: 52 - FETCH - Program Counter: 5
+[INFO] 01:21:21:921 CPU/(14770:14794): ## PID: 52 - Ejecutando: IO - DISCO 3000
+[INFO] 01:21:22:055 CPU/(14770:14794): ## PID: 56 - FETCH - Program Counter: 0
+[INFO] 01:21:22:157 CPU/(14770:14794): ## PID: 56 - Ejecutando: NOOP
+[INFO] 01:21:22:158 CPU/(14770:14794): ## PID: 56 - FETCH - Program Counter: 1
+[INFO] 01:21:22:264 CPU/(14770:14794): ## PID: 56 - Ejecutando: IO - DISCO 10000
+[INFO] 01:21:22:365 CPU/(14770:14794): ## PID: 59 - FETCH - Program Counter: 0
+[INFO] 01:21:22:468 CPU/(14770:14794): ## PID: 59 - Ejecutando: NOOP
+[INFO] 01:21:22:470 CPU/(14770:14794): ## PID: 59 - FETCH - Program Counter: 1
+[INFO] 01:21:22:576 CPU/(14770:14794): ## PID: 59 - Ejecutando: IO - DISCO 10000
+[INFO] 01:21:22:632 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 15
+[INFO] 01:21:22:735 CPU/(14770:14794): ## PID: 0 - Ejecutando: INIT_PROC - MEMORIA_BASE 256
+[INFO] 01:21:22:736 CPU/(14770:14794): ## PID: 0 - FETCH - Program Counter: 16
+[INFO] 01:21:22:792 CPU/(14770:14793): ## Llega interrupcion al puerto Interrupt
+[INFO] 01:21:22:845 CPU/(14770:14794): ## PID: 0 - Ejecutando: INIT_PROC - MEMORIA_IO 90
+[INFO] 01:21:22:848 CPU/(14770:14794): Desalojo proceso <0>
+[INFO] 01:21:22:852 CPU/(14770:14794): ## PID: 63 - FETCH - Program Counter: 0
+[INFO] 01:21:22:955 CPU/(14770:14794): ## PID: 63 - Ejecutando: NOOP
+[INFO] 01:21:22:957 CPU/(14770:14794): ## PID: 63 - FETCH - Program Counter: 1
+[INFO] 01:21:23:064 CPU/(14770:14794): ## PID: 63 - Ejecutando: WRITE - 0 PRUEVA_DE_MEMORIA
+[INFO] 01:21:23:070 CPU/(14770:14794): PID: 63 - Cache Miss - Pagina: 0
+[INFO] 01:21:23:071 CPU/(14770:14794): PID: 63 - TLB MISS - Pagina: 0
+[INFO] 01:21:23:373 CPU/(14770:14794): PID: 63 - OBTENER MARCO - Pagina: 0 - Marco: 34
+[INFO] 01:21:23:477 CPU/(14770:14794): PID: 63 - Cache Add - Pagina: 0
+[INFO] 01:21:23:478 CPU/(14770:14794): PID: 63 - Acción: ESCRIBIR cache: pagina 0 desplazamiento 0 - Valor: PRUEVA_DE_MEMORIA
+[INFO] 01:21:23:479 CPU/(14770:14794): ## PID: 63 - FETCH - Program Counter: 2
+[INFO] 01:21:23:583 CPU/(14770:14794): ## PID: 63 - Ejecutando: WRITE - 32 TODOS
+[INFO] 01:21:23:584 CPU/(14770:14794): PID: 63 - Cache Miss - Pagina: 1
+[INFO] 01:21:23:585 CPU/(14770:14794): PID: 63 - TLB MISS - Pagina: 1
+[INFO] 01:21:23:888 CPU/(14770:14794): PID: 63 - OBTENER MARCO - Pagina: 1 - Marco: 35
+[INFO] 01:21:23:992 CPU/(14770:14794): PID: 63 - Cache Add - Pagina: 1
+[INFO] 01:21:23:993 CPU/(14770:14794): PID: 63 - Acción: ESCRIBIR cache: pagina 1 desplazamiento 0 - Valor: TODOS
+[INFO] 01:21:23:994 CPU/(14770:14794): ## PID: 63 - FETCH - Program Counter: 3
+[INFO] 01:21:24:098 CPU/(14770:14794): ## PID: 63 - Ejecutando: WRITE - 64 QUEREMOS
+[INFO] 01:21:24:099 CPU/(14770:14794): PID: 63 - Cache Miss - Pagina: 2
+[INFO] 01:21:24:100 CPU/(14770:14794): PID: 63 - TLB MISS - Pagina: 2
+[INFO] 01:21:24:401 CPU/(14770:14794): PID: 63 - OBTENER MARCO - Pagina: 2 - Marco: 36
+[INFO] 01:21:24:504 CPU/(14770:14794): PID: 63 - Cache Replace - Pagina: 0 -> 2
+[INFO] 01:21:24:505 CPU/(14770:14794): PID: 63 - Cache Add - Pagina: 2
+[INFO] 01:21:24:506 CPU/(14770:14794): PID: 63 - TLB HIT - Pagina: 0
+[INFO] 01:21:24:510 CPU/(14770:14794): PID: 63 - Memory Update - Pagina: 0 - Frame: 34
+[INFO] 01:21:24:613 CPU/(14770:14794): PID: 63 - Acción: ESCRIBIR cache: pagina 2 desplazamiento 0 - Valor: QUEREMOS
+[INFO] 01:21:24:613 CPU/(14770:14794): ## PID: 63 - FETCH - Program Counter: 4
+[INFO] 01:21:24:719 CPU/(14770:14794): ## PID: 63 - Ejecutando: WRITE - 96 LA_SWITCH_2
+[INFO] 01:21:24:723 CPU/(14770:14794): PID: 63 - Cache Miss - Pagina: 3
+[INFO] 01:21:24:725 CPU/(14770:14794): PID: 63 - TLB MISS - Pagina: 3
+[INFO] 01:21:25:028 CPU/(14770:14794): PID: 63 - OBTENER MARCO - Pagina: 3 - Marco: 37
+[INFO] 01:21:25:134 CPU/(14770:14794): PID: 63 - Cache Replace - Pagina: 1 -> 3
+[INFO] 01:21:25:135 CPU/(14770:14794): PID: 63 - Cache Add - Pagina: 3
+[INFO] 01:21:25:138 CPU/(14770:14794): PID: 63 - TLB HIT - Pagina: 1
+[INFO] 01:21:25:139 CPU/(14770:14794): PID: 63 - Memory Update - Pagina: 1 - Frame: 35
+[INFO] 01:21:25:242 CPU/(14770:14794): PID: 63 - Acción: ESCRIBIR cache: pagina 3 desplazamiento 0 - Valor: LA_SWITCH_2
+[INFO] 01:21:25:244 CPU/(14770:14794): ## PID: 63 - FETCH - Program Counter: 5
+[INFO] 01:21:25:357 CPU/(14770:14794): ## PID: 63 - Ejecutando: WRITE - 128 CON_EL_JUEGO
+[INFO] 01:21:25:367 CPU/(14770:14794): PID: 63 - Cache Miss - Pagina: 4
+[INFO] 01:21:25:368 CPU/(14770:14794): PID: 63 - TLB MISS - Pagina: 4
+[INFO] 01:21:25:671 CPU/(14770:14794): PID: 63 - OBTENER MARCO - Pagina: 4 - Marco: 38
+[INFO] 01:21:25:673 CPU/(14770:14794): PID: 63 - TLB Replace - Pagina: 0 -> 4
+[INFO] 01:21:25:776 CPU/(14770:14794): PID: 63 - Cache Replace - Pagina: 2 -> 4
+[INFO] 01:21:25:778 CPU/(14770:14794): PID: 63 - Cache Add - Pagina: 4
+[INFO] 01:21:25:780 CPU/(14770:14794): PID: 63 - TLB HIT - Pagina: 2
+[INFO] 01:21:25:782 CPU/(14770:14794): PID: 63 - Memory Update - Pagina: 2 - Frame: 36
+[INFO] 01:21:25:890 CPU/(14770:14794): PID: 63 - Acción: ESCRIBIR cache: pagina 4 desplazamiento 0 - Valor: CON_EL_JUEGO
+[INFO] 01:21:25:893 CPU/(14770:14794): ## PID: 63 - FETCH - Program Counter: 6
+[INFO] 01:21:26:002 CPU/(14770:14794): ## PID: 63 - Ejecutando: WRITE - 160 MARIO_KART
+[INFO] 01:21:26:004 CPU/(14770:14794): PID: 63 - Cache Miss - Pagina: 5
+[INFO] 01:21:26:006 CPU/(14770:14794): PID: 63 - TLB MISS - Pagina: 5
+[INFO] 01:21:26:311 CPU/(14770:14794): PID: 63 - OBTENER MARCO - Pagina: 5 - Marco: 39
+[INFO] 01:21:26:314 CPU/(14770:14794): PID: 63 - TLB Replace - Pagina: 1 -> 5
+[INFO] 01:21:26:417 CPU/(14770:14794): PID: 63 - Cache Replace - Pagina: 3 -> 5
+[INFO] 01:21:26:418 CPU/(14770:14794): PID: 63 - Cache Add - Pagina: 5
+[INFO] 01:21:26:421 CPU/(14770:14794): PID: 63 - TLB HIT - Pagina: 3
+[INFO] 01:21:26:422 CPU/(14770:14794): PID: 63 - Memory Update - Pagina: 3 - Frame: 37
+[INFO] 01:21:26:528 CPU/(14770:14794): PID: 63 - Acción: ESCRIBIR cache: pagina 5 desplazamiento 0 - Valor: MARIO_KART
+[INFO] 01:21:26:530 CPU/(14770:14794): ## PID: 63 - FETCH - Program Counter: 7
+[INFO] 01:21:26:636 CPU/(14770:14794): ## PID: 63 - Ejecutando: WRITE - 192 Y_EL_JUEGO
+[INFO] 01:21:26:638 CPU/(14770:14794): PID: 63 - Cache Miss - Pagina: 6
+[INFO] 01:21:26:640 CPU/(14770:14794): PID: 63 - TLB MISS - Pagina: 6
+[INFO] 01:21:26:945 CPU/(14770:14794): PID: 63 - OBTENER MARCO - Pagina: 6 - Marco: 40
+[INFO] 01:21:26:946 CPU/(14770:14794): PID: 63 - TLB Replace - Pagina: 2 -> 6
+[INFO] 01:21:27:051 CPU/(14770:14794): PID: 63 - Cache Replace - Pagina: 4 -> 6
+[INFO] 01:21:27:052 CPU/(14770:14794): PID: 63 - Cache Add - Pagina: 6
+[INFO] 01:21:27:054 CPU/(14770:14794): PID: 63 - TLB HIT - Pagina: 4
+[INFO] 01:21:27:055 CPU/(14770:14794): PID: 63 - Memory Update - Pagina: 4 - Frame: 38
+[INFO] 01:21:27:157 CPU/(14770:14794): PID: 63 - Acción: ESCRIBIR cache: pagina 6 desplazamiento 0 - Valor: Y_EL_JUEGO
+[INFO] 01:21:27:158 CPU/(14770:14794): ## PID: 63 - FETCH - Program Counter: 8
+[INFO] 01:21:27:265 CPU/(14770:14794): ## PID: 63 - Ejecutando: WRITE - 224 POKEMON_LEGENDS
+[INFO] 01:21:27:267 CPU/(14770:14794): PID: 63 - Cache Miss - Pagina: 7
+[INFO] 01:21:27:269 CPU/(14770:14794): PID: 63 - TLB MISS - Pagina: 7
+[INFO] 01:21:27:570 CPU/(14770:14794): PID: 63 - OBTENER MARCO - Pagina: 7 - Marco: 41
+[INFO] 01:21:27:573 CPU/(14770:14794): PID: 63 - TLB Replace - Pagina: 3 -> 7
+[INFO] 01:21:27:676 CPU/(14770:14794): PID: 63 - Cache Replace - Pagina: 5 -> 7
+[INFO] 01:21:27:678 CPU/(14770:14794): PID: 63 - Cache Add - Pagina: 7
+[INFO] 01:21:27:679 CPU/(14770:14794): PID: 63 - TLB HIT - Pagina: 5
+[INFO] 01:21:27:680 CPU/(14770:14794): PID: 63 - Memory Update - Pagina: 5 - Frame: 39
+[INFO] 01:21:27:782 CPU/(14770:14794): PID: 63 - Acción: ESCRIBIR cache: pagina 7 desplazamiento 0 - Valor: POKEMON_LEGENDS
+[INFO] 01:21:27:784 CPU/(14770:14794): ## PID: 63 - FETCH - Program Counter: 9
+[INFO] 01:21:27:888 CPU/(14770:14794): ## PID: 63 - Ejecutando: NOOP
+[INFO] 01:21:27:889 CPU/(14770:14794): ## PID: 63 - FETCH - Program Counter: 10
+[INFO] 01:21:27:993 CPU/(14770:14794): ## PID: 63 - Ejecutando: NOOP
+[INFO] 01:21:27:994 CPU/(14770:14794): ## PID: 63 - FETCH - Program Counter: 11
+[INFO] 01:21:28:098 CPU/(14770:14794): ## PID: 63 - Ejecutando: READ - 128 12
+[INFO] 01:21:28:099 CPU/(14770:14794): PID: 63 - Cache Miss - Pagina: 4
+[INFO] 01:21:28:102 CPU/(14770:14794): PID: 63 - TLB HIT - Pagina: 4
+[INFO] 01:21:28:206 CPU/(14770:14794): PID: 63 - Cache Replace - Pagina: 6 -> 4
+[INFO] 01:21:28:207 CPU/(14770:14794): PID: 63 - Cache Add - Pagina: 4
+[INFO] 01:21:28:208 CPU/(14770:14794): PID: 63 - TLB HIT - Pagina: 6
+[INFO] 01:21:28:209 CPU/(14770:14794): PID: 63 - Memory Update - Pagina: 6 - Frame: 40
+[INFO] 01:21:28:312 CPU/(14770:14794): PID: 63 - Acción: LEER de cache: pagina 4 desplazamiento 0 - Valor: CON_EL_JUEGO
+[INFO] 01:21:28:312 CPU/(14770:14794): ## PID: 63 - FETCH - Program Counter: 12
+[INFO] 01:21:28:417 CPU/(14770:14794): ## PID: 63 - Ejecutando: WRITE - 4 B
+[INFO] 01:21:28:418 CPU/(14770:14794): PID: 63 - Cache Miss - Pagina: 0
+[INFO] 01:21:28:420 CPU/(14770:14794): PID: 63 - TLB MISS - Pagina: 0
+[INFO] 01:21:28:722 CPU/(14770:14794): PID: 63 - OBTENER MARCO - Pagina: 0 - Marco: 34
+[INFO] 01:21:28:723 CPU/(14770:14794): PID: 63 - TLB Replace - Pagina: 4 -> 0
+[INFO] 01:21:28:826 CPU/(14770:14794): PID: 63 - Cache Replace - Pagina: 7 -> 0
+[INFO] 01:21:28:827 CPU/(14770:14794): PID: 63 - Cache Add - Pagina: 0
+[INFO] 01:21:28:828 CPU/(14770:14794): PID: 63 - TLB HIT - Pagina: 7
+[INFO] 01:21:28:829 CPU/(14770:14794): PID: 63 - Memory Update - Pagina: 7 - Frame: 41
+[INFO] 01:21:28:933 CPU/(14770:14794): PID: 63 - Acción: ESCRIBIR cache: pagina 0 desplazamiento 4 - Valor: B
+[INFO] 01:21:28:934 CPU/(14770:14794): ## PID: 63 - FETCH - Program Counter: 13
+[INFO] 01:21:29:037 CPU/(14770:14794): ## PID: 63 - Ejecutando: NOOP
+[INFO] 01:21:29:039 CPU/(14770:14794): ## PID: 63 - FETCH - Program Counter: 14
+[INFO] 01:21:29:143 CPU/(14770:14794): ## PID: 63 - Ejecutando: WRITE - 35 A
+[INFO] 01:21:29:144 CPU/(14770:14794): PID: 63 - Cache Miss - Pagina: 1
+[INFO] 01:21:29:144 CPU/(14770:14794): PID: 63 - TLB MISS - Pagina: 1
+[INFO] 01:21:29:446 CPU/(14770:14794): PID: 63 - OBTENER MARCO - Pagina: 1 - Marco: 35
+[INFO] 01:21:29:447 CPU/(14770:14794): PID: 63 - TLB Replace - Pagina: 5 -> 1
+[INFO] 01:21:29:552 CPU/(14770:14794): PID: 63 - Cache Replace - Pagina: 4 -> 1
+[INFO] 01:21:29:553 CPU/(14770:14794): PID: 63 - Cache Add - Pagina: 1
+[INFO] 01:21:29:554 CPU/(14770:14794): PID: 63 - Acción: ESCRIBIR cache: pagina 1 desplazamiento 3 - Valor: A
+[INFO] 01:21:29:555 CPU/(14770:14794): ## PID: 63 - FETCH - Program Counter: 15
+[INFO] 01:21:29:658 CPU/(14770:14794): ## PID: 63 - Ejecutando: WRITE - 32 TOD@S
+[INFO] 01:21:29:660 CPU/(14770:14794): PID: 63 - Cache Hit - Pagina: 1
+[INFO] 01:21:29:661 CPU/(14770:14794): PID: 63 - Acción: ESCRIBIR cache: pagina 1 desplazamiento 0 - Valor: TOD@S
+[INFO] 01:21:29:663 CPU/(14770:14794): ## PID: 63 - FETCH - Program Counter: 16
+[INFO] 01:21:29:766 CPU/(14770:14794): ## PID: 63 - Ejecutando: READ - 224 7
+[INFO] 01:21:29:769 CPU/(14770:14794): PID: 63 - Cache Miss - Pagina: 7
+[INFO] 01:21:29:770 CPU/(14770:14794): PID: 63 - TLB HIT - Pagina: 7
+[INFO] 01:21:29:874 CPU/(14770:14794): PID: 63 - Cache Replace - Pagina: 0 -> 7
+[INFO] 01:21:29:876 CPU/(14770:14794): PID: 63 - Cache Add - Pagina: 7
+[INFO] 01:21:29:877 CPU/(14770:14794): PID: 63 - TLB HIT - Pagina: 0
+[INFO] 01:21:29:878 CPU/(14770:14794): PID: 63 - Memory Update - Pagina: 0 - Frame: 34
+[INFO] 01:21:29:981 CPU/(14770:14794): PID: 63 - Acción: LEER de cache: pagina 7 desplazamiento 0 - Valor: POKEMON
+[INFO] 01:21:29:982 CPU/(14770:14794): ## PID: 63 - FETCH - Program Counter: 17
+[INFO] 01:21:30:087 CPU/(14770:14794): ## PID: 63 - Ejecutando: READ - 106 1
+[INFO] 01:21:30:088 CPU/(14770:14794): PID: 63 - Cache Miss - Pagina: 3
+[INFO] 01:21:30:089 CPU/(14770:14794): PID: 63 - TLB MISS - Pagina: 3
+[INFO] 01:21:30:391 CPU/(14770:14794): PID: 63 - OBTENER MARCO - Pagina: 3 - Marco: 37
+[INFO] 01:21:30:392 CPU/(14770:14794): PID: 63 - TLB Replace - Pagina: 6 -> 3
+[INFO] 01:21:30:496 CPU/(14770:14794): PID: 63 - Cache Replace - Pagina: 1 -> 3
+[INFO] 01:21:30:497 CPU/(14770:14794): PID: 63 - Cache Add - Pagina: 3
+[INFO] 01:21:30:498 CPU/(14770:14794): PID: 63 - TLB HIT - Pagina: 1
+[INFO] 01:21:30:499 CPU/(14770:14794): PID: 63 - Memory Update - Pagina: 1 - Frame: 35
+[INFO] 01:21:30:602 CPU/(14770:14794): PID: 63 - Acción: LEER de cache: pagina 3 desplazamiento 10 - Valor: 2
+[INFO] 01:21:30:603 CPU/(14770:14794): ## PID: 63 - FETCH - Program Counter: 18
+[INFO] 01:21:30:707 CPU/(14770:14794): ## PID: 63 - Ejecutando: NOOP
+[INFO] 01:21:30:708 CPU/(14770:14794): ## PID: 63 - FETCH - Program Counter: 19
+[INFO] 01:21:30:811 CPU/(14770:14794): ## PID: 63 - Ejecutando: NOOP
+[INFO] 01:21:30:813 CPU/(14770:14794): ## PID: 63 - FETCH - Program Counter: 20
+[INFO] 01:21:30:916 CPU/(14770:14794): ## PID: 63 - Ejecutando: READ - 96 11
+[INFO] 01:21:30:918 CPU/(14770:14794): PID: 63 - Cache Hit - Pagina: 3
+[INFO] 01:21:30:919 CPU/(14770:14794): PID: 63 - Acción: LEER de cache: pagina 3 desplazamiento 0 - Valor: LA_SWITCH_2
+[INFO] 01:21:30:920 CPU/(14770:14794): ## PID: 63 - FETCH - Program Counter: 21
+[INFO] 01:21:31:024 CPU/(14770:14794): ## PID: 63 - Ejecutando: READ - 224 15
+[INFO] 01:21:31:026 CPU/(14770:14794): PID: 63 - Cache Hit - Pagina: 7
+[INFO] 01:21:31:027 CPU/(14770:14794): PID: 63 - Acción: LEER de cache: pagina 7 desplazamiento 0 - Valor: POKEMON_LEGENDS
+[INFO] 01:21:31:029 CPU/(14770:14794): ## PID: 63 - FETCH - Program Counter: 22
+[INFO] 01:21:31:134 CPU/(14770:14794): ## PID: 63 - Ejecutando: READ - 0 17
+[INFO] 01:21:31:137 CPU/(14770:14794): PID: 63 - Cache Miss - Pagina: 0
+[INFO] 01:21:31:139 CPU/(14770:14794): PID: 63 - TLB HIT - Pagina: 0
+[INFO] 01:21:31:242 CPU/(14770:14794): PID: 63 - Cache Replace - Pagina: 3 -> 0
+[INFO] 01:21:31:244 CPU/(14770:14794): PID: 63 - Cache Add - Pagina: 0
+[INFO] 01:21:31:245 CPU/(14770:14794): PID: 63 - Acción: LEER de cache: pagina 0 desplazamiento 0 - Valor: PRUEBA_DE_MEMORIA
+[INFO] 01:21:31:246 CPU/(14770:14794): ## PID: 63 - FETCH - Program Counter: 23
+[INFO] 01:21:31:350 CPU/(14770:14794): ## PID: 63 - Ejecutando: NOOP
+[INFO] 01:21:31:351 CPU/(14770:14794): ## PID: 63 - FETCH - Program Counter: 24
+[INFO] 01:21:31:455 CPU/(14770:14794): ## PID: 63 - Ejecutando: IO - DISCO 999999
+[INFO] 01:33:53:799 CPU/(14770:14794): ## PID: 65 - FETCH - Program Counter: 0
+[INFO] 01:33:53:907 CPU/(14770:14794): ## PID: 65 - Ejecutando: NOOP
+[INFO] 01:33:53:908 CPU/(14770:14794): ## PID: 65 - FETCH - Program Counter: 1
+[INFO] 01:33:54:015 CPU/(14770:14794): ## PID: 65 - Ejecutando: NOOP
+[INFO] 01:33:54:016 CPU/(14770:14794): ## PID: 65 - FETCH - Program Counter: 2
+[INFO] 01:33:54:122 CPU/(14770:14794): ## PID: 65 - Ejecutando: NOOP
+[INFO] 01:33:54:124 CPU/(14770:14794): ## PID: 65 - FETCH - Program Counter: 3
+[INFO] 01:33:54:239 CPU/(14770:14794): ## PID: 65 - Ejecutando: NOOP
+[INFO] 01:33:54:240 CPU/(14770:14794): ## PID: 65 - FETCH - Program Counter: 4
+[INFO] 01:33:54:350 CPU/(14770:14794): ## PID: 65 - Ejecutando: NOOP
+[INFO] 01:33:54:351 CPU/(14770:14794): ## PID: 65 - FETCH - Program Counter: 5
+[INFO] 01:33:54:497 CPU/(14770:14794): ## PID: 65 - Ejecutando: IO - DISCO 3000
+[INFO] 01:33:59:879 CPU/(14770:14794): ## PID: 69 - FETCH - Program Counter: 0
+[INFO] 01:33:59:982 CPU/(14770:14794): ## PID: 69 - Ejecutando: NOOP
+[INFO] 01:33:59:982 CPU/(14770:14794): ## PID: 69 - FETCH - Program Counter: 1
+[INFO] 01:34:00:092 CPU/(14770:14794): ## PID: 69 - Ejecutando: NOOP
+[INFO] 01:34:00:094 CPU/(14770:14794): ## PID: 69 - FETCH - Program Counter: 2
+[INFO] 01:34:00:210 CPU/(14770:14794): ## PID: 69 - Ejecutando: IO - DISCO 3000
+[INFO] 01:34:02:539 CPU/(14770:14794): ## PID: 75 - FETCH - Program Counter: 0
+[INFO] 01:34:02:641 CPU/(14770:14794): ## PID: 75 - Ejecutando: NOOP
+[INFO] 01:34:02:641 CPU/(14770:14794): ## PID: 75 - FETCH - Program Counter: 1
+[INFO] 01:34:02:746 CPU/(14770:14794): ## PID: 75 - Ejecutando: IO - DISCO 10000
+[INFO] 01:34:02:774 CPU/(14770:14794): ## PID: 78 - FETCH - Program Counter: 0
+[INFO] 01:34:02:877 CPU/(14770:14794): ## PID: 78 - Ejecutando: NOOP
+[INFO] 01:34:02:877 CPU/(14770:14794): ## PID: 78 - FETCH - Program Counter: 1
+[INFO] 01:34:02:979 CPU/(14770:14794): ## PID: 78 - Ejecutando: WRITE - 0 PRUEVA_DE_MEMORIA
+[INFO] 01:34:02:980 CPU/(14770:14794): PID: 78 - Cache Miss - Pagina: 0
+[INFO] 01:34:02:980 CPU/(14770:14794): PID: 78 - TLB MISS - Pagina: 0
+[INFO] 01:34:03:283 CPU/(14770:14794): PID: 78 - OBTENER MARCO - Pagina: 0 - Marco: 0
+[INFO] 01:34:03:386 CPU/(14770:14794): PID: 78 - Cache Add - Pagina: 0
+[INFO] 01:34:03:388 CPU/(14770:14794): PID: 78 - Acción: ESCRIBIR cache: pagina 0 desplazamiento 0 - Valor: PRUEVA_DE_MEMORIA
+[INFO] 01:34:03:390 CPU/(14770:14794): ## PID: 78 - FETCH - Program Counter: 2
+[INFO] 01:34:03:496 CPU/(14770:14794): ## PID: 78 - Ejecutando: WRITE - 32 TODOS
+[INFO] 01:34:03:497 CPU/(14770:14794): PID: 78 - Cache Miss - Pagina: 1
+[INFO] 01:34:03:498 CPU/(14770:14794): PID: 78 - TLB MISS - Pagina: 1
+[INFO] 01:34:03:801 CPU/(14770:14794): PID: 78 - OBTENER MARCO - Pagina: 1 - Marco: 26
+[INFO] 01:34:03:905 CPU/(14770:14794): PID: 78 - Cache Add - Pagina: 1
+[INFO] 01:34:03:906 CPU/(14770:14794): PID: 78 - Acción: ESCRIBIR cache: pagina 1 desplazamiento 0 - Valor: TODOS
+[INFO] 01:34:03:907 CPU/(14770:14794): ## PID: 78 - FETCH - Program Counter: 3
+[INFO] 01:34:04:011 CPU/(14770:14794): ## PID: 78 - Ejecutando: WRITE - 64 QUEREMOS
+[INFO] 01:34:04:015 CPU/(14770:14794): PID: 78 - Cache Miss - Pagina: 2
+[INFO] 01:34:04:016 CPU/(14770:14794): PID: 78 - TLB MISS - Pagina: 2
+[INFO] 01:34:04:318 CPU/(14770:14794): PID: 78 - OBTENER MARCO - Pagina: 2 - Marco: 27
+[INFO] 01:34:04:422 CPU/(14770:14794): PID: 78 - Cache Replace - Pagina: 0 -> 2
+[INFO] 01:34:04:423 CPU/(14770:14794): PID: 78 - Cache Add - Pagina: 2
+[INFO] 01:34:04:424 CPU/(14770:14794): PID: 78 - TLB HIT - Pagina: 0
+[INFO] 01:34:04:425 CPU/(14770:14794): PID: 78 - Memory Update - Pagina: 0 - Frame: 0
+[INFO] 01:34:04:533 CPU/(14770:14794): PID: 78 - Acción: ESCRIBIR cache: pagina 2 desplazamiento 0 - Valor: QUEREMOS
+[INFO] 01:34:04:535 CPU/(14770:14794): ## PID: 78 - FETCH - Program Counter: 4
+[INFO] 01:34:04:639 CPU/(14770:14794): ## PID: 78 - Ejecutando: WRITE - 96 LA_SWITCH_2
+[INFO] 01:34:04:641 CPU/(14770:14794): PID: 78 - Cache Miss - Pagina: 3
+[INFO] 01:34:04:642 CPU/(14770:14794): PID: 78 - TLB MISS - Pagina: 3
+[INFO] 01:34:04:944 CPU/(14770:14794): PID: 78 - OBTENER MARCO - Pagina: 3 - Marco: 28
+[INFO] 01:34:05:046 CPU/(14770:14794): PID: 78 - Cache Replace - Pagina: 1 -> 3
+[INFO] 01:34:05:047 CPU/(14770:14794): PID: 78 - Cache Add - Pagina: 3
+[INFO] 01:34:05:048 CPU/(14770:14794): PID: 78 - TLB HIT - Pagina: 1
+[INFO] 01:34:05:050 CPU/(14770:14794): PID: 78 - Memory Update - Pagina: 1 - Frame: 26
+[INFO] 01:34:05:155 CPU/(14770:14794): PID: 78 - Acción: ESCRIBIR cache: pagina 3 desplazamiento 0 - Valor: LA_SWITCH_2
+[INFO] 01:34:05:156 CPU/(14770:14794): ## PID: 78 - FETCH - Program Counter: 5
+[INFO] 01:34:05:260 CPU/(14770:14794): ## PID: 78 - Ejecutando: WRITE - 128 CON_EL_JUEGO
+[INFO] 01:34:05:263 CPU/(14770:14794): PID: 78 - Cache Miss - Pagina: 4
+[INFO] 01:34:05:264 CPU/(14770:14794): PID: 78 - TLB MISS - Pagina: 4
+[INFO] 01:34:05:565 CPU/(14770:14794): PID: 78 - OBTENER MARCO - Pagina: 4 - Marco: 29
+[INFO] 01:34:05:566 CPU/(14770:14794): PID: 78 - TLB Replace - Pagina: 0 -> 4
+[INFO] 01:34:05:687 CPU/(14770:14794): PID: 78 - Cache Replace - Pagina: 2 -> 4
+[INFO] 01:34:05:689 CPU/(14770:14794): PID: 78 - Cache Add - Pagina: 4
+[INFO] 01:34:05:690 CPU/(14770:14794): PID: 78 - TLB HIT - Pagina: 2
+[INFO] 01:34:05:691 CPU/(14770:14794): PID: 78 - Memory Update - Pagina: 2 - Frame: 27
+[INFO] 01:34:05:795 CPU/(14770:14794): PID: 78 - Acción: ESCRIBIR cache: pagina 4 desplazamiento 0 - Valor: CON_EL_JUEGO
+[INFO] 01:34:05:797 CPU/(14770:14794): ## PID: 78 - FETCH - Program Counter: 6
+[INFO] 01:34:05:902 CPU/(14770:14794): ## PID: 78 - Ejecutando: WRITE - 160 MARIO_KART
+[INFO] 01:34:05:903 CPU/(14770:14794): PID: 78 - Cache Miss - Pagina: 5
+[INFO] 01:34:05:905 CPU/(14770:14794): PID: 78 - TLB MISS - Pagina: 5
+[INFO] 01:34:06:207 CPU/(14770:14794): PID: 78 - OBTENER MARCO - Pagina: 5 - Marco: 30
+[INFO] 01:34:06:207 CPU/(14770:14794): PID: 78 - TLB Replace - Pagina: 1 -> 5
+[INFO] 01:34:06:315 CPU/(14770:14794): PID: 78 - Cache Replace - Pagina: 3 -> 5
+[INFO] 01:34:06:316 CPU/(14770:14794): PID: 78 - Cache Add - Pagina: 5
+[INFO] 01:34:06:317 CPU/(14770:14794): PID: 78 - TLB HIT - Pagina: 3
+[INFO] 01:34:06:318 CPU/(14770:14794): PID: 78 - Memory Update - Pagina: 3 - Frame: 28
+[INFO] 01:34:06:421 CPU/(14770:14794): PID: 78 - Acción: ESCRIBIR cache: pagina 5 desplazamiento 0 - Valor: MARIO_KART
+[INFO] 01:34:06:422 CPU/(14770:14794): ## PID: 78 - FETCH - Program Counter: 7
+[INFO] 01:34:06:525 CPU/(14770:14794): ## PID: 78 - Ejecutando: WRITE - 192 Y_EL_JUEGO
+[INFO] 01:34:06:526 CPU/(14770:14794): PID: 78 - Cache Miss - Pagina: 6
+[INFO] 01:34:06:526 CPU/(14770:14794): PID: 78 - TLB MISS - Pagina: 6
+[INFO] 01:34:06:827 CPU/(14770:14794): PID: 78 - OBTENER MARCO - Pagina: 6 - Marco: 31
+[INFO] 01:34:06:829 CPU/(14770:14794): PID: 78 - TLB Replace - Pagina: 2 -> 6
+[INFO] 01:34:06:932 CPU/(14770:14794): PID: 78 - Cache Replace - Pagina: 4 -> 6
+[INFO] 01:34:06:933 CPU/(14770:14794): PID: 78 - Cache Add - Pagina: 6
+[INFO] 01:34:06:934 CPU/(14770:14794): PID: 78 - TLB HIT - Pagina: 4
+[INFO] 01:34:06:935 CPU/(14770:14794): PID: 78 - Memory Update - Pagina: 4 - Frame: 29
+[INFO] 01:34:07:074 CPU/(14770:14794): PID: 78 - Acción: ESCRIBIR cache: pagina 6 desplazamiento 0 - Valor: Y_EL_JUEGO
+[INFO] 01:34:07:086 CPU/(14770:14794): ## PID: 78 - FETCH - Program Counter: 8
+[INFO] 01:34:07:192 CPU/(14770:14794): ## PID: 78 - Ejecutando: WRITE - 224 POKEMON_LEGENDS
+[INFO] 01:34:07:198 CPU/(14770:14794): PID: 78 - Cache Miss - Pagina: 7
+[INFO] 01:34:07:199 CPU/(14770:14794): PID: 78 - TLB MISS - Pagina: 7
+[INFO] 01:34:07:500 CPU/(14770:14794): PID: 78 - OBTENER MARCO - Pagina: 7 - Marco: 32
+[INFO] 01:34:07:505 CPU/(14770:14794): PID: 78 - TLB Replace - Pagina: 3 -> 7
+[INFO] 01:34:07:609 CPU/(14770:14794): PID: 78 - Cache Replace - Pagina: 5 -> 7
+[INFO] 01:34:07:612 CPU/(14770:14794): PID: 78 - Cache Add - Pagina: 7
+[INFO] 01:34:07:613 CPU/(14770:14794): PID: 78 - TLB HIT - Pagina: 5
+[INFO] 01:34:07:616 CPU/(14770:14794): PID: 78 - Memory Update - Pagina: 5 - Frame: 30
+[INFO] 01:34:07:718 CPU/(14770:14794): PID: 78 - Acción: ESCRIBIR cache: pagina 7 desplazamiento 0 - Valor: POKEMON_LEGENDS
+[INFO] 01:34:07:720 CPU/(14770:14794): ## PID: 78 - FETCH - Program Counter: 9
+[INFO] 01:34:07:827 CPU/(14770:14794): ## PID: 78 - Ejecutando: NOOP
+[INFO] 01:34:07:828 CPU/(14770:14794): ## PID: 78 - FETCH - Program Counter: 10
+[INFO] 01:34:07:932 CPU/(14770:14794): ## PID: 78 - Ejecutando: NOOP
+[INFO] 01:34:07:934 CPU/(14770:14794): ## PID: 78 - FETCH - Program Counter: 11
+[INFO] 01:34:08:048 CPU/(14770:14794): ## PID: 78 - Ejecutando: READ - 128 12
+[INFO] 01:34:08:049 CPU/(14770:14794): PID: 78 - Cache Miss - Pagina: 4
+[INFO] 01:34:08:051 CPU/(14770:14794): PID: 78 - TLB HIT - Pagina: 4
+[INFO] 01:34:08:157 CPU/(14770:14794): PID: 78 - Cache Replace - Pagina: 6 -> 4
+[INFO] 01:34:08:159 CPU/(14770:14794): PID: 78 - Cache Add - Pagina: 4
+[INFO] 01:34:08:160 CPU/(14770:14794): PID: 78 - TLB HIT - Pagina: 6
+[INFO] 01:34:08:162 CPU/(14770:14794): PID: 78 - Memory Update - Pagina: 6 - Frame: 31
+[INFO] 01:34:08:270 CPU/(14770:14794): PID: 78 - Acción: LEER de cache: pagina 4 desplazamiento 0 - Valor: CON_EL_JUEGO
+[INFO] 01:34:08:275 CPU/(14770:14794): ## PID: 78 - FETCH - Program Counter: 12
+[INFO] 01:34:08:395 CPU/(14770:14794): ## PID: 78 - Ejecutando: WRITE - 4 B
+[INFO] 01:34:08:398 CPU/(14770:14794): PID: 78 - Cache Miss - Pagina: 0
+[INFO] 01:34:08:400 CPU/(14770:14794): PID: 78 - TLB MISS - Pagina: 0
+[INFO] 01:34:08:702 CPU/(14770:14794): PID: 78 - OBTENER MARCO - Pagina: 0 - Marco: 0
+[INFO] 01:34:08:702 CPU/(14770:14794): PID: 78 - TLB Replace - Pagina: 4 -> 0
+[INFO] 01:34:08:805 CPU/(14770:14794): PID: 78 - Cache Replace - Pagina: 7 -> 0
+[INFO] 01:34:08:807 CPU/(14770:14794): PID: 78 - Cache Add - Pagina: 0
+[INFO] 01:34:08:810 CPU/(14770:14794): PID: 78 - TLB HIT - Pagina: 7
+[INFO] 01:34:08:812 CPU/(14770:14794): PID: 78 - Memory Update - Pagina: 7 - Frame: 32
+[INFO] 01:34:08:915 CPU/(14770:14794): PID: 78 - Acción: ESCRIBIR cache: pagina 0 desplazamiento 4 - Valor: B
+[INFO] 01:34:08:916 CPU/(14770:14794): ## PID: 78 - FETCH - Program Counter: 13
+[INFO] 01:34:09:019 CPU/(14770:14794): ## PID: 78 - Ejecutando: NOOP
+[INFO] 01:34:09:021 CPU/(14770:14794): ## PID: 78 - FETCH - Program Counter: 14
+[INFO] 01:34:09:126 CPU/(14770:14794): ## PID: 78 - Ejecutando: WRITE - 35 A
+[INFO] 01:34:09:128 CPU/(14770:14794): PID: 78 - Cache Miss - Pagina: 1
+[INFO] 01:34:09:129 CPU/(14770:14794): PID: 78 - TLB MISS - Pagina: 1
+[INFO] 01:34:09:431 CPU/(14770:14794): PID: 78 - OBTENER MARCO - Pagina: 1 - Marco: 26
+[INFO] 01:34:09:432 CPU/(14770:14794): PID: 78 - TLB Replace - Pagina: 5 -> 1
+[INFO] 01:34:09:535 CPU/(14770:14794): PID: 78 - Cache Replace - Pagina: 4 -> 1
+[INFO] 01:34:09:537 CPU/(14770:14794): PID: 78 - Cache Add - Pagina: 1
+[INFO] 01:34:09:538 CPU/(14770:14794): PID: 78 - Acción: ESCRIBIR cache: pagina 1 desplazamiento 3 - Valor: A
+[INFO] 01:34:09:539 CPU/(14770:14794): ## PID: 78 - FETCH - Program Counter: 15
+[INFO] 01:34:09:642 CPU/(14770:14794): ## PID: 78 - Ejecutando: WRITE - 32 TOD@S
+[INFO] 01:34:09:644 CPU/(14770:14794): PID: 78 - Cache Hit - Pagina: 1
+[INFO] 01:34:09:647 CPU/(14770:14794): PID: 78 - Acción: ESCRIBIR cache: pagina 1 desplazamiento 0 - Valor: TOD@S
+[INFO] 01:34:09:648 CPU/(14770:14794): ## PID: 78 - FETCH - Program Counter: 16
+[INFO] 01:34:09:752 CPU/(14770:14794): ## PID: 78 - Ejecutando: READ - 224 7
+[INFO] 01:34:09:755 CPU/(14770:14794): PID: 78 - Cache Miss - Pagina: 7
+[INFO] 01:34:09:756 CPU/(14770:14794): PID: 78 - TLB HIT - Pagina: 7
+[INFO] 01:34:09:859 CPU/(14770:14794): PID: 78 - Cache Replace - Pagina: 0 -> 7
+[INFO] 01:34:09:860 CPU/(14770:14794): PID: 78 - Cache Add - Pagina: 7
+[INFO] 01:34:09:860 CPU/(14770:14794): PID: 78 - TLB HIT - Pagina: 0
+[INFO] 01:34:09:860 CPU/(14770:14794): PID: 78 - Memory Update - Pagina: 0 - Frame: 0
+[INFO] 01:34:09:962 CPU/(14770:14794): PID: 78 - Acción: LEER de cache: pagina 7 desplazamiento 0 - Valor: POKEMON
+[INFO] 01:34:09:963 CPU/(14770:14794): ## PID: 78 - FETCH - Program Counter: 17
+[INFO] 01:34:10:067 CPU/(14770:14794): ## PID: 78 - Ejecutando: READ - 106 1
+[INFO] 01:34:10:069 CPU/(14770:14794): PID: 78 - Cache Miss - Pagina: 3
+[INFO] 01:34:10:070 CPU/(14770:14794): PID: 78 - TLB MISS - Pagina: 3
+[INFO] 01:34:10:372 CPU/(14770:14794): PID: 78 - OBTENER MARCO - Pagina: 3 - Marco: 28
+[INFO] 01:34:10:374 CPU/(14770:14794): PID: 78 - TLB Replace - Pagina: 6 -> 3
+[INFO] 01:34:10:476 CPU/(14770:14794): PID: 78 - Cache Replace - Pagina: 1 -> 3
+[INFO] 01:34:10:478 CPU/(14770:14794): PID: 78 - Cache Add - Pagina: 3
+[INFO] 01:34:10:479 CPU/(14770:14794): PID: 78 - TLB HIT - Pagina: 1
+[INFO] 01:34:10:480 CPU/(14770:14794): PID: 78 - Memory Update - Pagina: 1 - Frame: 26
+[INFO] 01:34:10:582 CPU/(14770:14794): PID: 78 - Acción: LEER de cache: pagina 3 desplazamiento 10 - Valor: 2
+[INFO] 01:34:10:583 CPU/(14770:14794): ## PID: 78 - FETCH - Program Counter: 18
+[INFO] 01:34:10:687 CPU/(14770:14794): ## PID: 78 - Ejecutando: NOOP
+[INFO] 01:34:10:688 CPU/(14770:14794): ## PID: 78 - FETCH - Program Counter: 19
+[INFO] 01:34:10:792 CPU/(14770:14794): ## PID: 78 - Ejecutando: NOOP
+[INFO] 01:34:10:794 CPU/(14770:14794): ## PID: 78 - FETCH - Program Counter: 20
+[INFO] 01:34:10:897 CPU/(14770:14794): ## PID: 78 - Ejecutando: READ - 96 11
+[INFO] 01:34:10:899 CPU/(14770:14794): PID: 78 - Cache Hit - Pagina: 3
+[INFO] 01:34:10:900 CPU/(14770:14794): PID: 78 - Acción: LEER de cache: pagina 3 desplazamiento 0 - Valor: LA_SWITCH_2
+[INFO] 01:34:10:902 CPU/(14770:14794): ## PID: 78 - FETCH - Program Counter: 21
+[INFO] 01:34:11:007 CPU/(14770:14794): ## PID: 78 - Ejecutando: READ - 224 15
+[INFO] 01:34:11:009 CPU/(14770:14794): PID: 78 - Cache Hit - Pagina: 7
+[INFO] 01:34:11:010 CPU/(14770:14794): PID: 78 - Acción: LEER de cache: pagina 7 desplazamiento 0 - Valor: POKEMON_LEGENDS
+[INFO] 01:34:11:012 CPU/(14770:14794): ## PID: 78 - FETCH - Program Counter: 22
+[INFO] 01:34:11:114 CPU/(14770:14794): ## PID: 78 - Ejecutando: READ - 0 17
+[INFO] 01:34:11:117 CPU/(14770:14794): PID: 78 - Cache Miss - Pagina: 0
+[INFO] 01:34:11:119 CPU/(14770:14794): PID: 78 - TLB HIT - Pagina: 0
+[INFO] 01:34:11:222 CPU/(14770:14794): PID: 78 - Cache Replace - Pagina: 3 -> 0
+[INFO] 01:34:11:223 CPU/(14770:14794): PID: 78 - Cache Add - Pagina: 0
+[INFO] 01:34:11:225 CPU/(14770:14794): PID: 78 - Acción: LEER de cache: pagina 0 desplazamiento 0 - Valor: PRUEBA_DE_MEMORIA
+[INFO] 01:34:11:227 CPU/(14770:14794): ## PID: 78 - FETCH - Program Counter: 23
+[INFO] 01:34:11:330 CPU/(14770:14794): ## PID: 78 - Ejecutando: NOOP
+[INFO] 01:34:11:331 CPU/(14770:14794): ## PID: 78 - FETCH - Program Counter: 24
+[INFO] 01:34:11:441 CPU/(14770:14794): ## PID: 78 - Ejecutando: IO - DISCO 999999
