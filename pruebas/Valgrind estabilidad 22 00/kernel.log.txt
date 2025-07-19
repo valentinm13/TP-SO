@@ -1,0 +1,608 @@
+[INFO] 00:28:52:468 KERNEL/(9240:9474): Registrada IO con nombre 'DISCO' y fd 10
+[INFO] 00:29:03:002 KERNEL/(9240:9572): Registrada IO con nombre 'DISCO' y fd 19
+[INFO] 00:29:11:685 KERNEL/(9240:9670): Registrada IO con nombre 'DISCO' y fd 20
+[INFO] 00:29:20:400 KERNEL/(9240:9728): Registrada IO con nombre 'DISCO' y fd 21
+[INFO] 00:33:03:236 KERNEL/(9240:10016): ## (0) Se crea el proceso - ESTABILIDAD_GENERAL - Estado: NEW
+[INFO] 00:33:04:141 KERNEL/(9240:10016): Se confirmó la solicitud, se pudo agregar el proceso con pid 0
+[INFO] 00:33:04:179 KERNEL/(9240:10016): ## (<0>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:04:360 KERNEL/(9240:9261): ## (<0>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:05:112 KERNEL/(9240:9329): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:05:147 KERNEL/(9240:10039): ## (1) Se crea el proceso - PLANI_CP_FIN_LARGO - Estado: NEW
+[INFO] 00:33:05:252 KERNEL/(9240:9329): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:05:291 KERNEL/(9240:10039): Se confirmó la solicitud, se pudo agregar el proceso con pid 1
+[INFO] 00:33:05:292 KERNEL/(9240:10039): ## (<1>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:05:294 KERNEL/(9240:9261): ## (<1>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:05:295 KERNEL/(9240:10044): ## (2) Se crea el proceso - PLANI_CP_FIN_LARGO - Estado: NEW
+[INFO] 00:33:06:189 KERNEL/(9240:9329): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:06:233 KERNEL/(9240:10044): Se confirmó la solicitud, se pudo agregar el proceso con pid 2
+[INFO] 00:33:06:234 KERNEL/(9240:10044): ## (<2>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:06:236 KERNEL/(9240:9261): ## (<2>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:06:241 KERNEL/(9240:10063): ## (3) Se crea el proceso - PLANI_CP_LARGO - Estado: NEW
+[INFO] 00:33:06:268 KERNEL/(9240:10063): Se confirmó la solicitud, se pudo agregar el proceso con pid 3
+[INFO] 00:33:06:268 KERNEL/(9240:10063): ## (<3>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:06:272 KERNEL/(9240:9261): ## (<3>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:06:300 KERNEL/(9240:9329): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:06:313 KERNEL/(9240:10065): ## (4) Se crea el proceso - PLANI_CP_LARGO - Estado: NEW
+[INFO] 00:33:06:343 KERNEL/(9240:10065): Se confirmó la solicitud, se pudo agregar el proceso con pid 4
+[INFO] 00:33:06:344 KERNEL/(9240:10065): ## (<4>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:06:412 KERNEL/(9240:9329): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:06:420 KERNEL/(9240:10067): ## (5) Se crea el proceso - PLANI_CP_CORTO - Estado: NEW
+[INFO] 00:33:06:462 KERNEL/(9240:10067): Se confirmó la solicitud, se pudo agregar el proceso con pid 5
+[INFO] 00:33:06:463 KERNEL/(9240:10067): ## (<5>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:06:532 KERNEL/(9240:9329): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:06:541 KERNEL/(9240:10069): ## (6) Se crea el proceso - PLANI_LYM_IO - Estado: NEW
+[INFO] 00:33:06:578 KERNEL/(9240:10069): Se confirmó la solicitud, se pudo agregar el proceso con pid 6
+[INFO] 00:33:06:578 KERNEL/(9240:10069): ## (<6>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:06:639 KERNEL/(9240:9329): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:06:647 KERNEL/(9240:10071): ## (7) Se crea el proceso - PLANI_LYM_IO - Estado: NEW
+[INFO] 00:33:06:674 KERNEL/(9240:10071): Se confirmó la solicitud, se pudo agregar el proceso con pid 7
+[INFO] 00:33:06:674 KERNEL/(9240:10071): ## (<7>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:06:746 KERNEL/(9240:9329): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:06:755 KERNEL/(9240:10073): ## (8) Se crea el proceso - PLANI_LYM_IO - Estado: NEW
+[INFO] 00:33:06:776 KERNEL/(9240:10073): Se confirmó la solicitud, se pudo agregar el proceso con pid 8
+[INFO] 00:33:06:776 KERNEL/(9240:10073): ## (<8>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:06:855 KERNEL/(9240:9329): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:06:862 KERNEL/(9240:10075): ## (9) Se crea el proceso - PLANI_LYM_IO - Estado: NEW
+[INFO] 00:33:06:881 KERNEL/(9240:9421): ## (1) - Solicitó syscall: IO
+[INFO] 00:33:06:915 KERNEL/(9240:10075): Se confirmó la solicitud, se pudo agregar el proceso con pid 9
+[INFO] 00:33:06:916 KERNEL/(9240:10075): ## (<9>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:06:924 KERNEL/(9240:10078): ## (<1>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:06:983 KERNEL/(9240:9329): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:07:005 KERNEL/(9240:10083): ## (10) Se crea el proceso - PLANI_LYM_CPU - Estado: NEW
+[INFO] 00:33:07:058 KERNEL/(9240:9261): ## (<4>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:07:067 KERNEL/(9240:10078): ## (1) - Bloqueado por IO: DISCO
+[INFO] 00:33:07:095 KERNEL/(9240:9329): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:07:142 KERNEL/(9240:10083): Se confirmó la solicitud, se pudo agregar el proceso con pid 10
+[INFO] 00:33:07:143 KERNEL/(9240:10083): ## (<10>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:07:144 KERNEL/(9240:10090): ## (11) Se crea el proceso - PLANI_LYM_IO - Estado: NEW
+[INFO] 00:33:07:183 KERNEL/(9240:10090): Se confirmó la solicitud, se pudo agregar el proceso con pid 11
+[INFO] 00:33:07:183 KERNEL/(9240:10090): ## (<11>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:07:189 KERNEL/(9240:9329): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:07:194 KERNEL/(9240:10098): ## (12) Se crea el proceso - PLANI_LYM_IO - Estado: NEW
+[INFO] 00:33:07:227 KERNEL/(9240:10098): Se confirmó la solicitud, se pudo agregar el proceso con pid 12
+[INFO] 00:33:07:230 KERNEL/(9240:10098): ## (<12>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:07:296 KERNEL/(9240:9329): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:07:315 KERNEL/(9240:10102): ## (13) Se crea el proceso - PLANI_LYM_IO - Estado: NEW
+[INFO] 00:33:07:346 KERNEL/(9240:10102): Se confirmó la solicitud, se pudo agregar el proceso con pid 13
+[INFO] 00:33:07:346 KERNEL/(9240:10102): ## (<13>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:07:403 KERNEL/(9240:9329): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:07:411 KERNEL/(9240:10106): ## (14) Se crea el proceso - MEMORIA_BASE - Estado: NEW
+[INFO] 00:33:07:447 KERNEL/(9240:9387): ## (2) - Solicitó syscall: IO
+[INFO] 00:33:07:461 KERNEL/(9240:9459): ## (3) - Solicitó syscall: IO
+[INFO] 00:33:07:464 KERNEL/(9240:10108): ## (<2>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:07:503 KERNEL/(9240:9261): ## (<5>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:07:511 KERNEL/(9240:9329): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:07:516 KERNEL/(9240:10108): ## (2) - Bloqueado por IO: DISCO
+[INFO] 00:33:07:519 KERNEL/(9240:10106): Se confirmó la solicitud, se pudo agregar el proceso con pid 14
+[INFO] 00:33:07:520 KERNEL/(9240:10106): ## (<14>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:07:525 KERNEL/(9240:10111): ## (15) Se crea el proceso - MEMORIA_BASE - Estado: NEW
+[INFO] 00:33:07:528 KERNEL/(9240:10110): ## (<3>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:07:529 KERNEL/(9240:10110): ## (3) - Bloqueado por IO: DISCO
+[INFO] 00:33:07:530 KERNEL/(9240:9261): ## (<6>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:07:599 KERNEL/(9240:10111): Se confirmó la solicitud, se pudo agregar el proceso con pid 15
+[INFO] 00:33:07:599 KERNEL/(9240:10111): ## (<15>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:07:620 KERNEL/(9240:9329): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:07:629 KERNEL/(9240:10114): ## (16) Se crea el proceso - MEMORIA_IO - Estado: NEW
+[INFO] 00:33:07:666 KERNEL/(9240:10114): Se confirmó la solicitud, se pudo agregar el proceso con pid 16
+[INFO] 00:33:07:667 KERNEL/(9240:10114): ## (<16>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:07:725 KERNEL/(9240:9421): ## (4) - Solicitó syscall: IO
+[INFO] 00:33:07:733 KERNEL/(9240:9329): ## (0) - Solicitó syscall: IO
+[INFO] 00:33:07:743 KERNEL/(9240:9459): ## (6) - Solicitó syscall: IO
+[INFO] 00:33:07:746 KERNEL/(9240:10120): ## (<4>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:07:752 KERNEL/(9240:9261): ## (<7>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:07:756 KERNEL/(9240:10120): ## (4) - Bloqueado por IO: DISCO
+[INFO] 00:33:07:759 KERNEL/(9240:10122): ## (<0>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:07:761 KERNEL/(9240:9261): ## (<8>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:07:765 KERNEL/(9240:10122): ## (0) - Bloqueado por IO: DISCO
+[INFO] 00:33:07:767 KERNEL/(9240:10123): ## (<6>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:07:768 KERNEL/(9240:9261): ## (<9>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:07:771 KERNEL/(9240:10123): ## (6) - Bloqueado por IO: DISCO
+[INFO] 00:33:07:867 KERNEL/(9240:9387): ## (5) - Solicitó syscall: IO
+[INFO] 00:33:07:871 KERNEL/(9240:10136): ## (<5>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:07:888 KERNEL/(9240:9261): ## (<10>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:07:895 KERNEL/(9240:10136): ## (5) - Bloqueado por IO: DISCO
+[INFO] 00:33:07:963 KERNEL/(9240:9421): ## (7) - Solicitó syscall: IO
+[INFO] 00:33:07:968 KERNEL/(9240:10140): ## (<7>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:07:974 KERNEL/(9240:9261): ## (<11>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:07:979 KERNEL/(9240:10140): ## (7) - Bloqueado por IO: DISCO
+[INFO] 00:33:07:983 KERNEL/(9240:9459): ## (9) - Solicitó syscall: IO
+[INFO] 00:33:07:989 KERNEL/(9240:10141): ## (<9>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:07:995 KERNEL/(9240:9261): ## (<12>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:08:000 KERNEL/(9240:9329): ## (8) - Solicitó syscall: IO
+[INFO] 00:33:08:002 KERNEL/(9240:10141): ## (9) - Bloqueado por IO: DISCO
+[INFO] 00:33:08:006 KERNEL/(9240:10142): ## (<8>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:08:010 KERNEL/(9240:9261): ## (<13>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:08:014 KERNEL/(9240:10142): ## (8) - Bloqueado por IO: DISCO
+[INFO] 00:33:08:187 KERNEL/(9240:9421): ## (11) - Solicitó syscall: IO
+[INFO] 00:33:08:192 KERNEL/(9240:10146): ## (<11>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:08:197 KERNEL/(9240:9261): ## (<14>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:08:205 KERNEL/(9240:10146): ## (11) - Bloqueado por IO: DISCO
+[INFO] 00:33:08:206 KERNEL/(9240:9459): ## (12) - Solicitó syscall: IO
+[INFO] 00:33:08:215 KERNEL/(9240:10149): ## (<12>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:08:221 KERNEL/(9240:9329): ## (13) - Solicitó syscall: IO
+[INFO] 00:33:08:223 KERNEL/(9240:9261): ## (<15>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:08:228 KERNEL/(9240:10149): ## (12) - Bloqueado por IO: DISCO
+[INFO] 00:33:08:230 KERNEL/(9240:10151): ## (<13>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:08:235 KERNEL/(9240:9261): ## (<16>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:08:240 KERNEL/(9240:10151): ## (13) - Bloqueado por IO: DISCO
+[INFO] 00:33:10:150 KERNEL/(9240:9474): ## (1) finalizó IO y pasa a READY.
+[INFO] 00:33:11:892 KERNEL/(9240:9329): ## (16) - Solicitó syscall: IO
+[INFO] 00:33:12:974 KERNEL/(9240:10236): Se confirmó la solicitud, se pudo suspender el proceso con pid 1
+[INFO] 00:33:12:978 KERNEL/(9240:10236): ## (<1>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:12:987 KERNEL/(9240:9474): ## (<1>) Pasa del estado <SUSP.BLOCKED> al estado <SUSP.READY>
+[INFO] 00:33:13:012 KERNEL/(9240:10248): Se confirmó la solicitud, se pudo suspender el proceso con pid 2
+[INFO] 00:33:13:012 KERNEL/(9240:10248): ## (<2>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:14:272 KERNEL/(9240:10250): Se confirmó la solicitud, se pudo suspender el proceso con pid 3
+[INFO] 00:33:14:278 KERNEL/(9240:10250): ## (<3>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:14:893 KERNEL/(9240:10251): Se confirmó la solicitud, se pudo suspender el proceso con pid 4
+[INFO] 00:33:14:898 KERNEL/(9240:10251): ## (<4>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:15:819 KERNEL/(9240:10268): Se confirmó la solicitud, se pudo suspender el proceso con pid 0
+[INFO] 00:33:15:820 KERNEL/(9240:9387): ## (10) - Solicitó syscall: EXIT
+[INFO] 00:33:15:821 KERNEL/(9240:10272): Se confirmó la solicitud, se pudo suspender el proceso con pid 6
+[INFO] 00:33:15:824 KERNEL/(9240:10268): ## (<0>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:16:442 KERNEL/(9240:9474): Se confirmó la solicitud, se pudo des-suspender el proceso con pid 1
+[INFO] 00:33:16:442 KERNEL/(9240:10314): Se confirmó la solicitud, se pudo suspender el proceso con pid 5
+[INFO] 00:33:16:443 KERNEL/(9240:10272): ## (<6>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:16:447 KERNEL/(9240:9474): ## (<1>) Pasa del estado <SUSP.READY> al estado <READY>
+[INFO] 00:33:16:447 KERNEL/(9240:10314): ## (<5>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:16:563 KERNEL/(9240:10444): ## (<10>) Pasa del estado <EXEC> al estado <EXIT>
+[INFO] 00:33:16:564 KERNEL/(9240:9572): ## (2) finalizó IO y pasa a READY.
+[INFO] 00:33:16:611 KERNEL/(9240:9261): ## (<1>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:16:613 KERNEL/(9240:9572): ## (<2>) Pasa del estado <SUSP.BLOCKED> al estado <SUSP.READY>
+[INFO] 00:33:16:670 KERNEL/(9240:10444): Se confirmó la solicitud, se pudo finalizar el proceso con pid 10
+[INFO] 00:33:16:672 KERNEL/(9240:10444): ## (<10>) - Finaliza el proceso
+[INFO] 00:33:16:679 KERNEL/(9240:10444): ## (10) - Métricas de estado: NEW (1) (159), READY (1) (744), EXEC (1) (8720), EXIT (1) (0)
+[INFO] 00:33:16:778 KERNEL/(9240:10317): Se confirmó la solicitud, se pudo suspender el proceso con pid 7
+[INFO] 00:33:16:780 KERNEL/(9240:10317): ## (<7>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:17:249 KERNEL/(9240:9387): ## (1) - Solicitó syscall: IO
+[INFO] 00:33:17:408 KERNEL/(9240:10355): Se confirmó la solicitud, se pudo suspender el proceso con pid 9
+[INFO] 00:33:17:408 KERNEL/(9240:10386): Se confirmó la solicitud, se pudo suspender el proceso con pid 8
+[INFO] 00:33:17:410 KERNEL/(9240:10355): ## (<9>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:17:412 KERNEL/(9240:10386): ## (<8>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:18:392 KERNEL/(9240:9421): ## (14) - Solicitó syscall: IO
+[INFO] 00:33:18:925 KERNEL/(9240:10404): Se confirmó la solicitud, se pudo suspender el proceso con pid 11
+[INFO] 00:33:18:927 KERNEL/(9240:10404): ## (<11>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:19:005 KERNEL/(9240:10425): Se confirmó la solicitud, se pudo suspender el proceso con pid 12
+[INFO] 00:33:19:006 KERNEL/(9240:10427): Se confirmó la solicitud, se pudo suspender el proceso con pid 13
+[INFO] 00:33:19:006 KERNEL/(9240:10425): ## (<12>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:19:010 KERNEL/(9240:10427): ## (<13>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:19:146 KERNEL/(9240:9572): Se confirmó la solicitud, se pudo des-suspender el proceso con pid 2
+[INFO] 00:33:19:147 KERNEL/(9240:9572): ## (<2>) Pasa del estado <SUSP.READY> al estado <READY>
+[INFO] 00:33:19:307 KERNEL/(9240:9670): ## (3) finalizó IO y pasa a READY.
+[INFO] 00:33:19:438 KERNEL/(9240:9670): ## (<3>) Pasa del estado <SUSP.BLOCKED> al estado <SUSP.READY>
+[INFO] 00:33:21:162 KERNEL/(9240:9459): ## (15) - Solicitó syscall: IO
+[INFO] 00:33:21:955 KERNEL/(9240:9670): Se confirmó la solicitud, se pudo des-suspender el proceso con pid 3
+[INFO] 00:33:21:957 KERNEL/(9240:9670): ## (<3>) Pasa del estado <SUSP.READY> al estado <READY>
+[INFO] 00:33:21:960 KERNEL/(9240:9728): ## (4) finalizó IO y pasa a READY.
+[INFO] 00:33:21:961 KERNEL/(9240:9728): ## (<4>) Pasa del estado <SUSP.BLOCKED> al estado <SUSP.READY>
+[INFO] 00:33:24:477 KERNEL/(9240:9728): Se confirmó la solicitud, se pudo des-suspender el proceso con pid 4
+[INFO] 00:33:24:478 KERNEL/(9240:9728): ## (<4>) Pasa del estado <SUSP.READY> al estado <READY>
+[INFO] 00:33:24:482 KERNEL/(9240:10287): ## (<16>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:24:483 KERNEL/(9240:10287): ## (16) - Bloqueado por IO: DISCO
+[INFO] 00:33:24:483 KERNEL/(9240:9261): ## (<4>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:24:485 KERNEL/(9240:9474): ## (0) finalizó IO y pasa a READY.
+[INFO] 00:33:24:485 KERNEL/(9240:9474): ## (<0>) Pasa del estado <SUSP.BLOCKED> al estado <SUSP.READY>
+[INFO] 00:33:25:234 KERNEL/(9240:9329): ## (4) - Solicitó syscall: IO
+[INFO] 00:33:27:000 KERNEL/(9240:9474): Se confirmó la solicitud, se pudo des-suspender el proceso con pid 0
+[INFO] 00:33:27:003 KERNEL/(9240:9474): ## (<0>) Pasa del estado <SUSP.READY> al estado <READY>
+[INFO] 00:33:27:015 KERNEL/(9240:10463): ## (<1>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:27:017 KERNEL/(9240:9261): ## (<2>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:27:018 KERNEL/(9240:10463): ## (1) - Bloqueado por IO: DISCO
+[INFO] 00:33:27:020 KERNEL/(9240:10505): ## (<14>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:27:023 KERNEL/(9240:10505): ## (14) - Bloqueado por IO: DISCO
+[INFO] 00:33:27:024 KERNEL/(9240:9261): ## (<3>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:27:029 KERNEL/(9240:10562): ## (<15>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:27:113 KERNEL/(9240:10562): ## (15) - Bloqueado por IO: DISCO
+[INFO] 00:33:27:114 KERNEL/(9240:9261): ## (<0>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:27:117 KERNEL/(9240:9670): ## (5) finalizó IO y pasa a READY.
+[INFO] 00:33:27:118 KERNEL/(9240:9670): ## (<5>) Pasa del estado <SUSP.BLOCKED> al estado <SUSP.READY>
+[INFO] 00:33:27:462 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:27:580 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:27:663 KERNEL/(9240:9387): ## (2) - Solicitó syscall: IO
+[INFO] 00:33:27:692 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:28:321 KERNEL/(9240:9421): ## (3) - Solicitó syscall: IO
+[INFO] 00:33:28:869 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:29:369 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:29:603 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:30:059 KERNEL/(9240:9670): Se confirmó la solicitud, se pudo des-suspender el proceso con pid 5
+[INFO] 00:33:30:059 KERNEL/(9240:10714): Se confirmó la solicitud, se pudo suspender el proceso con pid 16
+[INFO] 00:33:30:568 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:30:568 KERNEL/(9240:9670): ## (<5>) Pasa del estado <SUSP.READY> al estado <READY>
+[INFO] 00:33:30:570 KERNEL/(9240:10661): ## (<4>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:30:570 KERNEL/(9240:10713): ## (17) Se crea el proceso - PLANI_CP_FIN_LARGO - Estado: NEW
+[INFO] 00:33:31:388 KERNEL/(9240:10713): Se confirmó la solicitud, se pudo agregar el proceso con pid 17
+[INFO] 00:33:31:389 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:31:390 KERNEL/(9240:10714): ## (<16>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:31:392 KERNEL/(9240:10713): ## (<17>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:31:743 KERNEL/(9240:10716): ## (18) Se crea el proceso - PLANI_CP_FIN_LARGO - Estado: NEW
+[INFO] 00:33:31:745 KERNEL/(9240:10661): ## (4) - Bloqueado por IO: DISCO
+[INFO] 00:33:31:745 KERNEL/(9240:9261): ## (<17>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:31:748 KERNEL/(9240:10717): ## (<2>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:31:749 KERNEL/(9240:10717): ## (2) - Bloqueado por IO: DISCO
+[INFO] 00:33:31:751 KERNEL/(9240:10775): ## (<3>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:31:752 KERNEL/(9240:10775): ## (3) - Bloqueado por IO: DISCO
+[INFO] 00:33:31:752 KERNEL/(9240:9572): ## (6) finalizó IO y pasa a READY.
+[INFO] 00:33:31:755 KERNEL/(9240:9261): ## (<5>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:31:782 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:31:786 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:31:795 KERNEL/(9240:10716): Se confirmó la solicitud, se pudo agregar el proceso con pid 18
+[INFO] 00:33:31:796 KERNEL/(9240:10716): ## (<18>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:31:797 KERNEL/(9240:9261): ## (<18>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:31:797 KERNEL/(9240:10768): ## (19) Se crea el proceso - PLANI_CP_LARGO - Estado: NEW
+[INFO] 00:33:31:806 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:31:809 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:31:812 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:32:254 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:32:650 KERNEL/(9240:10768): Se confirmó la solicitud, se pudo agregar el proceso con pid 19
+[INFO] 00:33:32:651 KERNEL/(9240:10768): ## (<19>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:32:653 KERNEL/(9240:10811): ## (20) Se crea el proceso - PLANI_CP_LARGO - Estado: NEW
+[INFO] 00:33:32:657 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:32:662 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:33:33:354 KERNEL/(9240:10811): Se confirmó la solicitud, se pudo agregar el proceso con pid 20
+[INFO] 00:33:33:354 KERNEL/(9240:9387): ## (5) - Solicitó syscall: IO
+[INFO] 00:33:33:355 KERNEL/(9240:9329): ## (17) - Solicitó syscall: IO
+[INFO] 00:33:33:355 KERNEL/(9240:9421): ## (18) - Solicitó syscall: IO
+[INFO] 00:33:33:357 KERNEL/(9240:10811): ## (<20>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:33:678 KERNEL/(9240:9459): ## (0) - Solicitó syscall: IO
+[INFO] 00:33:34:261 KERNEL/(9240:10844): Se confirmó la solicitud, se pudo suspender el proceso con pid 1
+[INFO] 00:33:34:262 KERNEL/(9240:10812): ## (21) Se crea el proceso - PLANI_CP_CORTO - Estado: NEW
+[INFO] 00:33:34:749 KERNEL/(9240:10857): Se confirmó la solicitud, se pudo suspender el proceso con pid 14
+[INFO] 00:33:34:750 KERNEL/(9240:10844): ## (<1>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:35:092 KERNEL/(9240:10870): Se confirmó la solicitud, se pudo suspender el proceso con pid 15
+[INFO] 00:33:35:094 KERNEL/(9240:10857): ## (<14>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:35:096 KERNEL/(9240:10870): ## (<15>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:35:753 KERNEL/(9240:10812): Se confirmó la solicitud, se pudo agregar el proceso con pid 21
+[INFO] 00:33:36:217 KERNEL/(9240:10812): ## (<21>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:36:221 KERNEL/(9240:10819): ## (22) Se crea el proceso - PLANI_LYM_IO - Estado: NEW
+[INFO] 00:33:36:253 KERNEL/(9240:10819): Se confirmó la solicitud, se pudo agregar el proceso con pid 22
+[INFO] 00:33:36:254 KERNEL/(9240:10819): ## (<22>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:36:257 KERNEL/(9240:10851): ## (23) Se crea el proceso - PLANI_LYM_IO - Estado: NEW
+[INFO] 00:33:36:287 KERNEL/(9240:10851): Se confirmó la solicitud, se pudo agregar el proceso con pid 23
+[INFO] 00:33:36:288 KERNEL/(9240:10851): ## (<23>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:36:290 KERNEL/(9240:9572): ## (<6>) Pasa del estado <SUSP.BLOCKED> al estado <SUSP.READY>
+[INFO] 00:33:38:263 KERNEL/(9240:10963): Se confirmó la solicitud, se pudo suspender el proceso con pid 4
+[INFO] 00:33:38:265 KERNEL/(9240:10963): ## (<4>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:38:723 KERNEL/(9240:10975): Se confirmó la solicitud, se pudo suspender el proceso con pid 2
+[INFO] 00:33:38:725 KERNEL/(9240:10975): ## (<2>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:38:786 KERNEL/(9240:11019): Se confirmó la solicitud, se pudo suspender el proceso con pid 3
+[INFO] 00:33:38:787 KERNEL/(9240:11019): ## (<3>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:38:818 KERNEL/(9240:9572): Se confirmó la solicitud, se pudo des-suspender el proceso con pid 6
+[INFO] 00:33:38:820 KERNEL/(9240:9572): ## (<6>) Pasa del estado <SUSP.READY> al estado <READY>
+[INFO] 00:33:38:824 KERNEL/(9240:10869): ## (24) Se crea el proceso - PLANI_LYM_IO - Estado: NEW
+[INFO] 00:33:38:827 KERNEL/(9240:10924): ## (<18>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:38:828 KERNEL/(9240:10924): ## (18) - Bloqueado por IO: DISCO
+[INFO] 00:33:38:829 KERNEL/(9240:9261): ## (<19>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:38:833 KERNEL/(9240:10946): ## (<17>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:38:834 KERNEL/(9240:10946): ## (17) - Bloqueado por IO: DISCO
+[INFO] 00:33:38:834 KERNEL/(9240:9728): ## (7) finalizó IO y pasa a READY.
+[INFO] 00:33:38:971 KERNEL/(9240:9261): ## (<20>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:38:981 KERNEL/(9240:10869): Se confirmó la solicitud, se pudo agregar el proceso con pid 24
+[INFO] 00:33:38:981 KERNEL/(9240:10869): ## (<24>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:38:982 KERNEL/(9240:10874): ## (25) Se crea el proceso - PLANI_LYM_IO - Estado: NEW
+[INFO] 00:33:39:063 KERNEL/(9240:10874): Se confirmó la solicitud, se pudo agregar el proceso con pid 25
+[INFO] 00:33:39:064 KERNEL/(9240:10874): ## (<25>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:39:066 KERNEL/(9240:10875): ## (26) Se crea el proceso - PLANI_LYM_CPU - Estado: NEW
+[INFO] 00:33:39:166 KERNEL/(9240:10875): Se confirmó la solicitud, se pudo agregar el proceso con pid 26
+[INFO] 00:33:39:166 KERNEL/(9240:10875): ## (<26>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:39:167 KERNEL/(9240:10876): ## (27) Se crea el proceso - PLANI_LYM_IO - Estado: NEW
+[INFO] 00:33:39:244 KERNEL/(9240:10876): Se confirmó la solicitud, se pudo agregar el proceso con pid 27
+[INFO] 00:33:39:244 KERNEL/(9240:10876): ## (<27>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:39:246 KERNEL/(9240:10877): ## (28) Se crea el proceso - PLANI_LYM_IO - Estado: NEW
+[INFO] 00:33:39:360 KERNEL/(9240:10877): Se confirmó la solicitud, se pudo agregar el proceso con pid 28
+[INFO] 00:33:39:361 KERNEL/(9240:10877): ## (<28>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:39:363 KERNEL/(9240:10878): ## (29) Se crea el proceso - PLANI_LYM_IO - Estado: NEW
+[INFO] 00:33:39:439 KERNEL/(9240:10878): Se confirmó la solicitud, se pudo agregar el proceso con pid 29
+[INFO] 00:33:39:439 KERNEL/(9240:10878): ## (<29>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:39:441 KERNEL/(9240:10880): ## (30) Se crea el proceso - MEMORIA_BASE - Estado: NEW
+[INFO] 00:33:39:576 KERNEL/(9240:10880): Se confirmó la solicitud, se pudo agregar el proceso con pid 30
+[INFO] 00:33:39:577 KERNEL/(9240:10880): ## (<30>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:39:578 KERNEL/(9240:10882): ## (31) Se crea el proceso - MEMORIA_BASE - Estado: NEW
+[INFO] 00:33:39:673 KERNEL/(9240:9421): ## (19) - Solicitó syscall: IO
+[INFO] 00:33:39:675 KERNEL/(9240:9329): ## (20) - Solicitó syscall: IO
+[INFO] 00:33:39:702 KERNEL/(9240:10882): Se confirmó la solicitud, se pudo agregar el proceso con pid 31
+[INFO] 00:33:39:703 KERNEL/(9240:10882): ## (<31>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:39:704 KERNEL/(9240:10921): ## (32) Se crea el proceso - MEMORIA_IO - Estado: NEW
+[INFO] 00:33:39:731 KERNEL/(9240:10921): Se confirmó la solicitud, se pudo agregar el proceso con pid 32
+[INFO] 00:33:39:732 KERNEL/(9240:10921): ## (<32>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:33:40:202 KERNEL/(9240:9728): ## (<7>) Pasa del estado <SUSP.BLOCKED> al estado <SUSP.READY>
+[INFO] 00:33:42:723 KERNEL/(9240:9728): Se confirmó la solicitud, se pudo des-suspender el proceso con pid 7
+[INFO] 00:33:42:728 KERNEL/(9240:9728): ## (<7>) Pasa del estado <SUSP.READY> al estado <READY>
+[INFO] 00:33:42:752 KERNEL/(9240:10962): ## (<0>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:42:758 KERNEL/(9240:9261): ## (<21>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:42:763 KERNEL/(9240:10962): ## (0) - Bloqueado por IO: DISCO
+[INFO] 00:33:42:766 KERNEL/(9240:11012): ## (<5>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:42:767 KERNEL/(9240:11012): ## (5) - Bloqueado por IO: DISCO
+[INFO] 00:33:42:768 KERNEL/(9240:9474): ## (9) finalizó IO y pasa a READY.
+[INFO] 00:33:42:769 KERNEL/(9240:9474): ## (<9>) Pasa del estado <SUSP.BLOCKED> al estado <SUSP.READY>
+[INFO] 00:33:42:772 KERNEL/(9240:9261): ## (<22>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:42:992 KERNEL/(9240:9387): ## (22) - Solicitó syscall: IO
+[INFO] 00:33:43:077 KERNEL/(9240:9459): ## (21) - Solicitó syscall: IO
+[INFO] 00:33:44:361 KERNEL/(9240:11181): Se confirmó la solicitud, se pudo suspender el proceso con pid 18
+[INFO] 00:33:44:362 KERNEL/(9240:11181): ## (<18>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:44:366 KERNEL/(9240:11183): Se confirmó la solicitud, se pudo suspender el proceso con pid 17
+[INFO] 00:33:44:370 KERNEL/(9240:11183): ## (<17>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:45:296 KERNEL/(9240:9474): Se confirmó la solicitud, se pudo des-suspender el proceso con pid 9
+[INFO] 00:33:45:309 KERNEL/(9240:9474): ## (<9>) Pasa del estado <SUSP.READY> al estado <READY>
+[INFO] 00:33:45:329 KERNEL/(9240:11103): ## (<20>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:45:336 KERNEL/(9240:9261): ## (<23>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:45:340 KERNEL/(9240:11103): ## (20) - Bloqueado por IO: DISCO
+[INFO] 00:33:45:341 KERNEL/(9240:11102): ## (<19>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:45:342 KERNEL/(9240:11102): ## (19) - Bloqueado por IO: DISCO
+[INFO] 00:33:45:343 KERNEL/(9240:9670): ## (8) finalizó IO y pasa a READY.
+[INFO] 00:33:45:344 KERNEL/(9240:9670): ## (<8>) Pasa del estado <SUSP.BLOCKED> al estado <SUSP.READY>
+[INFO] 00:33:45:343 KERNEL/(9240:9261): ## (<24>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:45:546 KERNEL/(9240:9329): ## (23) - Solicitó syscall: IO
+[INFO] 00:33:45:670 KERNEL/(9240:9421): ## (24) - Solicitó syscall: IO
+[INFO] 00:33:47:963 KERNEL/(9240:9670): Se confirmó la solicitud, se pudo des-suspender el proceso con pid 8
+[INFO] 00:33:47:972 KERNEL/(9240:9670): ## (<8>) Pasa del estado <SUSP.READY> al estado <READY>
+[INFO] 00:33:47:993 KERNEL/(9240:11191): ## (<22>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:48:005 KERNEL/(9240:9261): ## (<25>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:48:009 KERNEL/(9240:11191): ## (22) - Bloqueado por IO: DISCO
+[INFO] 00:33:48:011 KERNEL/(9240:11197): ## (<21>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:48:012 KERNEL/(9240:11197): ## (21) - Bloqueado por IO: DISCO
+[INFO] 00:33:48:012 KERNEL/(9240:11293): ## (<23>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:48:013 KERNEL/(9240:11293): ## (23) - Bloqueado por IO: DISCO
+[INFO] 00:33:48:013 KERNEL/(9240:11306): ## (<24>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:48:014 KERNEL/(9240:11306): ## (24) - Bloqueado por IO: DISCO
+[INFO] 00:33:48:016 KERNEL/(9240:9261): ## (<26>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:48:021 KERNEL/(9240:9261): ## (<27>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:48:029 KERNEL/(9240:9261): ## (<28>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:48:212 KERNEL/(9240:9387): ## (25) - Solicitó syscall: IO
+[INFO] 00:33:48:218 KERNEL/(9240:11355): ## (<25>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:48:228 KERNEL/(9240:9261): ## (<29>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:48:233 KERNEL/(9240:9459): ## (27) - Solicitó syscall: IO
+[INFO] 00:33:48:235 KERNEL/(9240:11355): ## (25) - Bloqueado por IO: DISCO
+[INFO] 00:33:48:237 KERNEL/(9240:11356): ## (<27>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:48:257 KERNEL/(9240:9261): ## (<30>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:48:261 KERNEL/(9240:11356): ## (27) - Bloqueado por IO: DISCO
+[INFO] 00:33:48:285 KERNEL/(9240:11308): Se confirmó la solicitud, se pudo suspender el proceso con pid 5
+[INFO] 00:33:48:286 KERNEL/(9240:11308): ## (<5>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:48:437 KERNEL/(9240:11307): Se confirmó la solicitud, se pudo suspender el proceso con pid 0
+[INFO] 00:33:48:437 KERNEL/(9240:9329): ## (28) - Solicitó syscall: IO
+[INFO] 00:33:48:438 KERNEL/(9240:11307): ## (<0>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:48:442 KERNEL/(9240:9387): ## (29) - Solicitó syscall: IO
+[INFO] 00:33:49:221 KERNEL/(9240:11366): ## (<28>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:49:223 KERNEL/(9240:11366): ## (28) - Bloqueado por IO: DISCO
+[INFO] 00:33:49:223 KERNEL/(9240:9261): ## (<31>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:49:225 KERNEL/(9240:9572): ## (11) finalizó IO y pasa a READY.
+[INFO] 00:33:49:226 KERNEL/(9240:9572): ## (<11>) Pasa del estado <SUSP.BLOCKED> al estado <SUSP.READY>
+[INFO] 00:33:52:442 KERNEL/(9240:11365): Se confirmó la solicitud, se pudo suspender el proceso con pid 19
+[INFO] 00:33:52:443 KERNEL/(9240:11364): Se confirmó la solicitud, se pudo suspender el proceso con pid 20
+[INFO] 00:33:52:443 KERNEL/(9240:9572): Se confirmó la solicitud, se pudo des-suspender el proceso con pid 11
+[INFO] 00:33:52:445 KERNEL/(9240:11365): ## (<19>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:52:446 KERNEL/(9240:9572): ## (<11>) Pasa del estado <SUSP.READY> al estado <READY>
+[INFO] 00:33:52:446 KERNEL/(9240:11364): ## (<20>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:52:450 KERNEL/(9240:11404): ## (<29>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:33:52:455 KERNEL/(9240:11404): ## (29) - Bloqueado por IO: DISCO
+[INFO] 00:33:52:455 KERNEL/(9240:9261): ## (<32>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:52:750 KERNEL/(9240:9728): ## (12) finalizó IO y pasa a READY.
+[INFO] 00:33:52:752 KERNEL/(9240:9728): ## (<12>) Pasa del estado <SUSP.BLOCKED> al estado <SUSP.READY>
+[INFO] 00:33:53:605 KERNEL/(9240:11461): Se confirmó la solicitud, se pudo suspender el proceso con pid 22
+[INFO] 00:33:53:612 KERNEL/(9240:11461): ## (<22>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:54:142 KERNEL/(9240:9421): ## (26) - Solicitó syscall: EXIT
+[INFO] 00:33:54:146 KERNEL/(9240:11561): ## (<26>) Pasa del estado <EXEC> al estado <EXIT>
+[INFO] 00:33:54:164 KERNEL/(9240:9261): ## (<7>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:54:194 KERNEL/(9240:11561): Se confirmó la solicitud, se pudo finalizar el proceso con pid 26
+[INFO] 00:33:54:196 KERNEL/(9240:11561): ## (<26>) - Finaliza el proceso
+[INFO] 00:33:54:197 KERNEL/(9240:11561): ## (26) - Métricas de estado: NEW (1) (7380), READY (1) (8850), EXEC (1) (6146), EXIT (1) (0)
+[INFO] 00:33:54:801 KERNEL/(9240:9421): ## (7) - Solicitó syscall: EXIT
+[INFO] 00:33:54:810 KERNEL/(9240:11569): ## (<7>) Pasa del estado <EXEC> al estado <EXIT>
+[INFO] 00:33:54:813 KERNEL/(9240:9261): ## (<11>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:54:843 KERNEL/(9240:11569): Se confirmó la solicitud, se pudo finalizar el proceso con pid 7
+[INFO] 00:33:54:843 KERNEL/(9240:11569): ## (<7>) - Finaliza el proceso
+[INFO] 00:33:54:844 KERNEL/(9240:11569): ## (7) - Métricas de estado: NEW (1) (35), READY (2) (12500), SUSP.READY (1) (2539), BLOCKED (1) (5052), SUSP.BLOCKED (1) (23422), EXEC (2) (866), EXIT (1) (0)
+[INFO] 00:33:55:107 KERNEL/(9240:11464): Se confirmó la solicitud, se pudo suspender el proceso con pid 23
+[INFO] 00:33:55:109 KERNEL/(9240:11464): ## (<23>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:55:425 KERNEL/(9240:9387): ## (32) - Solicitó syscall: IO
+[INFO] 00:33:55:927 KERNEL/(9240:9421): ## (11) - Solicitó syscall: EXIT
+[INFO] 00:33:56:276 KERNEL/(9240:11491): Se confirmó la solicitud, se pudo suspender el proceso con pid 25
+[INFO] 00:33:56:277 KERNEL/(9240:11493): Se confirmó la solicitud, se pudo suspender el proceso con pid 27
+[INFO] 00:33:56:277 KERNEL/(9240:11463): Se confirmó la solicitud, se pudo suspender el proceso con pid 21
+[INFO] 00:33:56:278 KERNEL/(9240:11475): Se confirmó la solicitud, se pudo suspender el proceso con pid 24
+[INFO] 00:33:56:278 KERNEL/(9240:11494): Se confirmó la solicitud, se pudo suspender el proceso con pid 28
+[INFO] 00:33:56:279 KERNEL/(9240:9728): Se confirmó la solicitud, se pudo des-suspender el proceso con pid 12
+[INFO] 00:33:56:720 KERNEL/(9240:11493): ## (<27>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:56:721 KERNEL/(9240:9728): ## (<12>) Pasa del estado <SUSP.READY> al estado <READY>
+[INFO] 00:33:56:722 KERNEL/(9240:9474): ## (13) finalizó IO y pasa a READY.
+[INFO] 00:33:56:723 KERNEL/(9240:9474): ## (<13>) Pasa del estado <SUSP.BLOCKED> al estado <SUSP.READY>
+[INFO] 00:33:56:725 KERNEL/(9240:11494): ## (<28>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:56:726 KERNEL/(9240:11491): ## (<25>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:56:729 KERNEL/(9240:11475): ## (<24>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:56:730 KERNEL/(9240:11463): ## (<21>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:56:757 KERNEL/(9240:11644): ## (<11>) Pasa del estado <EXEC> al estado <EXIT>
+[INFO] 00:33:56:760 KERNEL/(9240:9261): ## (<12>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:56:929 KERNEL/(9240:11644): Se confirmó la solicitud, se pudo finalizar el proceso con pid 11
+[INFO] 00:33:56:930 KERNEL/(9240:11644): ## (<11>) - Finaliza el proceso
+[INFO] 00:33:56:931 KERNEL/(9240:11644): ## (11) - Métricas de estado: NEW (1) (87), READY (2) (3155), SUSP.READY (1) (3222), BLOCKED (1) (7211), SUSP.BLOCKED (1) (30298), EXEC (2) (2167), EXIT (1) (0)
+[INFO] 00:33:57:527 KERNEL/(9240:9421): ## (12) - Solicitó syscall: EXIT
+[INFO] 00:33:57:538 KERNEL/(9240:11652): ## (<12>) Pasa del estado <EXEC> al estado <EXIT>
+[INFO] 00:33:57:540 KERNEL/(9240:9261): ## (<9>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:57:578 KERNEL/(9240:11652): Se confirmó la solicitud, se pudo finalizar el proceso con pid 12
+[INFO] 00:33:57:580 KERNEL/(9240:11652): ## (<12>) - Finaliza el proceso
+[INFO] 00:33:57:583 KERNEL/(9240:11652): ## (12) - Métricas de estado: NEW (1) (42), READY (2) (802), SUSP.READY (1) (3969), BLOCKED (1) (7599), SUSP.BLOCKED (1) (33744), EXEC (2) (1002), EXIT (1) (0)
+[INFO] 00:33:58:177 KERNEL/(9240:9421): ## (9) - Solicitó syscall: EXIT
+[INFO] 00:33:58:180 KERNEL/(9240:11662): ## (<9>) Pasa del estado <EXEC> al estado <EXIT>
+[INFO] 00:33:58:190 KERNEL/(9240:9261): ## (<6>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:58:228 KERNEL/(9240:11662): Se confirmó la solicitud, se pudo finalizar el proceso con pid 9
+[INFO] 00:33:58:229 KERNEL/(9240:11662): ## (<9>) - Finaliza el proceso
+[INFO] 00:33:58:230 KERNEL/(9240:11662): ## (9) - Métricas de estado: NEW (1) (59), READY (2) (13075), SUSP.READY (1) (2550), BLOCKED (1) (5787), SUSP.BLOCKED (1) (25358), EXEC (2) (875), EXIT (1) (0)
+[INFO] 00:33:58:819 KERNEL/(9240:9421): ## (6) - Solicitó syscall: EXIT
+[INFO] 00:33:58:824 KERNEL/(9240:11676): ## (<6>) Pasa del estado <EXEC> al estado <EXIT>
+[INFO] 00:33:58:828 KERNEL/(9240:9261): ## (<8>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:58:852 KERNEL/(9240:11676): Se confirmó la solicitud, se pudo finalizar el proceso con pid 6
+[INFO] 00:33:58:853 KERNEL/(9240:11676): ## (<6>) - Finaliza el proceso
+[INFO] 00:33:58:855 KERNEL/(9240:11676): ## (6) - Métricas de estado: NEW (1) (46), READY (2) (20319), SUSP.READY (1) (2532), BLOCKED (1) (4537), SUSP.BLOCKED (1) (19846), EXEC (2) (872), EXIT (1) (0)
+[INFO] 00:33:59:394 KERNEL/(9240:11632): Se confirmó la solicitud, se pudo suspender el proceso con pid 29
+[INFO] 00:33:59:396 KERNEL/(9240:11632): ## (<29>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:33:59:437 KERNEL/(9240:9474): Se confirmó la solicitud, se pudo des-suspender el proceso con pid 13
+[INFO] 00:33:59:439 KERNEL/(9240:9474): ## (<13>) Pasa del estado <SUSP.READY> al estado <READY>
+[INFO] 00:33:59:555 KERNEL/(9240:9459): ## (30) - Solicitó syscall: IO
+[INFO] 00:33:59:656 KERNEL/(9240:9421): ## (8) - Solicitó syscall: EXIT
+[INFO] 00:33:59:656 KERNEL/(9240:9572): ## (1) finalizó IO y pasa a READY.
+[INFO] 00:33:59:886 KERNEL/(9240:9329): ## (31) - Solicitó syscall: IO
+[INFO] 00:33:59:888 KERNEL/(9240:9572): ## (<1>) Pasa del estado <SUSP.BLOCKED> al estado <SUSP.READY>
+[INFO] 00:33:59:903 KERNEL/(9240:11732): ## (<8>) Pasa del estado <EXEC> al estado <EXIT>
+[INFO] 00:33:59:912 KERNEL/(9240:9261): ## (<13>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:33:59:966 KERNEL/(9240:11732): Se confirmó la solicitud, se pudo finalizar el proceso con pid 8
+[INFO] 00:33:59:967 KERNEL/(9240:11732): ## (<8>) - Finaliza el proceso
+[INFO] 00:33:59:968 KERNEL/(9240:11732): ## (8) - Métricas de estado: NEW (1) (30), READY (2) (11830), SUSP.READY (1) (2640), BLOCKED (1) (6275), SUSP.BLOCKED (1) (27929), EXEC (2) (1326), EXIT (1) (0)
+[INFO] 00:34:00:548 KERNEL/(9240:9421): ## (13) - Solicitó syscall: EXIT
+[INFO] 00:34:00:553 KERNEL/(9240:11773): ## (<13>) Pasa del estado <EXEC> al estado <EXIT>
+[INFO] 00:34:00:587 KERNEL/(9240:11773): Se confirmó la solicitud, se pudo finalizar el proceso con pid 13
+[INFO] 00:34:00:589 KERNEL/(9240:11773): ## (<13>) - Finaliza el proceso
+[INFO] 00:34:00:591 KERNEL/(9240:11773): ## (13) - Métricas de estado: NEW (1) (50), READY (2) (1133), SUSP.READY (1) (2719), BLOCKED (1) (8206), SUSP.BLOCKED (1) (37715), EXEC (2) (868), EXIT (1) (0)
+[INFO] 00:34:02:454 KERNEL/(9240:9572): Se confirmó la solicitud, se pudo des-suspender el proceso con pid 1
+[INFO] 00:34:02:456 KERNEL/(9240:9572): ## (<1>) Pasa del estado <SUSP.READY> al estado <READY>
+[INFO] 00:34:02:458 KERNEL/(9240:9261): ## (<1>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:34:02:462 KERNEL/(9240:11621): ## (<32>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:34:02:463 KERNEL/(9240:11621): ## (32) - Bloqueado por IO: DISCO
+[INFO] 00:34:02:463 KERNEL/(9240:11728): ## (<30>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:34:02:464 KERNEL/(9240:11728): ## (30) - Bloqueado por IO: DISCO
+[INFO] 00:34:02:465 KERNEL/(9240:11731): ## (<31>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:34:02:466 KERNEL/(9240:11731): ## (31) - Bloqueado por IO: DISCO
+[INFO] 00:34:03:090 KERNEL/(9240:9421): ## (1) - Solicitó syscall: IO
+[INFO] 00:34:03:091 KERNEL/(9240:11812): ## (<1>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:34:03:094 KERNEL/(9240:11812): ## (1) - Bloqueado por IO: DISCO
+[INFO] 00:34:05:463 KERNEL/(9240:9572): ## (4) finalizó IO y pasa a READY.
+[INFO] 00:34:05:466 KERNEL/(9240:9572): ## (<4>) Pasa del estado <SUSP.BLOCKED> al estado <SUSP.READY>
+[INFO] 00:34:08:009 KERNEL/(9240:9572): Se confirmó la solicitud, se pudo des-suspender el proceso con pid 4
+[INFO] 00:34:08:012 KERNEL/(9240:9572): ## (<4>) Pasa del estado <SUSP.READY> al estado <READY>
+[INFO] 00:34:08:020 KERNEL/(9240:11884): Se confirmó la solicitud, se pudo suspender el proceso con pid 32
+[INFO] 00:34:08:023 KERNEL/(9240:11884): ## (<32>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:34:08:024 KERNEL/(9240:11885): Se confirmó la solicitud, se pudo suspender el proceso con pid 30
+[INFO] 00:34:08:025 KERNEL/(9240:11886): Se confirmó la solicitud, se pudo suspender el proceso con pid 31
+[INFO] 00:34:08:028 KERNEL/(9240:11885): ## (<30>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:34:08:029 KERNEL/(9240:11886): ## (<31>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:34:08:036 KERNEL/(9240:9261): ## (<4>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:34:08:045 KERNEL/(9240:9670): ## (16) finalizó IO y pasa a READY.
+[INFO] 00:34:08:046 KERNEL/(9240:9670): ## (<16>) Pasa del estado <SUSP.BLOCKED> al estado <SUSP.READY>
+[INFO] 00:34:08:784 KERNEL/(9240:9329): ## (4) - Solicitó syscall: IO
+[INFO] 00:34:09:050 KERNEL/(9240:11906): Se confirmó la solicitud, se pudo suspender el proceso con pid 1
+[INFO] 00:34:09:052 KERNEL/(9240:11906): ## (<1>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:34:10:563 KERNEL/(9240:9670): Se confirmó la solicitud, se pudo des-suspender el proceso con pid 16
+[INFO] 00:34:10:565 KERNEL/(9240:9670): ## (<16>) Pasa del estado <SUSP.READY> al estado <READY>
+[INFO] 00:34:10:572 KERNEL/(9240:9261): ## (<16>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:34:10:575 KERNEL/(9240:11929): ## (<4>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:34:10:576 KERNEL/(9240:11929): ## (4) - Bloqueado por IO: DISCO
+[INFO] 00:34:10:736 KERNEL/(9240:9421): ## (16) - Solicitó syscall: DUMP_MEMORY
+[INFO] 00:34:10:746 KERNEL/(9240:12001): ## (<16>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:34:10:829 KERNEL/(9240:12001): Se confirmó la solicitud, se pudo realizar MEMORY-DUMP el proceso con pid 16
+[INFO] 00:34:10:831 KERNEL/(9240:12001): ## (<16>) Pasa del estado <BLOCKED> al estado <READY>
+[INFO] 00:34:10:834 KERNEL/(9240:9261): ## (<16>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:34:11:047 KERNEL/(9240:9572): ## (2) finalizó IO y pasa a READY.
+[INFO] 00:34:11:049 KERNEL/(9240:9572): ## (<2>) Pasa del estado <SUSP.BLOCKED> al estado <SUSP.READY>
+[INFO] 00:34:12:725 KERNEL/(9240:9329): ## (16) - Solicitó syscall: IO
+[INFO] 00:34:13:589 KERNEL/(9240:9572): Se confirmó la solicitud, se pudo des-suspender el proceso con pid 2
+[INFO] 00:34:13:590 KERNEL/(9240:9572): ## (<2>) Pasa del estado <SUSP.READY> al estado <READY>
+[INFO] 00:34:13:592 KERNEL/(9240:9261): ## (<2>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:34:13:596 KERNEL/(9240:12019): ## (<16>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:34:13:596 KERNEL/(9240:12019): ## (16) - Bloqueado por IO: DISCO
+[INFO] 00:34:13:597 KERNEL/(9240:9670): ## (3) finalizó IO y pasa a READY.
+[INFO] 00:34:13:597 KERNEL/(9240:9670): ## (<3>) Pasa del estado <SUSP.BLOCKED> al estado <SUSP.READY>
+[INFO] 00:34:14:225 KERNEL/(9240:9421): ## (2) - Solicitó syscall: IO
+[INFO] 00:34:16:118 KERNEL/(9240:12030): Se confirmó la solicitud, se pudo suspender el proceso con pid 4
+[INFO] 00:34:16:120 KERNEL/(9240:9670): Se confirmó la solicitud, se pudo des-suspender el proceso con pid 3
+[INFO] 00:34:16:125 KERNEL/(9240:12030): ## (<4>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:34:16:127 KERNEL/(9240:9670): ## (<3>) Pasa del estado <SUSP.READY> al estado <READY>
+[INFO] 00:34:16:133 KERNEL/(9240:9261): ## (<3>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:34:16:140 KERNEL/(9240:12053): ## (<2>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:34:16:142 KERNEL/(9240:12053): ## (2) - Bloqueado por IO: DISCO
+[INFO] 00:34:16:596 KERNEL/(9240:9572): ## (18) finalizó IO y pasa a READY.
+[INFO] 00:34:16:598 KERNEL/(9240:9572): ## (<18>) Pasa del estado <SUSP.BLOCKED> al estado <SUSP.READY>
+[INFO] 00:34:16:887 KERNEL/(9240:9329): ## (3) - Solicitó syscall: IO
+[INFO] 00:34:19:116 KERNEL/(9240:9572): Se confirmó la solicitud, se pudo des-suspender el proceso con pid 18
+[INFO] 00:34:19:122 KERNEL/(9240:12116): Se confirmó la solicitud, se pudo suspender el proceso con pid 16
+[INFO] 00:34:19:124 KERNEL/(9240:9572): ## (<18>) Pasa del estado <SUSP.READY> al estado <READY>
+[INFO] 00:34:19:126 KERNEL/(9240:12116): ## (<16>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:34:19:136 KERNEL/(9240:9261): ## (<18>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:34:19:145 KERNEL/(9240:12124): ## (<3>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:34:19:145 KERNEL/(9240:12124): ## (3) - Bloqueado por IO: DISCO
+[INFO] 00:34:19:146 KERNEL/(9240:9670): ## (17) finalizó IO y pasa a READY.
+[INFO] 00:34:19:147 KERNEL/(9240:9670): ## (<17>) Pasa del estado <SUSP.BLOCKED> al estado <SUSP.READY>
+[INFO] 00:34:19:771 KERNEL/(9240:9421): ## (18) - Solicitó syscall: IO
+[INFO] 00:34:21:664 KERNEL/(9240:9670): Se confirmó la solicitud, se pudo des-suspender el proceso con pid 17
+[INFO] 00:34:21:666 KERNEL/(9240:9670): ## (<17>) Pasa del estado <SUSP.READY> al estado <READY>
+[INFO] 00:34:21:667 KERNEL/(9240:12155): Se confirmó la solicitud, se pudo suspender el proceso con pid 2
+[INFO] 00:34:21:668 KERNEL/(9240:12155): ## (<2>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:34:21:670 KERNEL/(9240:9261): ## (<17>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:34:21:674 KERNEL/(9240:9572): ## (0) finalizó IO y pasa a READY.
+[INFO] 00:34:21:675 KERNEL/(9240:9572): ## (<0>) Pasa del estado <SUSP.BLOCKED> al estado <SUSP.READY>
+[INFO] 00:34:22:301 KERNEL/(9240:9329): ## (17) - Solicitó syscall: IO
+[INFO] 00:34:24:186 KERNEL/(9240:9572): Se confirmó la solicitud, se pudo des-suspender el proceso con pid 0
+[INFO] 00:34:24:192 KERNEL/(9240:9572): ## (<0>) Pasa del estado <SUSP.READY> al estado <READY>
+[INFO] 00:34:24:215 KERNEL/(9240:9261): ## (<0>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:34:24:222 KERNEL/(9240:12163): ## (<18>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:34:24:223 KERNEL/(9240:12163): ## (18) - Bloqueado por IO: DISCO
+[INFO] 00:34:24:223 KERNEL/(9240:12228): ## (<17>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:34:24:224 KERNEL/(9240:12228): ## (17) - Bloqueado por IO: DISCO
+[INFO] 00:34:24:540 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:34:24:546 KERNEL/(9240:12264): ## (33) Se crea el proceso - PLANI_CP_FIN_LARGO - Estado: NEW
+[INFO] 00:34:24:590 KERNEL/(9240:12264): Se confirmó la solicitud, se pudo agregar el proceso con pid 33
+[INFO] 00:34:24:591 KERNEL/(9240:12264): ## (<33>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:34:24:593 KERNEL/(9240:9261): ## (<33>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:34:24:645 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:34:24:651 KERNEL/(9240:12266): ## (34) Se crea el proceso - PLANI_CP_FIN_LARGO - Estado: NEW
+[INFO] 00:34:24:663 KERNEL/(9240:12226): Se confirmó la solicitud, se pudo suspender el proceso con pid 3
+[INFO] 00:34:24:665 KERNEL/(9240:12226): ## (<3>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:34:24:675 KERNEL/(9240:9670): ## (5) finalizó IO y pasa a READY.
+[INFO] 00:34:24:695 KERNEL/(9240:12266): Se confirmó la solicitud, se pudo agregar el proceso con pid 34
+[INFO] 00:34:24:696 KERNEL/(9240:12266): ## (<34>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:34:24:698 KERNEL/(9240:9261): ## (<34>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:34:24:705 KERNEL/(9240:9670): ## (<5>) Pasa del estado <SUSP.BLOCKED> al estado <SUSP.READY>
+[INFO] 00:34:24:751 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:34:24:857 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:34:24:963 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:34:25:068 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:34:25:176 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:34:25:823 KERNEL/(9240:9387): ## (33) - Solicitó syscall: IO
+[INFO] 00:34:25:823 KERNEL/(9240:9329): ## (34) - Solicitó syscall: IO
+[INFO] 00:34:26:320 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:34:27:024 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:34:27:808 KERNEL/(9240:9670): Se confirmó la solicitud, se pudo des-suspender el proceso con pid 5
+[INFO] 00:34:27:809 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:34:27:810 KERNEL/(9240:9670): ## (<5>) Pasa del estado <SUSP.READY> al estado <READY>
+[INFO] 00:34:28:648 KERNEL/(9240:12269): ## (35) Se crea el proceso - PLANI_CP_LARGO - Estado: NEW
+[INFO] 00:34:28:648 KERNEL/(9240:12350): ## (<33>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:34:28:650 KERNEL/(9240:9261): ## (<5>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:34:28:650 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:34:29:089 KERNEL/(9240:9421): ## (5) - Solicitó syscall: IO
+[INFO] 00:34:29:090 KERNEL/(9240:12350): ## (33) - Bloqueado por IO: DISCO
+[INFO] 00:34:29:459 KERNEL/(9240:12269): Se confirmó la solicitud, se pudo agregar el proceso con pid 35
+[INFO] 00:34:29:460 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:34:29:461 KERNEL/(9240:12356): ## (<34>) Pasa del estado <EXEC> al estado <BLOCKED>
+[INFO] 00:34:29:464 KERNEL/(9240:12356): ## (34) - Bloqueado por IO: DISCO
+[INFO] 00:34:29:466 KERNEL/(9240:9572): ## (20) finalizó IO y pasa a READY.
+[INFO] 00:34:29:467 KERNEL/(9240:12269): ## (<35>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:34:29:468 KERNEL/(9240:9261): ## (<35>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:34:29:469 KERNEL/(9240:12272): ## (36) Se crea el proceso - PLANI_CP_LARGO - Estado: NEW
+[INFO] 00:34:29:475 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:34:29:476 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:34:29:480 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:34:29:943 KERNEL/(9240:12272): Se confirmó la solicitud, se pudo agregar el proceso con pid 36
+[INFO] 00:34:29:944 KERNEL/(9240:12272): ## (<36>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:34:29:945 KERNEL/(9240:9261): ## (<36>) Pasa del estado <READY> al estado <EXEC>
+[INFO] 00:34:29:945 KERNEL/(9240:12280): ## (37) Se crea el proceso - PLANI_CP_CORTO - Estado: NEW
+[INFO] 00:34:29:965 KERNEL/(9240:9459): ## (0) - Solicitó syscall: INIT_PROC
+[INFO] 00:34:29:969 KERNEL/(9240:12280): Se confirmó la solicitud, se pudo agregar el proceso con pid 37
+[INFO] 00:34:29:970 KERNEL/(9240:12280): ## (<37>) Pasa del estado <NEW> al estado <READY>
+[INFO] 00:34:29:974 KERNEL/(9240:12295): ## (38) Se crea el proceso - PLANI_LYM_IO - Estado: NEW
+[INFO] 00:34:29:975 KERNEL/(9240:9459): ## (0) - Solicitó syscall: IO
+[INFO] 00:34:29:994 KERNEL/(9240:12295): Se confirmó la solicitud, se pudo agregar el proceso con pid 38
+[INFO] 00:34:30:116 KERNEL/(9240:9387): ## (35) - Solicitó syscall: IO
+[INFO] 00:34:30:721 KERNEL/(9240:9329): ## (36) - Solicitó syscall: IO
+[INFO] 00:34:31:162 KERNEL/(9240:12369): Se confirmó la solicitud, se pudo suspender el proceso con pid 18
+[INFO] 00:34:31:163 KERNEL/(9240:12369): ## (<18>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:34:31:980 KERNEL/(9240:12372): Se confirmó la solicitud, se pudo suspender el proceso con pid 17
+[INFO] 00:34:31:981 KERNEL/(9240:12372): ## (<17>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:34:35:459 KERNEL/(9240:12514): Se confirmó la solicitud, se pudo suspender el proceso con pid 33
+[INFO] 00:34:35:468 KERNEL/(9240:12514): ## (<33>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[INFO] 00:34:35:486 KERNEL/(9240:12516): Se confirmó la solicitud, se pudo suspender el proceso con pid 34
+[INFO] 00:34:35:498 KERNEL/(9240:12516): ## (<34>) Pasa del estado <BLOCKED> al estado <SUSP.BLOCKED>
+[ERROR] 00:56:59:588 KERNEL/(9240:9459): Desconexión de CPU_DISPATCH [4]
+[ERROR] 00:56:59:594 KERNEL/(9240:9458): Desconexión de CPU_INTERRUPT [4]
+[ERROR] 00:57:02:807 KERNEL/(9240:9421): Desconexión de CPU_DISPATCH [3]
+[ERROR] 00:57:02:812 KERNEL/(9240:9420): Desconexión de CPU_INTERRUPT [3]
+[ERROR] 00:57:08:417 KERNEL/(9240:9387): Desconexión de CPU_DISPATCH [2]
+[ERROR] 00:57:08:523 KERNEL/(9240:9381): Desconexión de CPU_INTERRUPT [2]
+[ERROR] 00:57:11:686 KERNEL/(9240:9329): Desconexión de CPU_DISPATCH [1]
+[ERROR] 00:57:11:781 KERNEL/(9240:9327): Desconexión de CPU_INTERRUPT [1]

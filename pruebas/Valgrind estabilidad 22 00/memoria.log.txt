@@ -1,0 +1,875 @@
+[INFO] 00:33:03:763 MEMORIA/(8927:10017): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:33:03:935 MEMORIA/(8927:10017): Solicitud de nuevo proceso recibida de pid: 0
+[INFO] 00:33:04:845 MEMORIA/(8927:9325): ## PID: 0 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:04:988 MEMORIA/(8927:9325): ## PID: 0 - Obtener instrucción: 1 - Instrucción: INIT_PROC  PLANI_CP_FIN_LARGO 1
+[INFO] 00:33:05:128 MEMORIA/(8927:9325): ## PID: 0 - Obtener instrucción: 2 - Instrucción: INIT_PROC  PLANI_CP_FIN_LARGO 1
+[INFO] 00:33:05:160 MEMORIA/(8927:10040): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:33:05:163 MEMORIA/(8927:10040): Solicitud de nuevo proceso recibida de pid: 1
+[INFO] 00:33:05:255 MEMORIA/(8927:9325): ## PID: 0 - Obtener instrucción: 3 - Instrucción: INIT_PROC  PLANI_CP_LARGO 1
+[INFO] 00:33:06:187 MEMORIA/(8927:9414): ## PID: 1 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:06:192 MEMORIA/(8927:9325): ## PID: 0 - Obtener instrucción: 4 - Instrucción: INIT_PROC  PLANI_CP_LARGO 1
+[INFO] 00:33:06:200 MEMORIA/(8927:10062): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:33:06:203 MEMORIA/(8927:10062): Solicitud de nuevo proceso recibida de pid: 2
+[INFO] 00:33:06:247 MEMORIA/(8927:10064): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:33:06:254 MEMORIA/(8927:10064): Solicitud de nuevo proceso recibida de pid: 3
+[INFO] 00:33:06:303 MEMORIA/(8927:9325): ## PID: 0 - Obtener instrucción: 5 - Instrucción: INIT_PROC  PLANI_CP_CORTO 1
+[INFO] 00:33:06:324 MEMORIA/(8927:10066): ## Kernel Conectado - FD del socket: 12
+[INFO] 00:33:06:329 MEMORIA/(8927:10066): Solicitud de nuevo proceso recibida de pid: 4
+[INFO] 00:33:06:353 MEMORIA/(8927:9414): ## PID: 1 - Obtener instrucción: 1 - Instrucción: NOOP 
+[INFO] 00:33:06:425 MEMORIA/(8927:9325): ## PID: 0 - Obtener instrucción: 6 - Instrucción: INIT_PROC  PLANI_LYM_IO 32
+[INFO] 00:33:06:442 MEMORIA/(8927:10068): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:33:06:445 MEMORIA/(8927:10068): Solicitud de nuevo proceso recibida de pid: 5
+[INFO] 00:33:06:457 MEMORIA/(8927:9414): ## PID: 1 - Obtener instrucción: 2 - Instrucción: NOOP 
+[INFO] 00:33:06:536 MEMORIA/(8927:9325): ## PID: 0 - Obtener instrucción: 7 - Instrucción: INIT_PROC  PLANI_LYM_IO 64
+[INFO] 00:33:06:550 MEMORIA/(8927:10070): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:33:06:556 MEMORIA/(8927:10070): Solicitud de nuevo proceso recibida de pid: 6
+[INFO] 00:33:06:562 MEMORIA/(8927:9414): ## PID: 1 - Obtener instrucción: 3 - Instrucción: NOOP 
+[INFO] 00:33:06:642 MEMORIA/(8927:9325): ## PID: 0 - Obtener instrucción: 8 - Instrucción: INIT_PROC  PLANI_LYM_IO 128
+[INFO] 00:33:06:655 MEMORIA/(8927:10072): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:33:06:658 MEMORIA/(8927:10072): Solicitud de nuevo proceso recibida de pid: 7
+[INFO] 00:33:06:668 MEMORIA/(8927:9414): ## PID: 1 - Obtener instrucción: 4 - Instrucción: NOOP 
+[INFO] 00:33:06:710 MEMORIA/(8927:9370): ## PID: 2 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:06:743 MEMORIA/(8927:9457): ## PID: 3 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:06:750 MEMORIA/(8927:9325): ## PID: 0 - Obtener instrucción: 9 - Instrucción: INIT_PROC  PLANI_LYM_IO 32
+[INFO] 00:33:06:764 MEMORIA/(8927:10074): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:33:06:765 MEMORIA/(8927:10074): Solicitud de nuevo proceso recibida de pid: 8
+[INFO] 00:33:06:772 MEMORIA/(8927:9414): ## PID: 1 - Obtener instrucción: 5 - Instrucción: IO  DISCO 3000
+[INFO] 00:33:06:850 MEMORIA/(8927:9370): ## PID: 2 - Obtener instrucción: 1 - Instrucción: NOOP 
+[INFO] 00:33:06:858 MEMORIA/(8927:9325): ## PID: 0 - Obtener instrucción: 10 - Instrucción: INIT_PROC  PLANI_LYM_CPU 256
+[INFO] 00:33:06:870 MEMORIA/(8927:10076): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:33:06:880 MEMORIA/(8927:10076): Solicitud de nuevo proceso recibida de pid: 9
+[INFO] 00:33:06:918 MEMORIA/(8927:9457): ## PID: 3 - Obtener instrucción: 1 - Instrucción: NOOP 
+[INFO] 00:33:06:963 MEMORIA/(8927:9370): ## PID: 2 - Obtener instrucción: 2 - Instrucción: NOOP 
+[INFO] 00:33:06:965 MEMORIA/(8927:9325): ## PID: 0 - Obtener instrucción: 11 - Instrucción: INIT_PROC  PLANI_LYM_IO 64
+[INFO] 00:33:07:026 MEMORIA/(8927:9457): ## PID: 3 - Obtener instrucción: 2 - Instrucción: NOOP 
+[INFO] 00:33:07:057 MEMORIA/(8927:10086): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:33:07:072 MEMORIA/(8927:9414): ## PID: 4 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:07:084 MEMORIA/(8927:9325): ## PID: 0 - Obtener instrucción: 12 - Instrucción: INIT_PROC  PLANI_LYM_IO 32
+[INFO] 00:33:07:087 MEMORIA/(8927:10086): Solicitud de nuevo proceso recibida de pid: 10
+[INFO] 00:33:07:127 MEMORIA/(8927:9370): ## PID: 2 - Obtener instrucción: 3 - Instrucción: NOOP 
+[INFO] 00:33:07:132 MEMORIA/(8927:9457): ## PID: 3 - Obtener instrucción: 3 - Instrucción: NOOP 
+[INFO] 00:33:07:149 MEMORIA/(8927:10096): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:33:07:154 MEMORIA/(8927:10096): Solicitud de nuevo proceso recibida de pid: 11
+[INFO] 00:33:07:191 MEMORIA/(8927:9414): ## PID: 4 - Obtener instrucción: 1 - Instrucción: NOOP 
+[INFO] 00:33:07:192 MEMORIA/(8927:9325): ## PID: 0 - Obtener instrucción: 13 - Instrucción: INIT_PROC  PLANI_LYM_IO 32
+[INFO] 00:33:07:200 MEMORIA/(8927:10099): ## Kernel Conectado - FD del socket: 12
+[INFO] 00:33:07:202 MEMORIA/(8927:10099): Solicitud de nuevo proceso recibida de pid: 12
+[INFO] 00:33:07:231 MEMORIA/(8927:9370): ## PID: 2 - Obtener instrucción: 4 - Instrucción: NOOP 
+[INFO] 00:33:07:235 MEMORIA/(8927:9457): ## PID: 3 - Obtener instrucción: 4 - Instrucción: NOOP 
+[INFO] 00:33:07:299 MEMORIA/(8927:9414): ## PID: 4 - Obtener instrucción: 2 - Instrucción: NOOP 
+[INFO] 00:33:07:300 MEMORIA/(8927:9325): ## PID: 0 - Obtener instrucción: 14 - Instrucción: INIT_PROC  MEMORIA_BASE 256
+[INFO] 00:33:07:326 MEMORIA/(8927:10103): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:33:07:329 MEMORIA/(8927:10103): Solicitud de nuevo proceso recibida de pid: 13
+[INFO] 00:33:07:335 MEMORIA/(8927:9370): ## PID: 2 - Obtener instrucción: 5 - Instrucción: IO  DISCO 3000
+[INFO] 00:33:07:337 MEMORIA/(8927:9457): ## PID: 3 - Obtener instrucción: 5 - Instrucción: IO  DISCO 3000
+[INFO] 00:33:07:406 MEMORIA/(8927:9414): ## PID: 4 - Obtener instrucción: 3 - Instrucción: NOOP 
+[INFO] 00:33:07:408 MEMORIA/(8927:9325): ## PID: 0 - Obtener instrucción: 15 - Instrucción: INIT_PROC  MEMORIA_BASE 256
+[INFO] 00:33:07:431 MEMORIA/(8927:10107): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:33:07:435 MEMORIA/(8927:10107): Solicitud de nuevo proceso recibida de pid: 14
+[INFO] 00:33:07:510 MEMORIA/(8927:9414): ## PID: 4 - Obtener instrucción: 4 - Instrucción: NOOP 
+[INFO] 00:33:07:513 MEMORIA/(8927:9325): ## PID: 0 - Obtener instrucción: 16 - Instrucción: INIT_PROC  MEMORIA_IO 90
+[INFO] 00:33:07:533 MEMORIA/(8927:9457): ## PID: 6 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:07:552 MEMORIA/(8927:10112): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:33:07:556 MEMORIA/(8927:9370): ## PID: 5 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:07:557 MEMORIA/(8927:10112): Solicitud de nuevo proceso recibida de pid: 15
+[INFO] 00:33:07:622 MEMORIA/(8927:9414): ## PID: 4 - Obtener instrucción: 5 - Instrucción: IO  DISCO 3000
+[INFO] 00:33:07:624 MEMORIA/(8927:9325): ## PID: 0 - Obtener instrucción: 17 - Instrucción: IO  DISCO 100
+[INFO] 00:33:07:636 MEMORIA/(8927:9457): ## PID: 6 - Obtener instrucción: 1 - Instrucción: IO  DISCO 10000
+[INFO] 00:33:07:641 MEMORIA/(8927:10115): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:33:07:645 MEMORIA/(8927:10115): Solicitud de nuevo proceso recibida de pid: 16
+[INFO] 00:33:07:660 MEMORIA/(8927:9370): ## PID: 5 - Obtener instrucción: 1 - Instrucción: NOOP 
+[INFO] 00:33:07:754 MEMORIA/(8927:9414): ## PID: 7 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:07:764 MEMORIA/(8927:9370): ## PID: 5 - Obtener instrucción: 2 - Instrucción: IO  DISCO 3000
+[INFO] 00:33:07:770 MEMORIA/(8927:9457): ## PID: 9 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:07:794 MEMORIA/(8927:9325): ## PID: 8 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:07:858 MEMORIA/(8927:9414): ## PID: 7 - Obtener instrucción: 1 - Instrucción: IO  DISCO 10000
+[INFO] 00:33:07:880 MEMORIA/(8927:9457): ## PID: 9 - Obtener instrucción: 1 - Instrucción: IO  DISCO 10000
+[INFO] 00:33:07:890 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:07:897 MEMORIA/(8927:9325): ## PID: 8 - Obtener instrucción: 1 - Instrucción: IO  DISCO 10000
+[INFO] 00:33:07:977 MEMORIA/(8927:9414): ## PID: 11 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:07:993 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 1 - Instrucción: NOOP 
+[INFO] 00:33:07:998 MEMORIA/(8927:9457): ## PID: 12 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:08:012 MEMORIA/(8927:9325): ## PID: 13 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:08:084 MEMORIA/(8927:9414): ## PID: 11 - Obtener instrucción: 1 - Instrucción: IO  DISCO 10000
+[INFO] 00:33:08:099 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 2 - Instrucción: NOOP 
+[INFO] 00:33:08:104 MEMORIA/(8927:9457): ## PID: 12 - Obtener instrucción: 1 - Instrucción: IO  DISCO 10000
+[INFO] 00:33:08:119 MEMORIA/(8927:9325): ## PID: 13 - Obtener instrucción: 1 - Instrucción: IO  DISCO 10000
+[INFO] 00:33:08:200 MEMORIA/(8927:9414): ## PID: 14 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:08:203 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 3 - Instrucción: NOOP 
+[INFO] 00:33:08:226 MEMORIA/(8927:9457): ## PID: 15 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:08:238 MEMORIA/(8927:9325): ## PID: 16 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:08:309 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 4 - Instrucción: NOOP 
+[INFO] 00:33:08:310 MEMORIA/(8927:9414): ## PID: 14 - Obtener instrucción: 1 - Instrucción: WRITE  0 PRUEVA_DE_MEMORIA
+[INFO] 00:33:08:335 MEMORIA/(8927:9457): ## PID: 15 - Obtener instrucción: 1 - Instrucción: WRITE  0 PRUEVA_DE_MEMORIA
+[INFO] 00:33:08:341 MEMORIA/(8927:9325): ## PID: 16 - Obtener instrucción: 1 - Instrucción: WRITE  0 SUSPE1
+[INFO] 00:33:08:416 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 5 - Instrucción: NOOP 
+[INFO] 00:33:08:521 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 6 - Instrucción: NOOP 
+[INFO] 00:33:08:624 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 7 - Instrucción: NOOP 
+[INFO] 00:33:08:729 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 8 - Instrucción: NOOP 
+[INFO] 00:33:08:805 MEMORIA/(8927:9457): ## PID: 15 - Escritura - Dir. Física: 1056 - Tamaño: 17
+[INFO] 00:33:08:836 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 9 - Instrucción: NOOP 
+[INFO] 00:33:08:878 MEMORIA/(8927:9414): ## PID: 14 - Lectura - Dir. Física: 800 - Tamaño: 32
+[INFO] 00:33:08:901 MEMORIA/(8927:9325): ## PID: 16 - Lectura - Dir. Física: 1312 - Tamaño: 32
+[INFO] 00:33:08:917 MEMORIA/(8927:9457): ## PID: 15 - Obtener instrucción: 2 - Instrucción: WRITE  32 TODOS
+[INFO] 00:33:08:941 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 10 - Instrucción: NOOP 
+[INFO] 00:33:09:022 MEMORIA/(8927:9414): ## PID: 14 - Obtener instrucción: 2 - Instrucción: WRITE  32 TODOS
+[INFO] 00:33:09:045 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 11 - Instrucción: NOOP 
+[INFO] 00:33:09:162 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 12 - Instrucción: NOOP 
+[INFO] 00:33:09:270 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 13 - Instrucción: NOOP 
+[INFO] 00:33:09:327 MEMORIA/(8927:9457): ## PID: 15 - Escritura - Dir. Física: 1088 - Tamaño: 5
+[INFO] 00:33:09:329 MEMORIA/(8927:9325): ## PID: 16 - Obtener instrucción: 2 - Instrucción: WRITE  32 SUSPE2
+[INFO] 00:33:09:374 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 14 - Instrucción: NOOP 
+[INFO] 00:33:09:431 MEMORIA/(8927:9457): ## PID: 15 - Obtener instrucción: 3 - Instrucción: WRITE  64 QUEREMOS
+[INFO] 00:33:09:480 MEMORIA/(8927:9414): ## PID: 14 - Lectura - Dir. Física: 832 - Tamaño: 32
+[INFO] 00:33:09:483 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 15 - Instrucción: NOOP 
+[INFO] 00:33:09:586 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 16 - Instrucción: NOOP 
+[INFO] 00:33:09:589 MEMORIA/(8927:9414): ## PID: 14 - Obtener instrucción: 3 - Instrucción: WRITE  64 QUEREMOS
+[INFO] 00:33:09:694 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 17 - Instrucción: NOOP 
+[INFO] 00:33:09:748 MEMORIA/(8927:9325): ## PID: 16 - Lectura - Dir. Física: 1344 - Tamaño: 32
+[INFO] 00:33:09:802 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 18 - Instrucción: NOOP 
+[INFO] 00:33:09:854 MEMORIA/(8927:9457): ## PID: 15 - Escritura - Dir. Física: 1120 - Tamaño: 8
+[INFO] 00:33:09:857 MEMORIA/(8927:9325): ## PID: 16 - Obtener instrucción: 3 - Instrucción: WRITE  64 SUSPE3
+[INFO] 00:33:09:919 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 19 - Instrucción: NOOP 
+[INFO] 00:33:09:959 MEMORIA/(8927:9457): ## PID: 15 - Obtener instrucción: 4 - Instrucción: WRITE  96 LA_SWITCH_2
+[INFO] 00:33:10:007 MEMORIA/(8927:9414): ## PID: 14 - Lectura - Dir. Física: 864 - Tamaño: 32
+[INFO] 00:33:10:023 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 20 - Instrucción: NOOP 
+[INFO] 00:33:10:054 MEMORIA/(8927:10237): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:33:10:067 MEMORIA/(8927:10237): Suspendiendo proceso<1>
+[INFO] 00:33:10:134 MEMORIA/(8927:9414): ## PID: 14 - Obtener instrucción: 4 - Instrucción: WRITE  96 LA_SWITCH_2
+[INFO] 00:33:10:178 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 21 - Instrucción: NOOP 
+[INFO] 00:33:10:191 MEMORIA/(8927:10237): Proceso 1 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:10:276 MEMORIA/(8927:9325): ## PID: 16 - Lectura - Dir. Física: 1376 - Tamaño: 32
+[INFO] 00:33:10:286 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 22 - Instrucción: NOOP 
+[INFO] 00:33:10:371 MEMORIA/(8927:9457): ## PID: 15 - Escritura - Dir. Física: 1152 - Tamaño: 11
+[INFO] 00:33:10:391 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 23 - Instrucción: NOOP 
+[INFO] 00:33:10:437 MEMORIA/(8927:9325): ## PID: 16 - Escritura - Dir. Física: 1312 - Tamaño: 32
+[INFO] 00:33:10:473 MEMORIA/(8927:9457): ## PID: 15 - Obtener instrucción: 5 - Instrucción: WRITE  128 CON_EL_JUEGO
+[INFO] 00:33:10:483 MEMORIA/(8927:10249): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:33:10:490 MEMORIA/(8927:10249): Suspendiendo proceso<2>
+[INFO] 00:33:10:492 MEMORIA/(8927:10249): Proceso 2 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:10:497 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 24 - Instrucción: NOOP 
+[INFO] 00:33:11:070 MEMORIA/(8927:9414): ## PID: 14 - Lectura - Dir. Física: 896 - Tamaño: 32
+[INFO] 00:33:11:075 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 25 - Instrucción: NOOP 
+[INFO] 00:33:11:079 MEMORIA/(8927:9325): ## PID: 16 - Obtener instrucción: 4 - Instrucción: IO  DISCO 20000
+[INFO] 00:33:11:086 MEMORIA/(8927:10262): ## Kernel Conectado - FD del socket: 12
+[INFO] 00:33:11:660 MEMORIA/(8927:10262): Suspendiendo proceso<3>
+[INFO] 00:33:11:673 MEMORIA/(8927:10262): Proceso 3 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:11:679 MEMORIA/(8927:9457): ## PID: 15 - Escritura - Dir. Física: 1184 - Tamaño: 12
+[INFO] 00:33:11:682 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 26 - Instrucción: NOOP 
+[INFO] 00:33:11:687 MEMORIA/(8927:9414): ## PID: 14 - Obtener instrucción: 5 - Instrucción: WRITE  128 CON_EL_JUEGO
+[INFO] 00:33:11:695 MEMORIA/(8927:9325): ## PID: 16 - Escritura - Dir. Física: 1376 - Tamaño: 32
+[INFO] 00:33:11:697 MEMORIA/(8927:10269): ## Kernel Conectado - FD del socket: 13
+[INFO] 00:33:12:131 MEMORIA/(8927:10269): Suspendiendo proceso<4>
+[INFO] 00:33:12:134 MEMORIA/(8927:9457): ## PID: 15 - Obtener instrucción: 6 - Instrucción: WRITE  160 MARIO_KART
+[INFO] 00:33:12:135 MEMORIA/(8927:10269): Proceso 4 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:12:144 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 27 - Instrucción: NOOP 
+[INFO] 00:33:12:149 MEMORIA/(8927:9325): ## PID: 16 - Escritura - Dir. Física: 1344 - Tamaño: 32
+[INFO] 00:33:12:161 MEMORIA/(8927:10286): ## Kernel Conectado - FD del socket: 14
+[INFO] 00:33:12:248 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 28 - Instrucción: NOOP 
+[INFO] 00:33:12:949 MEMORIA/(8927:9414): ## PID: 14 - Lectura - Dir. Física: 928 - Tamaño: 32
+[INFO] 00:33:12:953 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 29 - Instrucción: NOOP 
+[INFO] 00:33:12:954 MEMORIA/(8927:9457): ## PID: 15 - Escritura - Dir. Física: 1216 - Tamaño: 10
+[INFO] 00:33:12:961 MEMORIA/(8927:10311): ## Kernel Conectado - FD del socket: 15
+[INFO] 00:33:12:973 MEMORIA/(8927:10286): Suspendiendo proceso<0>
+[INFO] 00:33:12:982 MEMORIA/(8927:10311): Suspendiendo proceso<6>
+[INFO] 00:33:12:984 MEMORIA/(8927:10311): Proceso 6 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:13:011 MEMORIA/(8927:10316): ## Kernel Conectado - FD del socket: 16
+[INFO] 00:33:13:018 MEMORIA/(8927:10316): Des-suspendiendo proceso<1>
+[INFO] 00:33:13:063 MEMORIA/(8927:9457): ## PID: 15 - Obtener instrucción: 7 - Instrucción: WRITE  192 Y_EL_JUEGO
+[INFO] 00:33:13:700 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 30 - Instrucción: NOOP 
+[INFO] 00:33:13:701 MEMORIA/(8927:9414): ## PID: 14 - Obtener instrucción: 6 - Instrucción: WRITE  160 MARIO_KART
+[INFO] 00:33:13:711 MEMORIA/(8927:10322): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:33:13:733 MEMORIA/(8927:10316): Proceso 1 restaurado desde SWAP.
+[INFO] 00:33:13:733 MEMORIA/(8927:10354): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:33:13:758 MEMORIA/(8927:10322): Suspendiendo proceso<5>
+[INFO] 00:33:13:764 MEMORIA/(8927:10322): Proceso 5 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:13:765 MEMORIA/(8927:10354): Suspendiendo proceso<7>
+[INFO] 00:33:14:269 MEMORIA/(8927:10354): Proceso 7 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:14:280 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 31 - Instrucción: NOOP 
+[INFO] 00:33:14:508 MEMORIA/(8927:9457): ## PID: 15 - Escritura - Dir. Física: 1248 - Tamaño: 10
+[INFO] 00:33:14:509 MEMORIA/(8927:10387): ## Kernel Conectado - FD del socket: 17
+[INFO] 00:33:14:529 MEMORIA/(8927:10393): ## Kernel Conectado - FD del socket: 12
+[INFO] 00:33:14:616 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 32 - Instrucción: NOOP 
+[INFO] 00:33:14:623 MEMORIA/(8927:9457): ## PID: 15 - Obtener instrucción: 8 - Instrucción: WRITE  224 POKEMON_LEGENDS
+[INFO] 00:33:14:720 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 33 - Instrucción: NOOP 
+[INFO] 00:33:14:811 MEMORIA/(8927:9414): ## PID: 14 - Lectura - Dir. Física: 960 - Tamaño: 32
+[INFO] 00:33:14:827 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 34 - Instrucción: NOOP 
+[INFO] 00:33:14:892 MEMORIA/(8927:10387): Suspendiendo proceso<9>
+[INFO] 00:33:14:893 MEMORIA/(8927:10393): Suspendiendo proceso<8>
+[INFO] 00:33:14:899 MEMORIA/(8927:10387): Proceso 9 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:14:902 MEMORIA/(8927:10393): Proceso 8 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:14:915 MEMORIA/(8927:9414): ## PID: 14 - Obtener instrucción: 7 - Instrucción: WRITE  192 Y_EL_JUEGO
+[INFO] 00:33:14:930 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 35 - Instrucción: NOOP 
+[INFO] 00:33:15:043 MEMORIA/(8927:9457): ## PID: 15 - Escritura - Dir. Física: 1280 - Tamaño: 15
+[INFO] 00:33:15:044 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 36 - Instrucción: NOOP 
+[INFO] 00:33:15:148 MEMORIA/(8927:9457): ## PID: 15 - Obtener instrucción: 9 - Instrucción: NOOP 
+[INFO] 00:33:15:151 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 37 - Instrucción: NOOP 
+[INFO] 00:33:15:255 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 38 - Instrucción: NOOP 
+[INFO] 00:33:15:257 MEMORIA/(8927:9457): ## PID: 15 - Obtener instrucción: 10 - Instrucción: NOOP 
+[INFO] 00:33:15:327 MEMORIA/(8927:9414): ## PID: 14 - Lectura - Dir. Física: 992 - Tamaño: 32
+[INFO] 00:33:15:364 MEMORIA/(8927:9457): ## PID: 15 - Obtener instrucción: 11 - Instrucción: READ  128 12
+[INFO] 00:33:15:366 MEMORIA/(8927:9370): ## PID: 10 - Obtener instrucción: 39 - Instrucción: EXIT 
+[INFO] 00:33:15:416 MEMORIA/(8927:10426): ## Kernel Conectado - FD del socket: 18
+[INFO] 00:33:15:435 MEMORIA/(8927:9414): ## PID: 14 - Obtener instrucción: 8 - Instrucción: WRITE  224 POKEMON_LEGENDS
+[INFO] 00:33:15:794 MEMORIA/(8927:9457): ## PID: 15 - Lectura - Dir. Física: 1184 - Tamaño: 12
+[INFO] 00:33:15:818 MEMORIA/(8927:10426): Suspendiendo proceso<11>
+[INFO] 00:33:16:418 MEMORIA/(8927:10426): Proceso 11 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:16:420 MEMORIA/(8927:9414): ## PID: 14 - Lectura - Dir. Física: 1024 - Tamaño: 32
+[INFO] 00:33:16:428 MEMORIA/(8927:9457): ## PID: 15 - Obtener instrucción: 12 - Instrucción: WRITE  4 B
+[INFO] 00:33:16:433 MEMORIA/(8927:10443): ## Kernel Conectado - FD del socket: 13
+[INFO] 00:33:16:444 MEMORIA/(8927:10443): Suspendiendo proceso<12>
+[INFO] 00:33:16:450 MEMORIA/(8927:10443): Proceso 12 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:16:455 MEMORIA/(8927:10445): ## Kernel Conectado - FD del socket: 14
+[INFO] 00:33:16:471 MEMORIA/(8927:10445): Suspendiendo proceso<13>
+[INFO] 00:33:16:474 MEMORIA/(8927:10445): Proceso 13 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:16:533 MEMORIA/(8927:9414): ## PID: 14 - Obtener instrucción: 9 - Instrucción: NOOP 
+[INFO] 00:33:16:614 MEMORIA/(8927:9370): ## PID: 1 - Obtener instrucción: 6 - Instrucción: NOOP 
+[INFO] 00:33:16:620 MEMORIA/(8927:10447): ## Kernel Conectado - FD del socket: 15
+[INFO] 00:33:16:621 MEMORIA/(8927:10446): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:33:16:625 MEMORIA/(8927:10447): Solicitud de finalizacion de proceso recibida de pid:10
+[INFO] 00:33:16:627 MEMORIA/(8927:10446): Des-suspendiendo proceso<2>
+[INFO] 00:33:16:633 MEMORIA/(8927:10447): ## PID: <10> - Proceso Destruido - Métricas - Acc.T.Pag: <0>; Inst.Sol.: <40>; SWAP: <0>; Mem.Prin.: <0>; Lec.Mem.: <0>; Esc.Mem.: <0>
+[INFO] 00:33:16:636 MEMORIA/(8927:9414): ## PID: 14 - Obtener instrucción: 10 - Instrucción: NOOP 
+[INFO] 00:33:16:640 MEMORIA/(8927:10446): Proceso 2 restaurado desde SWAP.
+[INFO] 00:33:16:721 MEMORIA/(8927:9370): ## PID: 1 - Obtener instrucción: 7 - Instrucción: NOOP 
+[INFO] 00:33:16:747 MEMORIA/(8927:9414): ## PID: 14 - Obtener instrucción: 11 - Instrucción: READ  128 12
+[INFO] 00:33:16:825 MEMORIA/(8927:9370): ## PID: 1 - Obtener instrucción: 8 - Instrucción: NOOP 
+[INFO] 00:33:16:835 MEMORIA/(8927:9457): ## PID: 15 - Escritura - Dir. Física: 1060 - Tamaño: 1
+[INFO] 00:33:16:871 MEMORIA/(8927:9414): ## PID: 14 - Obtener instrucción: 12 - Instrucción: WRITE  4 B
+[INFO] 00:33:16:930 MEMORIA/(8927:9370): ## PID: 1 - Obtener instrucción: 9 - Instrucción: NOOP 
+[INFO] 00:33:16:938 MEMORIA/(8927:9457): ## PID: 15 - Obtener instrucción: 13 - Instrucción: NOOP 
+[INFO] 00:33:16:980 MEMORIA/(8927:9414): ## PID: 14 - Obtener instrucción: 13 - Instrucción: NOOP 
+[INFO] 00:33:17:038 MEMORIA/(8927:9370): ## PID: 1 - Obtener instrucción: 10 - Instrucción: NOOP 
+[INFO] 00:33:17:041 MEMORIA/(8927:9457): ## PID: 15 - Obtener instrucción: 14 - Instrucción: WRITE  35 A
+[INFO] 00:33:17:091 MEMORIA/(8927:9414): ## PID: 14 - Obtener instrucción: 14 - Instrucción: WRITE  35 A
+[INFO] 00:33:17:146 MEMORIA/(8927:9370): ## PID: 1 - Obtener instrucción: 11 - Instrucción: IO  DISCO 3000
+[INFO] 00:33:17:216 MEMORIA/(8927:9414): ## PID: 14 - Obtener instrucción: 15 - Instrucción: WRITE  32 TOD@S
+[INFO] 00:33:17:323 MEMORIA/(8927:9414): ## PID: 14 - Obtener instrucción: 16 - Instrucción: READ  224 7
+[INFO] 00:33:17:517 MEMORIA/(8927:9457): ## PID: 15 - Escritura - Dir. Física: 1091 - Tamaño: 1
+[INFO] 00:33:17:532 MEMORIA/(8927:9414): ## PID: 14 - Obtener instrucción: 17 - Instrucción: READ  106 1
+[INFO] 00:33:17:620 MEMORIA/(8927:9457): ## PID: 15 - Obtener instrucción: 15 - Instrucción: WRITE  32 TOD@S
+[INFO] 00:33:17:641 MEMORIA/(8927:9414): ## PID: 14 - Obtener instrucción: 18 - Instrucción: NOOP 
+[INFO] 00:33:17:750 MEMORIA/(8927:9414): ## PID: 14 - Obtener instrucción: 19 - Instrucción: NOOP 
+[INFO] 00:33:17:854 MEMORIA/(8927:9414): ## PID: 14 - Obtener instrucción: 20 - Instrucción: READ  96 11
+[INFO] 00:33:17:962 MEMORIA/(8927:9414): ## PID: 14 - Obtener instrucción: 21 - Instrucción: READ  224 15
+[INFO] 00:33:18:030 MEMORIA/(8927:9457): ## PID: 15 - Escritura - Dir. Física: 1088 - Tamaño: 5
+[INFO] 00:33:18:075 MEMORIA/(8927:9414): ## PID: 14 - Obtener instrucción: 22 - Instrucción: READ  0 17
+[INFO] 00:33:18:133 MEMORIA/(8927:9457): ## PID: 15 - Obtener instrucción: 16 - Instrucción: READ  224 7
+[INFO] 00:33:18:183 MEMORIA/(8927:9414): ## PID: 14 - Obtener instrucción: 23 - Instrucción: NOOP 
+[INFO] 00:33:18:286 MEMORIA/(8927:9414): ## PID: 14 - Obtener instrucción: 24 - Instrucción: IO  DISCO 999999
+[INFO] 00:33:18:406 MEMORIA/(8927:9414): ## PID: 14 - Escritura - Dir. Física: 800 - Tamaño: 32
+[INFO] 00:33:18:512 MEMORIA/(8927:9414): ## PID: 14 - Escritura - Dir. Física: 832 - Tamaño: 32
+[INFO] 00:33:18:540 MEMORIA/(8927:9457): ## PID: 15 - Lectura - Dir. Física: 1280 - Tamaño: 7
+[INFO] 00:33:18:619 MEMORIA/(8927:9414): ## PID: 14 - Escritura - Dir. Física: 864 - Tamaño: 32
+[INFO] 00:33:18:645 MEMORIA/(8927:9457): ## PID: 15 - Obtener instrucción: 17 - Instrucción: READ  106 1
+[INFO] 00:33:18:723 MEMORIA/(8927:9414): ## PID: 14 - Escritura - Dir. Física: 896 - Tamaño: 32
+[INFO] 00:33:18:833 MEMORIA/(8927:9414): ## PID: 14 - Escritura - Dir. Física: 928 - Tamaño: 32
+[INFO] 00:33:19:041 MEMORIA/(8927:9414): ## PID: 14 - Escritura - Dir. Física: 960 - Tamaño: 32
+[INFO] 00:33:19:052 MEMORIA/(8927:9457): ## PID: 15 - Lectura - Dir. Física: 1162 - Tamaño: 1
+[INFO] 00:33:19:206 MEMORIA/(8927:9414): ## PID: 14 - Escritura - Dir. Física: 992 - Tamaño: 32
+[INFO] 00:33:19:210 MEMORIA/(8927:9457): ## PID: 15 - Obtener instrucción: 18 - Instrucción: NOOP 
+[INFO] 00:33:19:316 MEMORIA/(8927:9457): ## PID: 15 - Obtener instrucción: 19 - Instrucción: NOOP 
+[INFO] 00:33:19:319 MEMORIA/(8927:9414): ## PID: 14 - Escritura - Dir. Física: 1024 - Tamaño: 32
+[INFO] 00:33:19:420 MEMORIA/(8927:9457): ## PID: 15 - Obtener instrucción: 20 - Instrucción: READ  96 11
+[INFO] 00:33:19:443 MEMORIA/(8927:10531): ## Kernel Conectado - FD del socket: 16
+[INFO] 00:33:19:445 MEMORIA/(8927:10531): Des-suspendiendo proceso<3>
+[INFO] 00:33:19:452 MEMORIA/(8927:10531): Proceso 3 restaurado desde SWAP.
+[INFO] 00:33:19:826 MEMORIA/(8927:9457): ## PID: 15 - Lectura - Dir. Física: 1152 - Tamaño: 11
+[INFO] 00:33:19:929 MEMORIA/(8927:9457): ## PID: 15 - Obtener instrucción: 21 - Instrucción: READ  224 15
+[INFO] 00:33:20:335 MEMORIA/(8927:9457): ## PID: 15 - Lectura - Dir. Física: 1280 - Tamaño: 15
+[INFO] 00:33:20:440 MEMORIA/(8927:9457): ## PID: 15 - Obtener instrucción: 22 - Instrucción: READ  0 17
+[INFO] 00:33:20:847 MEMORIA/(8927:9457): ## PID: 15 - Lectura - Dir. Física: 1056 - Tamaño: 17
+[INFO] 00:33:20:953 MEMORIA/(8927:9457): ## PID: 15 - Obtener instrucción: 23 - Instrucción: NOOP 
+[INFO] 00:33:21:059 MEMORIA/(8927:9457): ## PID: 15 - Obtener instrucción: 24 - Instrucción: IO  DISCO 999999
+[INFO] 00:33:21:967 MEMORIA/(8927:10578): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:33:21:970 MEMORIA/(8927:10578): Des-suspendiendo proceso<4>
+[INFO] 00:33:21:975 MEMORIA/(8927:10578): Proceso 4 restaurado desde SWAP.
+[INFO] 00:33:24:488 MEMORIA/(8927:9325): ## PID: 4 - Obtener instrucción: 6 - Instrucción: GOTO  0
+[INFO] 00:33:24:492 MEMORIA/(8927:10645): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:33:24:495 MEMORIA/(8927:10645): Des-suspendiendo proceso<0>
+[INFO] 00:33:24:602 MEMORIA/(8927:9325): ## PID: 4 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:24:706 MEMORIA/(8927:9325): ## PID: 4 - Obtener instrucción: 1 - Instrucción: NOOP 
+[INFO] 00:33:24:812 MEMORIA/(8927:9325): ## PID: 4 - Obtener instrucción: 2 - Instrucción: NOOP 
+[INFO] 00:33:24:917 MEMORIA/(8927:9325): ## PID: 4 - Obtener instrucción: 3 - Instrucción: NOOP 
+[INFO] 00:33:25:022 MEMORIA/(8927:9325): ## PID: 4 - Obtener instrucción: 4 - Instrucción: NOOP 
+[INFO] 00:33:25:128 MEMORIA/(8927:9325): ## PID: 4 - Obtener instrucción: 5 - Instrucción: IO  DISCO 3000
+[INFO] 00:33:27:027 MEMORIA/(8927:9370): ## PID: 2 - Obtener instrucción: 6 - Instrucción: NOOP 
+[INFO] 00:33:27:116 MEMORIA/(8927:9414): ## PID: 3 - Obtener instrucción: 6 - Instrucción: GOTO  0
+[INFO] 00:33:27:138 MEMORIA/(8927:9370): ## PID: 2 - Obtener instrucción: 7 - Instrucción: NOOP 
+[INFO] 00:33:27:147 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 18 - Instrucción: GOTO  0
+[INFO] 00:33:27:152 MEMORIA/(8927:10712): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:33:27:154 MEMORIA/(8927:10712): Des-suspendiendo proceso<5>
+[INFO] 00:33:27:161 MEMORIA/(8927:10712): Proceso 5 restaurado desde SWAP.
+[INFO] 00:33:27:233 MEMORIA/(8927:9414): ## PID: 3 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:27:242 MEMORIA/(8927:9370): ## PID: 2 - Obtener instrucción: 8 - Instrucción: NOOP 
+[INFO] 00:33:27:254 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:27:338 MEMORIA/(8927:9414): ## PID: 3 - Obtener instrucción: 1 - Instrucción: NOOP 
+[INFO] 00:33:27:347 MEMORIA/(8927:9370): ## PID: 2 - Obtener instrucción: 9 - Instrucción: NOOP 
+[INFO] 00:33:27:357 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 1 - Instrucción: INIT_PROC  PLANI_CP_FIN_LARGO 1
+[INFO] 00:33:27:442 MEMORIA/(8927:9414): ## PID: 3 - Obtener instrucción: 2 - Instrucción: NOOP 
+[INFO] 00:33:27:453 MEMORIA/(8927:9370): ## PID: 2 - Obtener instrucción: 10 - Instrucción: NOOP 
+[INFO] 00:33:27:476 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 2 - Instrucción: INIT_PROC  PLANI_CP_FIN_LARGO 1
+[INFO] 00:33:27:497 MEMORIA/(8927:10715): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:33:27:502 MEMORIA/(8927:10715): Suspendiendo proceso<16>
+[INFO] 00:33:27:504 MEMORIA/(8927:10715): Proceso 16 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:27:548 MEMORIA/(8927:9414): ## PID: 3 - Obtener instrucción: 3 - Instrucción: NOOP 
+[INFO] 00:33:27:557 MEMORIA/(8927:9370): ## PID: 2 - Obtener instrucción: 11 - Instrucción: IO  DISCO 3000
+[INFO] 00:33:27:583 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 3 - Instrucción: INIT_PROC  PLANI_CP_LARGO 1
+[INFO] 00:33:27:654 MEMORIA/(8927:9414): ## PID: 3 - Obtener instrucción: 4 - Instrucción: NOOP 
+[INFO] 00:33:27:695 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 4 - Instrucción: INIT_PROC  PLANI_CP_LARGO 1
+[INFO] 00:33:27:758 MEMORIA/(8927:9414): ## PID: 3 - Obtener instrucción: 5 - Instrucción: IO  DISCO 3000
+[INFO] 00:33:27:801 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 5 - Instrucción: INIT_PROC  PLANI_CP_CORTO 1
+[INFO] 00:33:27:905 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 6 - Instrucción: INIT_PROC  PLANI_LYM_IO 32
+[INFO] 00:33:28:010 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 7 - Instrucción: INIT_PROC  PLANI_LYM_IO 64
+[INFO] 00:33:28:118 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 8 - Instrucción: INIT_PROC  PLANI_LYM_IO 128
+[INFO] 00:33:28:222 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 9 - Instrucción: INIT_PROC  PLANI_LYM_IO 32
+[INFO] 00:33:28:327 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 10 - Instrucción: INIT_PROC  PLANI_LYM_CPU 256
+[INFO] 00:33:28:433 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 11 - Instrucción: INIT_PROC  PLANI_LYM_IO 64
+[INFO] 00:33:28:538 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 12 - Instrucción: INIT_PROC  PLANI_LYM_IO 32
+[INFO] 00:33:28:642 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 13 - Instrucción: INIT_PROC  PLANI_LYM_IO 32
+[INFO] 00:33:28:748 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 14 - Instrucción: INIT_PROC  MEMORIA_BASE 256
+[INFO] 00:33:28:853 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 15 - Instrucción: INIT_PROC  MEMORIA_BASE 256
+[INFO] 00:33:28:982 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 16 - Instrucción: INIT_PROC  MEMORIA_IO 90
+[INFO] 00:33:29:085 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 17 - Instrucción: IO  DISCO 100
+[INFO] 00:33:30:583 MEMORIA/(8927:10845): ## Kernel Conectado - FD del socket: 12
+[INFO] 00:33:30:997 MEMORIA/(8927:10845): Solicitud de nuevo proceso recibida de pid: 17
+[INFO] 00:33:31:399 MEMORIA/(8927:10858): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:33:31:743 MEMORIA/(8927:10858): Suspendiendo proceso<1>
+[INFO] 00:33:31:751 MEMORIA/(8927:10858): Proceso 1 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:31:755 MEMORIA/(8927:9325): ## PID: 17 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:31:763 MEMORIA/(8927:9370): ## PID: 5 - Obtener instrucción: 3 - Instrucción: GOTO  0
+[INFO] 00:33:31:767 MEMORIA/(8927:10871): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:33:31:768 MEMORIA/(8927:10872): ## Kernel Conectado - FD del socket: 13
+[INFO] 00:33:31:770 MEMORIA/(8927:10871): Suspendiendo proceso<14>
+[INFO] 00:33:31:772 MEMORIA/(8927:10872): Solicitud de nuevo proceso recibida de pid: 18
+[INFO] 00:33:31:772 MEMORIA/(8927:10873): ## Kernel Conectado - FD del socket: 12
+[INFO] 00:33:31:784 MEMORIA/(8927:10871): Proceso 14 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:31:789 MEMORIA/(8927:10873): Suspendiendo proceso<15>
+[INFO] 00:33:31:793 MEMORIA/(8927:10873): Proceso 15 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:32:370 MEMORIA/(8927:9414): ## PID: 18 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:32:376 MEMORIA/(8927:9325): ## PID: 17 - Obtener instrucción: 1 - Instrucción: NOOP 
+[INFO] 00:33:32:385 MEMORIA/(8927:9370): ## PID: 5 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:32:393 MEMORIA/(8927:10879): ## Kernel Conectado - FD del socket: 14
+[INFO] 00:33:32:493 MEMORIA/(8927:9414): ## PID: 18 - Obtener instrucción: 1 - Instrucción: NOOP 
+[INFO] 00:33:32:494 MEMORIA/(8927:9370): ## PID: 5 - Obtener instrucción: 1 - Instrucción: NOOP 
+[INFO] 00:33:32:496 MEMORIA/(8927:9325): ## PID: 17 - Obtener instrucción: 2 - Instrucción: NOOP 
+[INFO] 00:33:32:601 MEMORIA/(8927:9370): ## PID: 5 - Obtener instrucción: 2 - Instrucción: IO  DISCO 3000
+[INFO] 00:33:32:602 MEMORIA/(8927:9414): ## PID: 18 - Obtener instrucción: 2 - Instrucción: NOOP 
+[INFO] 00:33:32:603 MEMORIA/(8927:9325): ## PID: 17 - Obtener instrucción: 3 - Instrucción: NOOP 
+[INFO] 00:33:32:645 MEMORIA/(8927:10879): Solicitud de nuevo proceso recibida de pid: 19
+[INFO] 00:33:32:657 MEMORIA/(8927:10881): ## Kernel Conectado - FD del socket: 13
+[INFO] 00:33:32:660 MEMORIA/(8927:10881): Solicitud de nuevo proceso recibida de pid: 20
+[INFO] 00:33:32:713 MEMORIA/(8927:9414): ## PID: 18 - Obtener instrucción: 3 - Instrucción: NOOP 
+[INFO] 00:33:32:718 MEMORIA/(8927:9325): ## PID: 17 - Obtener instrucción: 4 - Instrucción: NOOP 
+[INFO] 00:33:32:818 MEMORIA/(8927:9414): ## PID: 18 - Obtener instrucción: 4 - Instrucción: NOOP 
+[INFO] 00:33:32:822 MEMORIA/(8927:9325): ## PID: 17 - Obtener instrucción: 5 - Instrucción: IO  DISCO 3000
+[INFO] 00:33:32:925 MEMORIA/(8927:9414): ## PID: 18 - Obtener instrucción: 5 - Instrucción: IO  DISCO 3000
+[INFO] 00:33:34:759 MEMORIA/(8927:10964): ## Kernel Conectado - FD del socket: 15
+[INFO] 00:33:35:093 MEMORIA/(8927:10964): Solicitud de nuevo proceso recibida de pid: 21
+[INFO] 00:33:35:109 MEMORIA/(8927:10976): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:33:35:758 MEMORIA/(8927:10976): Suspendiendo proceso<4>
+[INFO] 00:33:35:761 MEMORIA/(8927:10976): Proceso 4 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:35:771 MEMORIA/(8927:11013): ## Kernel Conectado - FD del socket: 12
+[INFO] 00:33:36:215 MEMORIA/(8927:11013): Suspendiendo proceso<2>
+[INFO] 00:33:36:219 MEMORIA/(8927:11013): Proceso 2 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:36:225 MEMORIA/(8927:11020): ## Kernel Conectado - FD del socket: 13
+[INFO] 00:33:36:235 MEMORIA/(8927:11020): Solicitud de nuevo proceso recibida de pid: 22
+[INFO] 00:33:36:244 MEMORIA/(8927:11021): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:33:36:263 MEMORIA/(8927:11021): Suspendiendo proceso<3>
+[INFO] 00:33:36:268 MEMORIA/(8927:11022): ## Kernel Conectado - FD del socket: 14
+[INFO] 00:33:36:273 MEMORIA/(8927:11022): Solicitud de nuevo proceso recibida de pid: 23
+[INFO] 00:33:36:276 MEMORIA/(8927:11021): Proceso 3 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:36:297 MEMORIA/(8927:11023): ## Kernel Conectado - FD del socket: 15
+[INFO] 00:33:36:300 MEMORIA/(8927:11023): Des-suspendiendo proceso<6>
+[INFO] 00:33:36:312 MEMORIA/(8927:11023): Proceso 6 restaurado desde SWAP.
+[INFO] 00:33:38:876 MEMORIA/(8927:11069): ## Kernel Conectado - FD del socket: 13
+[INFO] 00:33:38:969 MEMORIA/(8927:11069): Solicitud de nuevo proceso recibida de pid: 24
+[INFO] 00:33:38:974 MEMORIA/(8927:9414): ## PID: 19 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:38:980 MEMORIA/(8927:9325): ## PID: 20 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:38:993 MEMORIA/(8927:11070): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:33:39:059 MEMORIA/(8927:11070): Solicitud de nuevo proceso recibida de pid: 25
+[INFO] 00:33:39:077 MEMORIA/(8927:11075): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:33:39:088 MEMORIA/(8927:9414): ## PID: 19 - Obtener instrucción: 1 - Instrucción: NOOP 
+[INFO] 00:33:39:089 MEMORIA/(8927:9325): ## PID: 20 - Obtener instrucción: 1 - Instrucción: NOOP 
+[INFO] 00:33:39:152 MEMORIA/(8927:11075): Solicitud de nuevo proceso recibida de pid: 26
+[INFO] 00:33:39:177 MEMORIA/(8927:11082): ## Kernel Conectado - FD del socket: 12
+[INFO] 00:33:39:201 MEMORIA/(8927:9414): ## PID: 19 - Obtener instrucción: 2 - Instrucción: NOOP 
+[INFO] 00:33:39:202 MEMORIA/(8927:9325): ## PID: 20 - Obtener instrucción: 2 - Instrucción: NOOP 
+[INFO] 00:33:39:239 MEMORIA/(8927:11082): Solicitud de nuevo proceso recibida de pid: 27
+[INFO] 00:33:39:254 MEMORIA/(8927:11083): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:33:39:307 MEMORIA/(8927:9325): ## PID: 20 - Obtener instrucción: 3 - Instrucción: NOOP 
+[INFO] 00:33:39:308 MEMORIA/(8927:9414): ## PID: 19 - Obtener instrucción: 3 - Instrucción: NOOP 
+[INFO] 00:33:39:350 MEMORIA/(8927:11083): Solicitud de nuevo proceso recibida de pid: 28
+[INFO] 00:33:39:372 MEMORIA/(8927:11097): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:33:39:413 MEMORIA/(8927:9414): ## PID: 19 - Obtener instrucción: 4 - Instrucción: NOOP 
+[INFO] 00:33:39:414 MEMORIA/(8927:9325): ## PID: 20 - Obtener instrucción: 4 - Instrucción: NOOP 
+[INFO] 00:33:39:434 MEMORIA/(8927:11097): Solicitud de nuevo proceso recibida de pid: 29
+[INFO] 00:33:39:457 MEMORIA/(8927:11100): ## Kernel Conectado - FD del socket: 12
+[INFO] 00:33:39:519 MEMORIA/(8927:9414): ## PID: 19 - Obtener instrucción: 5 - Instrucción: IO  DISCO 3000
+[INFO] 00:33:39:521 MEMORIA/(8927:9325): ## PID: 20 - Obtener instrucción: 5 - Instrucción: IO  DISCO 3000
+[INFO] 00:33:39:566 MEMORIA/(8927:11100): Solicitud de nuevo proceso recibida de pid: 30
+[INFO] 00:33:39:600 MEMORIA/(8927:11101): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:33:39:673 MEMORIA/(8927:11101): Solicitud de nuevo proceso recibida de pid: 31
+[INFO] 00:33:39:707 MEMORIA/(8927:11104): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:33:39:709 MEMORIA/(8927:11104): Solicitud de nuevo proceso recibida de pid: 32
+[INFO] 00:33:40:206 MEMORIA/(8927:11120): ## Kernel Conectado - FD del socket: 12
+[INFO] 00:33:40:209 MEMORIA/(8927:11120): Des-suspendiendo proceso<7>
+[INFO] 00:33:40:219 MEMORIA/(8927:11120): Proceso 7 restaurado desde SWAP.
+[INFO] 00:33:41:838 MEMORIA/(8927:11182): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:33:41:849 MEMORIA/(8927:11182): Suspendiendo proceso<18>
+[INFO] 00:33:41:852 MEMORIA/(8927:11184): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:33:41:852 MEMORIA/(8927:11182): Proceso 18 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:41:854 MEMORIA/(8927:11184): Suspendiendo proceso<17>
+[INFO] 00:33:41:862 MEMORIA/(8927:11184): Proceso 17 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:42:762 MEMORIA/(8927:9457): ## PID: 21 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:42:778 MEMORIA/(8927:11186): ## Kernel Conectado - FD del socket: 13
+[INFO] 00:33:42:783 MEMORIA/(8927:9370): ## PID: 22 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:42:785 MEMORIA/(8927:11186): Des-suspendiendo proceso<9>
+[INFO] 00:33:42:792 MEMORIA/(8927:11186): Proceso 9 restaurado desde SWAP.
+[INFO] 00:33:42:866 MEMORIA/(8927:9457): ## PID: 21 - Obtener instrucción: 1 - Instrucción: NOOP 
+[INFO] 00:33:42:887 MEMORIA/(8927:9370): ## PID: 22 - Obtener instrucción: 1 - Instrucción: IO  DISCO 10000
+[INFO] 00:33:42:974 MEMORIA/(8927:9457): ## PID: 21 - Obtener instrucción: 2 - Instrucción: IO  DISCO 3000
+[INFO] 00:33:45:338 MEMORIA/(8927:9325): ## PID: 23 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:45:350 MEMORIA/(8927:11284): ## Kernel Conectado - FD del socket: 12
+[INFO] 00:33:45:442 MEMORIA/(8927:9325): ## PID: 23 - Obtener instrucción: 1 - Instrucción: IO  DISCO 10000
+[INFO] 00:33:45:453 MEMORIA/(8927:11284): Des-suspendiendo proceso<8>
+[INFO] 00:33:45:456 MEMORIA/(8927:9414): ## PID: 24 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:45:461 MEMORIA/(8927:11284): Proceso 8 restaurado desde SWAP.
+[INFO] 00:33:45:567 MEMORIA/(8927:9414): ## PID: 24 - Obtener instrucción: 1 - Instrucción: IO  DISCO 10000
+[INFO] 00:33:45:773 MEMORIA/(8927:11309): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:33:45:775 MEMORIA/(8927:11309): Suspendiendo proceso<5>
+[INFO] 00:33:45:781 MEMORIA/(8927:11309): Proceso 5 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:45:782 MEMORIA/(8927:11310): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:33:45:785 MEMORIA/(8927:11310): Suspendiendo proceso<0>
+[INFO] 00:33:48:008 MEMORIA/(8927:9370): ## PID: 25 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:48:019 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:48:028 MEMORIA/(8927:9457): ## PID: 27 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:48:110 MEMORIA/(8927:9370): ## PID: 25 - Obtener instrucción: 1 - Instrucción: IO  DISCO 10000
+[INFO] 00:33:48:122 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 1 - Instrucción: NOOP 
+[INFO] 00:33:48:131 MEMORIA/(8927:9457): ## PID: 27 - Obtener instrucción: 1 - Instrucción: IO  DISCO 10000
+[INFO] 00:33:48:209 MEMORIA/(8927:9325): ## PID: 28 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:48:225 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 2 - Instrucción: NOOP 
+[INFO] 00:33:48:231 MEMORIA/(8927:9370): ## PID: 29 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:48:260 MEMORIA/(8927:9457): ## PID: 30 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:48:315 MEMORIA/(8927:9325): ## PID: 28 - Obtener instrucción: 1 - Instrucción: IO  DISCO 10000
+[INFO] 00:33:48:330 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 3 - Instrucción: NOOP 
+[INFO] 00:33:48:339 MEMORIA/(8927:9370): ## PID: 29 - Obtener instrucción: 1 - Instrucción: IO  DISCO 10000
+[INFO] 00:33:48:363 MEMORIA/(8927:9457): ## PID: 30 - Obtener instrucción: 1 - Instrucción: WRITE  0 PRUEVA_DE_MEMORIA
+[INFO] 00:33:48:434 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 4 - Instrucción: NOOP 
+[INFO] 00:33:48:538 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 5 - Instrucción: NOOP 
+[INFO] 00:33:48:642 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 6 - Instrucción: NOOP 
+[INFO] 00:33:48:747 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 7 - Instrucción: NOOP 
+[INFO] 00:33:48:770 MEMORIA/(8927:9457): ## PID: 30 - Escritura - Dir. Física: 864 - Tamaño: 17
+[INFO] 00:33:48:851 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 8 - Instrucción: NOOP 
+[INFO] 00:33:48:873 MEMORIA/(8927:9457): ## PID: 30 - Obtener instrucción: 2 - Instrucción: WRITE  32 TODOS
+[INFO] 00:33:48:956 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 9 - Instrucción: NOOP 
+[INFO] 00:33:49:058 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 10 - Instrucción: NOOP 
+[INFO] 00:33:49:162 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 11 - Instrucción: NOOP 
+[INFO] 00:33:49:229 MEMORIA/(8927:9325): ## PID: 31 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:49:234 MEMORIA/(8927:11405): ## Kernel Conectado - FD del socket: 13
+[INFO] 00:33:49:235 MEMORIA/(8927:11406): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:33:49:236 MEMORIA/(8927:11407): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:33:49:238 MEMORIA/(8927:11405): Suspendiendo proceso<20>
+[INFO] 00:33:49:239 MEMORIA/(8927:11407): Des-suspendiendo proceso<11>
+[INFO] 00:33:49:240 MEMORIA/(8927:11406): Suspendiendo proceso<19>
+[INFO] 00:33:49:247 MEMORIA/(8927:11406): Proceso 19 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:49:250 MEMORIA/(8927:11405): Proceso 20 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:49:251 MEMORIA/(8927:11407): Proceso 11 restaurado desde SWAP.
+[INFO] 00:33:49:266 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 12 - Instrucción: NOOP 
+[INFO] 00:33:49:281 MEMORIA/(8927:9457): ## PID: 30 - Escritura - Dir. Física: 896 - Tamaño: 5
+[INFO] 00:33:49:337 MEMORIA/(8927:9325): ## PID: 31 - Obtener instrucción: 1 - Instrucción: WRITE  0 PRUEVA_DE_MEMORIA
+[INFO] 00:33:49:372 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 13 - Instrucción: NOOP 
+[INFO] 00:33:49:384 MEMORIA/(8927:9457): ## PID: 30 - Obtener instrucción: 3 - Instrucción: WRITE  64 QUEREMOS
+[INFO] 00:33:49:476 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 14 - Instrucción: NOOP 
+[INFO] 00:33:49:580 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 15 - Instrucción: NOOP 
+[INFO] 00:33:49:689 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 16 - Instrucción: NOOP 
+[INFO] 00:33:49:754 MEMORIA/(8927:9325): ## PID: 31 - Lectura - Dir. Física: 1120 - Tamaño: 32
+[INFO] 00:33:49:793 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 17 - Instrucción: NOOP 
+[INFO] 00:33:49:795 MEMORIA/(8927:9457): ## PID: 30 - Escritura - Dir. Física: 928 - Tamaño: 8
+[INFO] 00:33:49:860 MEMORIA/(8927:9325): ## PID: 31 - Obtener instrucción: 2 - Instrucción: WRITE  32 TODOS
+[INFO] 00:33:49:898 MEMORIA/(8927:9457): ## PID: 30 - Obtener instrucción: 4 - Instrucción: WRITE  96 LA_SWITCH_2
+[INFO] 00:33:49:902 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 18 - Instrucción: NOOP 
+[INFO] 00:33:50:006 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 19 - Instrucción: NOOP 
+[INFO] 00:33:50:111 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 20 - Instrucción: NOOP 
+[INFO] 00:33:50:217 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 21 - Instrucción: NOOP 
+[INFO] 00:33:50:273 MEMORIA/(8927:9325): ## PID: 31 - Lectura - Dir. Física: 1152 - Tamaño: 32
+[INFO] 00:33:50:309 MEMORIA/(8927:9457): ## PID: 30 - Escritura - Dir. Física: 960 - Tamaño: 11
+[INFO] 00:33:50:321 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 22 - Instrucción: NOOP 
+[INFO] 00:33:50:379 MEMORIA/(8927:9325): ## PID: 31 - Obtener instrucción: 3 - Instrucción: WRITE  64 QUEREMOS
+[INFO] 00:33:50:412 MEMORIA/(8927:9457): ## PID: 30 - Obtener instrucción: 5 - Instrucción: WRITE  128 CON_EL_JUEGO
+[INFO] 00:33:50:426 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 23 - Instrucción: NOOP 
+[INFO] 00:33:50:530 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 24 - Instrucción: NOOP 
+[INFO] 00:33:50:634 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 25 - Instrucción: NOOP 
+[INFO] 00:33:50:739 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 26 - Instrucción: NOOP 
+[INFO] 00:33:50:790 MEMORIA/(8927:9325): ## PID: 31 - Lectura - Dir. Física: 1184 - Tamaño: 32
+[INFO] 00:33:50:820 MEMORIA/(8927:9457): ## PID: 30 - Escritura - Dir. Física: 992 - Tamaño: 12
+[INFO] 00:33:50:845 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 27 - Instrucción: NOOP 
+[INFO] 00:33:50:901 MEMORIA/(8927:9325): ## PID: 31 - Escritura - Dir. Física: 1120 - Tamaño: 32
+[INFO] 00:33:50:924 MEMORIA/(8927:9457): ## PID: 30 - Obtener instrucción: 6 - Instrucción: WRITE  160 MARIO_KART
+[INFO] 00:33:50:950 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 28 - Instrucción: NOOP 
+[INFO] 00:33:51:008 MEMORIA/(8927:9325): ## PID: 31 - Obtener instrucción: 4 - Instrucción: WRITE  96 LA_SWITCH_2
+[INFO] 00:33:51:014 MEMORIA/(8927:11462): ## Kernel Conectado - FD del socket: 12
+[INFO] 00:33:51:021 MEMORIA/(8927:11462): Suspendiendo proceso<22>
+[INFO] 00:33:51:030 MEMORIA/(8927:11462): Proceso 22 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:51:056 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 29 - Instrucción: NOOP 
+[INFO] 00:33:51:161 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 30 - Instrucción: NOOP 
+[INFO] 00:33:51:265 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 31 - Instrucción: NOOP 
+[INFO] 00:33:51:331 MEMORIA/(8927:9457): ## PID: 30 - Escritura - Dir. Física: 1024 - Tamaño: 10
+[INFO] 00:33:52:033 MEMORIA/(8927:9457): ## PID: 30 - Obtener instrucción: 7 - Instrucción: WRITE  192 Y_EL_JUEGO
+[INFO] 00:33:52:035 MEMORIA/(8927:9325): ## PID: 31 - Lectura - Dir. Física: 1216 - Tamaño: 32
+[INFO] 00:33:52:036 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 32 - Instrucción: NOOP 
+[INFO] 00:33:52:589 MEMORIA/(8927:11492): ## Kernel Conectado - FD del socket: 14
+[INFO] 00:33:52:592 MEMORIA/(8927:9370): ## PID: 32 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:33:52:596 MEMORIA/(8927:11492): Suspendiendo proceso<23>
+[INFO] 00:33:52:598 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 33 - Instrucción: NOOP 
+[INFO] 00:33:52:603 MEMORIA/(8927:11492): Proceso 23 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:52:607 MEMORIA/(8927:9325): ## PID: 31 - Escritura - Dir. Física: 1152 - Tamaño: 32
+[INFO] 00:33:52:613 MEMORIA/(8927:11495): ## Kernel Conectado - FD del socket: 15
+[INFO] 00:33:52:621 MEMORIA/(8927:11498): ## Kernel Conectado - FD del socket: 13
+[INFO] 00:33:53:169 MEMORIA/(8927:11496): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:33:52:622 MEMORIA/(8927:11495): Suspendiendo proceso<21>
+[INFO] 00:33:53:173 MEMORIA/(8927:11498): Suspendiendo proceso<27>
+[INFO] 00:33:53:168 MEMORIA/(8927:11497): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:33:53:179 MEMORIA/(8927:11498): Proceso 27 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:53:179 MEMORIA/(8927:11497): Suspendiendo proceso<25>
+[INFO] 00:33:53:180 MEMORIA/(8927:11495): Proceso 21 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:53:181 MEMORIA/(8927:11496): Suspendiendo proceso<24>
+[INFO] 00:33:53:182 MEMORIA/(8927:9370): ## PID: 32 - Obtener instrucción: 1 - Instrucción: WRITE  0 SUSPE1
+[INFO] 00:33:53:183 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 34 - Instrucción: NOOP 
+[INFO] 00:33:53:184 MEMORIA/(8927:9457): ## PID: 30 - Escritura - Dir. Física: 1056 - Tamaño: 10
+[INFO] 00:33:53:186 MEMORIA/(8927:9325): ## PID: 31 - Obtener instrucción: 5 - Instrucción: WRITE  128 CON_EL_JUEGO
+[INFO] 00:33:53:190 MEMORIA/(8927:11497): Proceso 25 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:53:192 MEMORIA/(8927:11496): Proceso 24 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:53:200 MEMORIA/(8927:11508): ## Kernel Conectado - FD del socket: 16
+[INFO] 00:33:53:607 MEMORIA/(8927:11508): Suspendiendo proceso<28>
+[INFO] 00:33:53:610 MEMORIA/(8927:9457): ## PID: 30 - Obtener instrucción: 8 - Instrucción: WRITE  224 POKEMON_LEGENDS
+[INFO] 00:33:53:615 MEMORIA/(8927:11508): Proceso 28 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:53:617 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 35 - Instrucción: NOOP 
+[INFO] 00:33:53:635 MEMORIA/(8927:11515): ## Kernel Conectado - FD del socket: 17
+[INFO] 00:33:53:638 MEMORIA/(8927:11515): Des-suspendiendo proceso<12>
+[INFO] 00:33:53:646 MEMORIA/(8927:11515): Proceso 12 restaurado desde SWAP.
+[INFO] 00:33:53:728 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 36 - Instrucción: NOOP 
+[INFO] 00:33:53:831 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 37 - Instrucción: NOOP 
+[INFO] 00:33:53:933 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 38 - Instrucción: NOOP 
+[INFO] 00:33:53:968 MEMORIA/(8927:9325): ## PID: 31 - Lectura - Dir. Física: 1248 - Tamaño: 32
+[INFO] 00:33:54:016 MEMORIA/(8927:9370): ## PID: 32 - Lectura - Dir. Física: 1376 - Tamaño: 32
+[INFO] 00:33:54:020 MEMORIA/(8927:9457): ## PID: 30 - Escritura - Dir. Física: 1088 - Tamaño: 15
+[INFO] 00:33:54:036 MEMORIA/(8927:9414): ## PID: 26 - Obtener instrucción: 39 - Instrucción: EXIT 
+[INFO] 00:33:54:077 MEMORIA/(8927:9325): ## PID: 31 - Escritura - Dir. Física: 1184 - Tamaño: 32
+[INFO] 00:33:54:123 MEMORIA/(8927:9457): ## PID: 30 - Obtener instrucción: 9 - Instrucción: NOOP 
+[INFO] 00:33:54:137 MEMORIA/(8927:9370): ## PID: 32 - Obtener instrucción: 2 - Instrucción: WRITE  32 SUSPE2
+[INFO] 00:33:54:168 MEMORIA/(8927:9414): ## PID: 7 - Obtener instrucción: 2 - Instrucción: NOOP 
+[INFO] 00:33:54:174 MEMORIA/(8927:11563): ## Kernel Conectado - FD del socket: 12
+[INFO] 00:33:54:178 MEMORIA/(8927:11563): Solicitud de finalizacion de proceso recibida de pid:26
+[INFO] 00:33:54:182 MEMORIA/(8927:9325): ## PID: 31 - Obtener instrucción: 6 - Instrucción: WRITE  160 MARIO_KART
+[INFO] 00:33:54:188 MEMORIA/(8927:11563): ## PID: <26> - Proceso Destruido - Métricas - Acc.T.Pag: <0>; Inst.Sol.: <40>; SWAP: <0>; Mem.Prin.: <0>; Lec.Mem.: <0>; Esc.Mem.: <0>
+[INFO] 00:33:54:227 MEMORIA/(8927:9457): ## PID: 30 - Obtener instrucción: 10 - Instrucción: NOOP 
+[INFO] 00:33:54:277 MEMORIA/(8927:9414): ## PID: 7 - Obtener instrucción: 3 - Instrucción: NOOP 
+[INFO] 00:33:54:332 MEMORIA/(8927:9457): ## PID: 30 - Obtener instrucción: 11 - Instrucción: READ  128 12
+[INFO] 00:33:54:382 MEMORIA/(8927:9414): ## PID: 7 - Obtener instrucción: 4 - Instrucción: NOOP 
+[INFO] 00:33:54:486 MEMORIA/(8927:9414): ## PID: 7 - Obtener instrucción: 5 - Instrucción: NOOP 
+[INFO] 00:33:54:551 MEMORIA/(8927:9370): ## PID: 32 - Lectura - Dir. Física: 1408 - Tamaño: 32
+[INFO] 00:33:54:589 MEMORIA/(8927:9414): ## PID: 7 - Obtener instrucción: 6 - Instrucción: NOOP 
+[INFO] 00:33:54:593 MEMORIA/(8927:9325): ## PID: 31 - Lectura - Dir. Física: 1280 - Tamaño: 32
+[INFO] 00:33:54:658 MEMORIA/(8927:9370): ## PID: 32 - Obtener instrucción: 3 - Instrucción: WRITE  64 SUSPE3
+[INFO] 00:33:54:698 MEMORIA/(8927:9414): ## PID: 7 - Obtener instrucción: 7 - Instrucción: EXIT 
+[INFO] 00:33:54:702 MEMORIA/(8927:9325): ## PID: 31 - Escritura - Dir. Física: 1216 - Tamaño: 32
+[INFO] 00:33:54:738 MEMORIA/(8927:9457): ## PID: 30 - Lectura - Dir. Física: 992 - Tamaño: 12
+[INFO] 00:33:54:807 MEMORIA/(8927:9325): ## PID: 31 - Obtener instrucción: 7 - Instrucción: WRITE  192 Y_EL_JUEGO
+[INFO] 00:33:54:816 MEMORIA/(8927:9414): ## PID: 11 - Obtener instrucción: 2 - Instrucción: NOOP 
+[INFO] 00:33:54:821 MEMORIA/(8927:11570): ## Kernel Conectado - FD del socket: 18
+[INFO] 00:33:54:824 MEMORIA/(8927:11570): Solicitud de finalizacion de proceso recibida de pid:7
+[INFO] 00:33:54:838 MEMORIA/(8927:11570): ## PID: <7> - Proceso Destruido - Métricas - Acc.T.Pag: <0>; Inst.Sol.: <8>; SWAP: <1>; Mem.Prin.: <1>; Lec.Mem.: <0>; Esc.Mem.: <0>
+[INFO] 00:33:54:841 MEMORIA/(8927:9457): ## PID: 30 - Obtener instrucción: 12 - Instrucción: WRITE  4 B
+[INFO] 00:33:54:920 MEMORIA/(8927:9414): ## PID: 11 - Obtener instrucción: 3 - Instrucción: NOOP 
+[INFO] 00:33:55:026 MEMORIA/(8927:9414): ## PID: 11 - Obtener instrucción: 4 - Instrucción: NOOP 
+[INFO] 00:33:55:075 MEMORIA/(8927:9370): ## PID: 32 - Lectura - Dir. Física: 1440 - Tamaño: 32
+[INFO] 00:33:55:131 MEMORIA/(8927:9414): ## PID: 11 - Obtener instrucción: 5 - Instrucción: NOOP 
+[INFO] 00:33:55:212 MEMORIA/(8927:9370): ## PID: 32 - Escritura - Dir. Física: 1376 - Tamaño: 32
+[INFO] 00:33:55:221 MEMORIA/(8927:9325): ## PID: 31 - Lectura - Dir. Física: 1312 - Tamaño: 32
+[INFO] 00:33:55:238 MEMORIA/(8927:9414): ## PID: 11 - Obtener instrucción: 6 - Instrucción: NOOP 
+[INFO] 00:33:55:249 MEMORIA/(8927:9457): ## PID: 30 - Escritura - Dir. Física: 868 - Tamaño: 1
+[INFO] 00:33:55:319 MEMORIA/(8927:9370): ## PID: 32 - Obtener instrucción: 4 - Instrucción: IO  DISCO 20000
+[INFO] 00:33:55:331 MEMORIA/(8927:9325): ## PID: 31 - Escritura - Dir. Física: 1248 - Tamaño: 32
+[INFO] 00:33:55:344 MEMORIA/(8927:9414): ## PID: 11 - Obtener instrucción: 7 - Instrucción: EXIT 
+[INFO] 00:33:55:351 MEMORIA/(8927:9457): ## PID: 30 - Obtener instrucción: 13 - Instrucción: NOOP 
+[INFO] 00:33:55:432 MEMORIA/(8927:9370): ## PID: 32 - Escritura - Dir. Física: 1440 - Tamaño: 32
+[INFO] 00:33:55:434 MEMORIA/(8927:9325): ## PID: 31 - Obtener instrucción: 8 - Instrucción: WRITE  224 POKEMON_LEGENDS
+[INFO] 00:33:55:457 MEMORIA/(8927:9457): ## PID: 30 - Obtener instrucción: 14 - Instrucción: WRITE  35 A
+[INFO] 00:33:55:541 MEMORIA/(8927:9370): ## PID: 32 - Escritura - Dir. Física: 1408 - Tamaño: 32
+[INFO] 00:33:55:847 MEMORIA/(8927:9325): ## PID: 31 - Lectura - Dir. Física: 1344 - Tamaño: 32
+[INFO] 00:33:55:863 MEMORIA/(8927:9457): ## PID: 30 - Escritura - Dir. Física: 899 - Tamaño: 1
+[INFO] 00:33:55:955 MEMORIA/(8927:9325): ## PID: 31 - Escritura - Dir. Física: 1280 - Tamaño: 32
+[INFO] 00:33:55:967 MEMORIA/(8927:9457): ## PID: 30 - Obtener instrucción: 15 - Instrucción: WRITE  32 TOD@S
+[INFO] 00:33:56:061 MEMORIA/(8927:9325): ## PID: 31 - Obtener instrucción: 9 - Instrucción: NOOP 
+[INFO] 00:33:56:167 MEMORIA/(8927:9325): ## PID: 31 - Obtener instrucción: 10 - Instrucción: NOOP 
+[INFO] 00:33:56:272 MEMORIA/(8927:9325): ## PID: 31 - Obtener instrucción: 11 - Instrucción: READ  128 12
+[INFO] 00:33:56:374 MEMORIA/(8927:9457): ## PID: 30 - Escritura - Dir. Física: 896 - Tamaño: 5
+[INFO] 00:33:56:394 MEMORIA/(8927:9325): ## PID: 31 - Lectura - Dir. Física: 1248 - Tamaño: 32
+[INFO] 00:33:56:479 MEMORIA/(8927:9457): ## PID: 30 - Obtener instrucción: 16 - Instrucción: READ  224 7
+[INFO] 00:33:56:504 MEMORIA/(8927:9325): ## PID: 31 - Escritura - Dir. Física: 1312 - Tamaño: 32
+[INFO] 00:33:56:611 MEMORIA/(8927:9325): ## PID: 31 - Obtener instrucción: 12 - Instrucción: WRITE  4 B
+[INFO] 00:33:56:883 MEMORIA/(8927:11645): ## Kernel Conectado - FD del socket: 12
+[INFO] 00:33:56:885 MEMORIA/(8927:9414): ## PID: 12 - Obtener instrucción: 2 - Instrucción: NOOP 
+[INFO] 00:33:56:888 MEMORIA/(8927:9457): ## PID: 30 - Lectura - Dir. Física: 1088 - Tamaño: 7
+[INFO] 00:33:56:889 MEMORIA/(8927:11645): Suspendiendo proceso<29>
+[INFO] 00:33:56:892 MEMORIA/(8927:11645): Proceso 29 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:33:56:910 MEMORIA/(8927:11651): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:33:56:911 MEMORIA/(8927:11650): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:33:56:914 MEMORIA/(8927:11650): Des-suspendiendo proceso<13>
+[INFO] 00:33:56:913 MEMORIA/(8927:11651): Solicitud de finalizacion de proceso recibida de pid:11
+[INFO] 00:33:56:927 MEMORIA/(8927:11651): ## PID: <11> - Proceso Destruido - Métricas - Acc.T.Pag: <0>; Inst.Sol.: <8>; SWAP: <1>; Mem.Prin.: <1>; Lec.Mem.: <0>; Esc.Mem.: <0>
+[INFO] 00:33:56:935 MEMORIA/(8927:11650): Proceso 13 restaurado desde SWAP.
+[INFO] 00:33:56:996 MEMORIA/(8927:9414): ## PID: 12 - Obtener instrucción: 3 - Instrucción: NOOP 
+[INFO] 00:33:56:997 MEMORIA/(8927:9457): ## PID: 30 - Obtener instrucción: 17 - Instrucción: READ  106 1
+[INFO] 00:33:57:022 MEMORIA/(8927:9325): ## PID: 31 - Lectura - Dir. Física: 1120 - Tamaño: 32
+[INFO] 00:33:57:101 MEMORIA/(8927:9414): ## PID: 12 - Obtener instrucción: 4 - Instrucción: NOOP 
+[INFO] 00:33:57:135 MEMORIA/(8927:9325): ## PID: 31 - Escritura - Dir. Física: 1344 - Tamaño: 32
+[INFO] 00:33:57:206 MEMORIA/(8927:9414): ## PID: 12 - Obtener instrucción: 5 - Instrucción: NOOP 
+[INFO] 00:33:57:240 MEMORIA/(8927:9325): ## PID: 31 - Obtener instrucción: 13 - Instrucción: NOOP 
+[INFO] 00:33:57:312 MEMORIA/(8927:9414): ## PID: 12 - Obtener instrucción: 6 - Instrucción: NOOP 
+[INFO] 00:33:57:344 MEMORIA/(8927:9325): ## PID: 31 - Obtener instrucción: 14 - Instrucción: WRITE  35 A
+[INFO] 00:33:57:403 MEMORIA/(8927:9457): ## PID: 30 - Lectura - Dir. Física: 970 - Tamaño: 1
+[INFO] 00:33:57:419 MEMORIA/(8927:9414): ## PID: 12 - Obtener instrucción: 7 - Instrucción: EXIT 
+[INFO] 00:33:57:508 MEMORIA/(8927:9457): ## PID: 30 - Obtener instrucción: 18 - Instrucción: NOOP 
+[INFO] 00:33:57:544 MEMORIA/(8927:9414): ## PID: 9 - Obtener instrucción: 2 - Instrucción: NOOP 
+[INFO] 00:33:57:551 MEMORIA/(8927:11654): ## Kernel Conectado - FD del socket: 14
+[INFO] 00:33:57:555 MEMORIA/(8927:11654): Solicitud de finalizacion de proceso recibida de pid:12
+[INFO] 00:33:57:557 MEMORIA/(8927:11654): ## PID: <12> - Proceso Destruido - Métricas - Acc.T.Pag: <0>; Inst.Sol.: <8>; SWAP: <1>; Mem.Prin.: <1>; Lec.Mem.: <0>; Esc.Mem.: <0>
+[INFO] 00:33:57:612 MEMORIA/(8927:9457): ## PID: 30 - Obtener instrucción: 19 - Instrucción: NOOP 
+[INFO] 00:33:57:650 MEMORIA/(8927:9414): ## PID: 9 - Obtener instrucción: 3 - Instrucción: NOOP 
+[INFO] 00:33:57:717 MEMORIA/(8927:9457): ## PID: 30 - Obtener instrucción: 20 - Instrucción: READ  96 11
+[INFO] 00:33:57:758 MEMORIA/(8927:9325): ## PID: 31 - Lectura - Dir. Física: 1152 - Tamaño: 32
+[INFO] 00:33:57:759 MEMORIA/(8927:9414): ## PID: 9 - Obtener instrucción: 4 - Instrucción: NOOP 
+[INFO] 00:33:57:861 MEMORIA/(8927:9414): ## PID: 9 - Obtener instrucción: 5 - Instrucción: NOOP 
+[INFO] 00:33:57:863 MEMORIA/(8927:9325): ## PID: 31 - Obtener instrucción: 15 - Instrucción: WRITE  32 TOD@S
+[INFO] 00:33:57:967 MEMORIA/(8927:9414): ## PID: 9 - Obtener instrucción: 6 - Instrucción: NOOP 
+[INFO] 00:33:57:974 MEMORIA/(8927:9325): ## PID: 31 - Obtener instrucción: 16 - Instrucción: READ  224 7
+[INFO] 00:33:58:071 MEMORIA/(8927:9414): ## PID: 9 - Obtener instrucción: 7 - Instrucción: EXIT 
+[INFO] 00:33:58:080 MEMORIA/(8927:9325): ## PID: 31 - Lectura - Dir. Física: 1344 - Tamaño: 32
+[INFO] 00:33:58:120 MEMORIA/(8927:9457): ## PID: 30 - Lectura - Dir. Física: 960 - Tamaño: 11
+[INFO] 00:33:58:189 MEMORIA/(8927:9325): ## PID: 31 - Escritura - Dir. Física: 1120 - Tamaño: 32
+[INFO] 00:33:58:193 MEMORIA/(8927:9414): ## PID: 6 - Obtener instrucción: 2 - Instrucción: NOOP 
+[INFO] 00:33:58:203 MEMORIA/(8927:11664): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:33:58:211 MEMORIA/(8927:11664): Solicitud de finalizacion de proceso recibida de pid:9
+[INFO] 00:33:58:219 MEMORIA/(8927:11664): ## PID: <9> - Proceso Destruido - Métricas - Acc.T.Pag: <0>; Inst.Sol.: <8>; SWAP: <1>; Mem.Prin.: <1>; Lec.Mem.: <0>; Esc.Mem.: <0>
+[INFO] 00:33:58:225 MEMORIA/(8927:9457): ## PID: 30 - Obtener instrucción: 21 - Instrucción: READ  224 15
+[INFO] 00:33:58:294 MEMORIA/(8927:9325): ## PID: 31 - Obtener instrucción: 17 - Instrucción: READ  106 1
+[INFO] 00:33:58:297 MEMORIA/(8927:9414): ## PID: 6 - Obtener instrucción: 3 - Instrucción: NOOP 
+[INFO] 00:33:58:402 MEMORIA/(8927:9414): ## PID: 6 - Obtener instrucción: 4 - Instrucción: NOOP 
+[INFO] 00:33:58:507 MEMORIA/(8927:9414): ## PID: 6 - Obtener instrucción: 5 - Instrucción: NOOP 
+[INFO] 00:33:58:612 MEMORIA/(8927:9414): ## PID: 6 - Obtener instrucción: 6 - Instrucción: NOOP 
+[INFO] 00:33:58:642 MEMORIA/(8927:9457): ## PID: 30 - Lectura - Dir. Física: 1088 - Tamaño: 15
+[INFO] 00:33:58:711 MEMORIA/(8927:9325): ## PID: 31 - Lectura - Dir. Física: 1216 - Tamaño: 32
+[INFO] 00:33:58:717 MEMORIA/(8927:9414): ## PID: 6 - Obtener instrucción: 7 - Instrucción: EXIT 
+[INFO] 00:33:58:747 MEMORIA/(8927:9457): ## PID: 30 - Obtener instrucción: 22 - Instrucción: READ  0 17
+[INFO] 00:33:58:816 MEMORIA/(8927:9325): ## PID: 31 - Escritura - Dir. Física: 1152 - Tamaño: 32
+[INFO] 00:33:58:831 MEMORIA/(8927:9414): ## PID: 8 - Obtener instrucción: 2 - Instrucción: NOOP 
+[INFO] 00:33:58:838 MEMORIA/(8927:11678): ## Kernel Conectado - FD del socket: 13
+[INFO] 00:33:58:840 MEMORIA/(8927:11678): Solicitud de finalizacion de proceso recibida de pid:6
+[INFO] 00:33:58:844 MEMORIA/(8927:11678): ## PID: <6> - Proceso Destruido - Métricas - Acc.T.Pag: <0>; Inst.Sol.: <8>; SWAP: <1>; Mem.Prin.: <1>; Lec.Mem.: <0>; Esc.Mem.: <0>
+[INFO] 00:33:58:922 MEMORIA/(8927:9325): ## PID: 31 - Obtener instrucción: 18 - Instrucción: NOOP 
+[INFO] 00:33:58:937 MEMORIA/(8927:9414): ## PID: 8 - Obtener instrucción: 3 - Instrucción: NOOP 
+[INFO] 00:33:59:024 MEMORIA/(8927:9325): ## PID: 31 - Obtener instrucción: 19 - Instrucción: NOOP 
+[INFO] 00:33:59:041 MEMORIA/(8927:9414): ## PID: 8 - Obtener instrucción: 4 - Instrucción: NOOP 
+[INFO] 00:33:59:130 MEMORIA/(8927:9325): ## PID: 31 - Obtener instrucción: 20 - Instrucción: READ  96 11
+[INFO] 00:33:59:146 MEMORIA/(8927:9414): ## PID: 8 - Obtener instrucción: 5 - Instrucción: NOOP 
+[INFO] 00:33:59:153 MEMORIA/(8927:9457): ## PID: 30 - Lectura - Dir. Física: 864 - Tamaño: 17
+[INFO] 00:33:59:238 MEMORIA/(8927:9325): ## PID: 31 - Obtener instrucción: 21 - Instrucción: READ  224 15
+[INFO] 00:33:59:250 MEMORIA/(8927:9414): ## PID: 8 - Obtener instrucción: 6 - Instrucción: NOOP 
+[INFO] 00:33:59:258 MEMORIA/(8927:9457): ## PID: 30 - Obtener instrucción: 23 - Instrucción: NOOP 
+[INFO] 00:33:59:347 MEMORIA/(8927:9325): ## PID: 31 - Obtener instrucción: 22 - Instrucción: READ  0 17
+[INFO] 00:33:59:354 MEMORIA/(8927:9414): ## PID: 8 - Obtener instrucción: 7 - Instrucción: EXIT 
+[INFO] 00:33:59:362 MEMORIA/(8927:9457): ## PID: 30 - Obtener instrucción: 24 - Instrucción: IO  DISCO 999999
+[INFO] 00:33:59:520 MEMORIA/(8927:9325): ## PID: 31 - Lectura - Dir. Física: 1120 - Tamaño: 32
+[INFO] 00:33:59:628 MEMORIA/(8927:9325): ## PID: 31 - Obtener instrucción: 23 - Instrucción: NOOP 
+[INFO] 00:33:59:734 MEMORIA/(8927:9325): ## PID: 31 - Obtener instrucción: 24 - Instrucción: IO  DISCO 999999
+[INFO] 00:33:59:901 MEMORIA/(8927:11730): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:33:59:912 MEMORIA/(8927:11730): Des-suspendiendo proceso<1>
+[INFO] 00:33:59:920 MEMORIA/(8927:9414): ## PID: 13 - Obtener instrucción: 2 - Instrucción: NOOP 
+[INFO] 00:33:59:925 MEMORIA/(8927:11734): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:33:59:931 MEMORIA/(8927:11730): Proceso 1 restaurado desde SWAP.
+[INFO] 00:33:59:954 MEMORIA/(8927:11734): Solicitud de finalizacion de proceso recibida de pid:8
+[INFO] 00:33:59:955 MEMORIA/(8927:11734): ## PID: <8> - Proceso Destruido - Métricas - Acc.T.Pag: <0>; Inst.Sol.: <8>; SWAP: <1>; Mem.Prin.: <1>; Lec.Mem.: <0>; Esc.Mem.: <0>
+[INFO] 00:34:00:026 MEMORIA/(8927:9414): ## PID: 13 - Obtener instrucción: 3 - Instrucción: NOOP 
+[INFO] 00:34:00:130 MEMORIA/(8927:9414): ## PID: 13 - Obtener instrucción: 4 - Instrucción: NOOP 
+[INFO] 00:34:00:236 MEMORIA/(8927:9414): ## PID: 13 - Obtener instrucción: 5 - Instrucción: NOOP 
+[INFO] 00:34:00:341 MEMORIA/(8927:9414): ## PID: 13 - Obtener instrucción: 6 - Instrucción: NOOP 
+[INFO] 00:34:00:445 MEMORIA/(8927:9414): ## PID: 13 - Obtener instrucción: 7 - Instrucción: EXIT 
+[INFO] 00:34:00:561 MEMORIA/(8927:11774): ## Kernel Conectado - FD del socket: 12
+[INFO] 00:34:00:575 MEMORIA/(8927:11774): Solicitud de finalizacion de proceso recibida de pid:13
+[INFO] 00:34:00:578 MEMORIA/(8927:11774): ## PID: <13> - Proceso Destruido - Métricas - Acc.T.Pag: <0>; Inst.Sol.: <8>; SWAP: <1>; Mem.Prin.: <1>; Lec.Mem.: <0>; Esc.Mem.: <0>
+[INFO] 00:34:02:460 MEMORIA/(8927:9414): ## PID: 1 - Obtener instrucción: 12 - Instrucción: NOOP 
+[INFO] 00:34:02:565 MEMORIA/(8927:9414): ## PID: 1 - Obtener instrucción: 13 - Instrucción: NOOP 
+[INFO] 00:34:02:670 MEMORIA/(8927:9414): ## PID: 1 - Obtener instrucción: 14 - Instrucción: NOOP 
+[INFO] 00:34:02:774 MEMORIA/(8927:9414): ## PID: 1 - Obtener instrucción: 15 - Instrucción: NOOP 
+[INFO] 00:34:02:878 MEMORIA/(8927:9414): ## PID: 1 - Obtener instrucción: 16 - Instrucción: NOOP 
+[INFO] 00:34:02:986 MEMORIA/(8927:9414): ## PID: 1 - Obtener instrucción: 17 - Instrucción: IO  DISCO 3000
+[INFO] 00:34:05:471 MEMORIA/(8927:11887): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:34:05:478 MEMORIA/(8927:11887): Des-suspendiendo proceso<4>
+[INFO] 00:34:05:479 MEMORIA/(8927:11888): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:34:05:482 MEMORIA/(8927:11889): ## Kernel Conectado - FD del socket: 12
+[INFO] 00:34:05:482 MEMORIA/(8927:11890): ## Kernel Conectado - FD del socket: 13
+[INFO] 00:34:05:493 MEMORIA/(8927:11888): Suspendiendo proceso<32>
+[INFO] 00:34:05:494 MEMORIA/(8927:11890): Suspendiendo proceso<30>
+[INFO] 00:34:05:495 MEMORIA/(8927:11889): Suspendiendo proceso<31>
+[INFO] 00:34:05:506 MEMORIA/(8927:11887): Proceso 4 restaurado desde SWAP.
+[INFO] 00:34:05:515 MEMORIA/(8927:11888): Proceso 32 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:34:05:518 MEMORIA/(8927:11890): Proceso 30 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:34:05:517 MEMORIA/(8927:11889): Proceso 31 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:34:06:527 MEMORIA/(8927:11912): ## Kernel Conectado - FD del socket: 14
+[INFO] 00:34:06:537 MEMORIA/(8927:11912): Suspendiendo proceso<1>
+[INFO] 00:34:06:542 MEMORIA/(8927:11912): Proceso 1 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:34:08:043 MEMORIA/(8927:9325): ## PID: 4 - Obtener instrucción: 6 - Instrucción: GOTO  0
+[INFO] 00:34:08:051 MEMORIA/(8927:11918): ## Kernel Conectado - FD del socket: 15
+[INFO] 00:34:08:053 MEMORIA/(8927:11918): Des-suspendiendo proceso<16>
+[INFO] 00:34:08:060 MEMORIA/(8927:11918): Proceso 16 restaurado desde SWAP.
+[INFO] 00:34:08:151 MEMORIA/(8927:9325): ## PID: 4 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:34:08:256 MEMORIA/(8927:9325): ## PID: 4 - Obtener instrucción: 1 - Instrucción: NOOP 
+[INFO] 00:34:08:360 MEMORIA/(8927:9325): ## PID: 4 - Obtener instrucción: 2 - Instrucción: NOOP 
+[INFO] 00:34:08:468 MEMORIA/(8927:9325): ## PID: 4 - Obtener instrucción: 3 - Instrucción: NOOP 
+[INFO] 00:34:08:576 MEMORIA/(8927:9325): ## PID: 4 - Obtener instrucción: 4 - Instrucción: NOOP 
+[INFO] 00:34:08:680 MEMORIA/(8927:9325): ## PID: 4 - Obtener instrucción: 5 - Instrucción: IO  DISCO 3000
+[INFO] 00:34:10:630 MEMORIA/(8927:9414): ## PID: 16 - Obtener instrucción: 5 - Instrucción: DUMP_MEMORY 
+[INFO] 00:34:10:767 MEMORIA/(8927:12002): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:34:10:775 MEMORIA/(8927:12002): ## PID: 16 - Memory Dump solicitado
+[INFO] 00:34:10:836 MEMORIA/(8927:9325): ## PID: 16 - Obtener instrucción: 6 - Instrucción: NOOP 
+[INFO] 00:34:10:942 MEMORIA/(8927:9325): ## PID: 16 - Obtener instrucción: 7 - Instrucción: WRITE  6 SUSPE4
+[INFO] 00:34:11:071 MEMORIA/(8927:12008): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:34:11:073 MEMORIA/(8927:12008): Des-suspendiendo proceso<2>
+[INFO] 00:34:11:085 MEMORIA/(8927:12008): Proceso 2 restaurado desde SWAP.
+[INFO] 00:34:11:368 MEMORIA/(8927:9325): ## PID: 16 - Lectura - Dir. Física: 0 - Tamaño: 32
+[INFO] 00:34:11:477 MEMORIA/(8927:9325): ## PID: 16 - Obtener instrucción: 8 - Instrucción: WRITE  38 SUSPE5
+[INFO] 00:34:11:888 MEMORIA/(8927:9325): ## PID: 16 - Lectura - Dir. Física: 64 - Tamaño: 32
+[INFO] 00:34:11:994 MEMORIA/(8927:9325): ## PID: 16 - Obtener instrucción: 9 - Instrucción: WRITE  70 SUSPE6
+[INFO] 00:34:12:408 MEMORIA/(8927:9325): ## PID: 16 - Lectura - Dir. Física: 96 - Tamaño: 32
+[INFO] 00:34:12:517 MEMORIA/(8927:9325): ## PID: 16 - Escritura - Dir. Física: 0 - Tamaño: 32
+[INFO] 00:34:12:622 MEMORIA/(8927:9325): ## PID: 16 - Obtener instrucción: 10 - Instrucción: IO  DISCO 20000
+[INFO] 00:34:12:729 MEMORIA/(8927:9325): ## PID: 16 - Escritura - Dir. Física: 96 - Tamaño: 32
+[INFO] 00:34:12:838 MEMORIA/(8927:9325): ## PID: 16 - Escritura - Dir. Física: 64 - Tamaño: 32
+[INFO] 00:34:13:586 MEMORIA/(8927:12031): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:34:13:594 MEMORIA/(8927:9414): ## PID: 2 - Obtener instrucción: 12 - Instrucción: NOOP 
+[INFO] 00:34:13:602 MEMORIA/(8927:12031): Suspendiendo proceso<4>
+[INFO] 00:34:13:604 MEMORIA/(8927:12032): ## Kernel Conectado - FD del socket: 12
+[INFO] 00:34:13:608 MEMORIA/(8927:12032): Des-suspendiendo proceso<3>
+[INFO] 00:34:13:609 MEMORIA/(8927:12031): Proceso 4 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:34:13:616 MEMORIA/(8927:12032): Proceso 3 restaurado desde SWAP.
+[INFO] 00:34:13:704 MEMORIA/(8927:9414): ## PID: 2 - Obtener instrucción: 13 - Instrucción: NOOP 
+[INFO] 00:34:13:811 MEMORIA/(8927:9414): ## PID: 2 - Obtener instrucción: 14 - Instrucción: NOOP 
+[INFO] 00:34:13:919 MEMORIA/(8927:9414): ## PID: 2 - Obtener instrucción: 15 - Instrucción: NOOP 
+[INFO] 00:34:14:021 MEMORIA/(8927:9414): ## PID: 2 - Obtener instrucción: 16 - Instrucción: NOOP 
+[INFO] 00:34:14:123 MEMORIA/(8927:9414): ## PID: 2 - Obtener instrucción: 17 - Instrucción: IO  DISCO 3000
+[INFO] 00:34:16:138 MEMORIA/(8927:9325): ## PID: 3 - Obtener instrucción: 6 - Instrucción: GOTO  0
+[INFO] 00:34:16:247 MEMORIA/(8927:9325): ## PID: 3 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:34:16:356 MEMORIA/(8927:9325): ## PID: 3 - Obtener instrucción: 1 - Instrucción: NOOP 
+[INFO] 00:34:16:462 MEMORIA/(8927:9325): ## PID: 3 - Obtener instrucción: 2 - Instrucción: NOOP 
+[INFO] 00:34:16:568 MEMORIA/(8927:9325): ## PID: 3 - Obtener instrucción: 3 - Instrucción: NOOP 
+[INFO] 00:34:16:602 MEMORIA/(8927:12117): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:34:16:605 MEMORIA/(8927:12117): Des-suspendiendo proceso<18>
+[INFO] 00:34:16:608 MEMORIA/(8927:12118): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:34:16:612 MEMORIA/(8927:12117): Proceso 18 restaurado desde SWAP.
+[INFO] 00:34:16:613 MEMORIA/(8927:12118): Suspendiendo proceso<16>
+[INFO] 00:34:16:619 MEMORIA/(8927:12118): Proceso 16 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:34:16:675 MEMORIA/(8927:9325): ## PID: 3 - Obtener instrucción: 4 - Instrucción: NOOP 
+[INFO] 00:34:16:780 MEMORIA/(8927:9325): ## PID: 3 - Obtener instrucción: 5 - Instrucción: IO  DISCO 3000
+[INFO] 00:34:19:141 MEMORIA/(8927:9414): ## PID: 18 - Obtener instrucción: 6 - Instrucción: NOOP 
+[INFO] 00:34:19:151 MEMORIA/(8927:12156): ## Kernel Conectado - FD del socket: 12
+[INFO] 00:34:19:154 MEMORIA/(8927:12156): Des-suspendiendo proceso<17>
+[INFO] 00:34:19:155 MEMORIA/(8927:12157): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:34:19:161 MEMORIA/(8927:12156): Proceso 17 restaurado desde SWAP.
+[INFO] 00:34:19:162 MEMORIA/(8927:12157): Suspendiendo proceso<2>
+[INFO] 00:34:19:165 MEMORIA/(8927:12157): Proceso 2 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:34:19:249 MEMORIA/(8927:9414): ## PID: 18 - Obtener instrucción: 7 - Instrucción: NOOP 
+[INFO] 00:34:19:353 MEMORIA/(8927:9414): ## PID: 18 - Obtener instrucción: 8 - Instrucción: NOOP 
+[INFO] 00:34:19:458 MEMORIA/(8927:9414): ## PID: 18 - Obtener instrucción: 9 - Instrucción: NOOP 
+[INFO] 00:34:19:563 MEMORIA/(8927:9414): ## PID: 18 - Obtener instrucción: 10 - Instrucción: NOOP 
+[INFO] 00:34:19:667 MEMORIA/(8927:9414): ## PID: 18 - Obtener instrucción: 11 - Instrucción: IO  DISCO 3000
+[INFO] 00:34:21:672 MEMORIA/(8927:9325): ## PID: 17 - Obtener instrucción: 6 - Instrucción: NOOP 
+[INFO] 00:34:21:680 MEMORIA/(8927:12220): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:34:21:683 MEMORIA/(8927:12220): Des-suspendiendo proceso<0>
+[INFO] 00:34:21:778 MEMORIA/(8927:9325): ## PID: 17 - Obtener instrucción: 7 - Instrucción: NOOP 
+[INFO] 00:34:21:882 MEMORIA/(8927:9325): ## PID: 17 - Obtener instrucción: 8 - Instrucción: NOOP 
+[INFO] 00:34:21:987 MEMORIA/(8927:9325): ## PID: 17 - Obtener instrucción: 9 - Instrucción: NOOP 
+[INFO] 00:34:22:093 MEMORIA/(8927:9325): ## PID: 17 - Obtener instrucción: 10 - Instrucción: NOOP 
+[INFO] 00:34:22:153 MEMORIA/(8927:12227): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:34:22:156 MEMORIA/(8927:12227): Suspendiendo proceso<3>
+[INFO] 00:34:22:161 MEMORIA/(8927:12227): Proceso 3 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:34:22:198 MEMORIA/(8927:9325): ## PID: 17 - Obtener instrucción: 11 - Instrucción: IO  DISCO 3000
+[INFO] 00:34:24:219 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 18 - Instrucción: GOTO  0
+[INFO] 00:34:24:325 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:34:24:436 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 1 - Instrucción: INIT_PROC  PLANI_CP_FIN_LARGO 1
+[INFO] 00:34:24:542 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 2 - Instrucción: INIT_PROC  PLANI_CP_FIN_LARGO 1
+[INFO] 00:34:24:564 MEMORIA/(8927:12265): ## Kernel Conectado - FD del socket: 12
+[INFO] 00:34:24:570 MEMORIA/(8927:12265): Solicitud de nuevo proceso recibida de pid: 33
+[INFO] 00:34:24:595 MEMORIA/(8927:9370): ## PID: 33 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:34:24:647 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 3 - Instrucción: INIT_PROC  PLANI_CP_LARGO 1
+[INFO] 00:34:24:659 MEMORIA/(8927:12267): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:34:24:668 MEMORIA/(8927:12267): Solicitud de nuevo proceso recibida de pid: 34
+[INFO] 00:34:24:702 MEMORIA/(8927:9325): ## PID: 34 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:34:24:704 MEMORIA/(8927:9370): ## PID: 33 - Obtener instrucción: 1 - Instrucción: NOOP 
+[INFO] 00:34:24:709 MEMORIA/(8927:12268): ## Kernel Conectado - FD del socket: 12
+[INFO] 00:34:24:713 MEMORIA/(8927:12268): Des-suspendiendo proceso<5>
+[INFO] 00:34:24:735 MEMORIA/(8927:12268): Proceso 5 restaurado desde SWAP.
+[INFO] 00:34:24:754 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 4 - Instrucción: INIT_PROC  PLANI_CP_LARGO 1
+[INFO] 00:34:24:815 MEMORIA/(8927:9370): ## PID: 33 - Obtener instrucción: 2 - Instrucción: NOOP 
+[INFO] 00:34:24:816 MEMORIA/(8927:9325): ## PID: 34 - Obtener instrucción: 1 - Instrucción: NOOP 
+[INFO] 00:34:24:860 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 5 - Instrucción: INIT_PROC  PLANI_CP_CORTO 1
+[INFO] 00:34:24:922 MEMORIA/(8927:9370): ## PID: 33 - Obtener instrucción: 3 - Instrucción: NOOP 
+[INFO] 00:34:24:923 MEMORIA/(8927:9325): ## PID: 34 - Obtener instrucción: 2 - Instrucción: NOOP 
+[INFO] 00:34:24:964 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 6 - Instrucción: INIT_PROC  PLANI_LYM_IO 32
+[INFO] 00:34:25:028 MEMORIA/(8927:9325): ## PID: 34 - Obtener instrucción: 3 - Instrucción: NOOP 
+[INFO] 00:34:25:030 MEMORIA/(8927:9370): ## PID: 33 - Obtener instrucción: 4 - Instrucción: NOOP 
+[INFO] 00:34:25:071 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 7 - Instrucción: INIT_PROC  PLANI_LYM_IO 64
+[INFO] 00:34:25:134 MEMORIA/(8927:9370): ## PID: 33 - Obtener instrucción: 5 - Instrucción: IO  DISCO 3000
+[INFO] 00:34:25:136 MEMORIA/(8927:9325): ## PID: 34 - Obtener instrucción: 4 - Instrucción: NOOP 
+[INFO] 00:34:25:184 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 8 - Instrucción: INIT_PROC  PLANI_LYM_IO 128
+[INFO] 00:34:25:244 MEMORIA/(8927:9325): ## PID: 34 - Obtener instrucción: 5 - Instrucción: IO  DISCO 3000
+[INFO] 00:34:25:288 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 9 - Instrucción: INIT_PROC  PLANI_LYM_IO 32
+[INFO] 00:34:25:394 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 10 - Instrucción: INIT_PROC  PLANI_LYM_CPU 256
+[INFO] 00:34:25:497 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 11 - Instrucción: INIT_PROC  PLANI_LYM_IO 64
+[INFO] 00:34:25:601 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 12 - Instrucción: INIT_PROC  PLANI_LYM_IO 32
+[INFO] 00:34:25:706 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 13 - Instrucción: INIT_PROC  PLANI_LYM_IO 32
+[INFO] 00:34:25:815 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 14 - Instrucción: INIT_PROC  MEMORIA_BASE 256
+[INFO] 00:34:25:921 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 15 - Instrucción: INIT_PROC  MEMORIA_BASE 256
+[INFO] 00:34:26:026 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 16 - Instrucción: INIT_PROC  MEMORIA_IO 90
+[INFO] 00:34:26:139 MEMORIA/(8927:9457): ## PID: 0 - Obtener instrucción: 17 - Instrucción: IO  DISCO 100
+[INFO] 00:34:28:198 MEMORIA/(8927:12371): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:34:28:651 MEMORIA/(8927:12371): Suspendiendo proceso<18>
+[INFO] 00:34:28:658 MEMORIA/(8927:9414): ## PID: 5 - Obtener instrucción: 3 - Instrucción: GOTO  0
+[INFO] 00:34:28:659 MEMORIA/(8927:12371): Proceso 18 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:34:28:664 MEMORIA/(8927:12373): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:34:28:763 MEMORIA/(8927:9414): ## PID: 5 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:34:28:868 MEMORIA/(8927:9414): ## PID: 5 - Obtener instrucción: 1 - Instrucción: NOOP 
+[INFO] 00:34:28:974 MEMORIA/(8927:9414): ## PID: 5 - Obtener instrucción: 2 - Instrucción: IO  DISCO 3000
+[INFO] 00:34:29:088 MEMORIA/(8927:12373): Solicitud de nuevo proceso recibida de pid: 35
+[INFO] 00:34:29:104 MEMORIA/(8927:12383): ## Kernel Conectado - FD del socket: 13
+[INFO] 00:34:29:460 MEMORIA/(8927:12383): Suspendiendo proceso<17>
+[INFO] 00:34:29:463 MEMORIA/(8927:12383): Proceso 17 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:34:29:479 MEMORIA/(8927:9370): ## PID: 35 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:34:29:486 MEMORIA/(8927:12400): ## Kernel Conectado - FD del socket: 12
+[INFO] 00:34:29:593 MEMORIA/(8927:9370): ## PID: 35 - Obtener instrucción: 1 - Instrucción: NOOP 
+[INFO] 00:34:29:698 MEMORIA/(8927:9370): ## PID: 35 - Obtener instrucción: 2 - Instrucción: NOOP 
+[INFO] 00:34:29:803 MEMORIA/(8927:9370): ## PID: 35 - Obtener instrucción: 3 - Instrucción: NOOP 
+[INFO] 00:34:29:908 MEMORIA/(8927:9370): ## PID: 35 - Obtener instrucción: 4 - Instrucción: NOOP 
+[INFO] 00:34:29:941 MEMORIA/(8927:12400): Solicitud de nuevo proceso recibida de pid: 36
+[INFO] 00:34:29:948 MEMORIA/(8927:9325): ## PID: 36 - Obtener instrucción: 0 - Instrucción: NOOP 
+[INFO] 00:34:29:954 MEMORIA/(8927:12419): ## Kernel Conectado - FD del socket: 11
+[INFO] 00:34:29:957 MEMORIA/(8927:12419): Solicitud de nuevo proceso recibida de pid: 37
+[INFO] 00:34:29:981 MEMORIA/(8927:12424): ## Kernel Conectado - FD del socket: 14
+[INFO] 00:34:29:983 MEMORIA/(8927:12424): Solicitud de nuevo proceso recibida de pid: 38
+[INFO] 00:34:30:013 MEMORIA/(8927:9370): ## PID: 35 - Obtener instrucción: 5 - Instrucción: IO  DISCO 3000
+[INFO] 00:34:30:052 MEMORIA/(8927:9325): ## PID: 36 - Obtener instrucción: 1 - Instrucción: NOOP 
+[INFO] 00:34:30:157 MEMORIA/(8927:9325): ## PID: 36 - Obtener instrucción: 2 - Instrucción: NOOP 
+[INFO] 00:34:30:260 MEMORIA/(8927:9325): ## PID: 36 - Obtener instrucción: 3 - Instrucción: NOOP 
+[INFO] 00:34:30:362 MEMORIA/(8927:9325): ## PID: 36 - Obtener instrucción: 4 - Instrucción: NOOP 
+[INFO] 00:34:30:470 MEMORIA/(8927:9325): ## PID: 36 - Obtener instrucción: 5 - Instrucción: IO  DISCO 3000
+[INFO] 00:34:32:952 MEMORIA/(8927:12515): ## Kernel Conectado - FD del socket: 12
+[INFO] 00:34:32:953 MEMORIA/(8927:12515): Suspendiendo proceso<33>
+[INFO] 00:34:32:955 MEMORIA/(8927:12515): Proceso 33 suspendido. Páginas guardadas en SWAP.
+[INFO] 00:34:32:961 MEMORIA/(8927:12517): ## Kernel Conectado - FD del socket: 10
+[INFO] 00:34:32:964 MEMORIA/(8927:12517): Suspendiendo proceso<34>
+[INFO] 00:34:32:969 MEMORIA/(8927:12517): Proceso 34 suspendido. Páginas guardadas en SWAP.
+[ERROR] 00:56:59:590 MEMORIA/(8927:9457): El cliente CPU con el fd : 9 se ha desconectado ....
+[ERROR] 00:57:02:811 MEMORIA/(8927:9414): El cliente CPU con el fd : 8 se ha desconectado ....
+[ERROR] 00:57:08:423 MEMORIA/(8927:9370): El cliente CPU con el fd : 7 se ha desconectado ....
+[ERROR] 00:57:11:697 MEMORIA/(8927:9325): El cliente CPU con el fd : 6 se ha desconectado ....
