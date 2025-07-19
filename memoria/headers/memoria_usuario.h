@@ -1,7 +1,6 @@
 #if !defined(MEMORIA_USUARIO_H)
 #define MEMORIA_USUARIO_H
 
-#include "memoria_gestor.h"
 #include "paginacion.h"
 #include "instrucciones.h"
 

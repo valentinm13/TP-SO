@@ -27,18 +27,24 @@ char* PATH_INSTRUCCIONES;
 
 //swap
 uint32_t offset_swap_actual = 0;
-t_bitarray* bitmap_swap;
+t_bitarray* bitmap_swap; 
 
 // Memoria de usuario
-void* memoria_usuario;
+void* memoria_usuario; 
 t_bitarray* bitarray_marcos;
 char* bitmap_raw; 
-int cantidad_marcos;
-uint32_t marcos_disponibles;
+int cantidad_marcos; 
+uint32_t marcos_disponibles; 
 uint32_t memoria_max_por_proceso;
 
+t_list* procesos_en_memoria; 
 
-t_list* procesos_en_memoria;
+// Semaforos 
+
+pthread_mutex_t mutex_memoria_disponible = PTHREAD_MUTEX_INITIALIZER;
+pthread_mutex_t mutex_memoria_usuario = PTHREAD_MUTEX_INITIALIZER; 
+pthread_mutex_t mutex_procesos_en_memoria = PTHREAD_MUTEX_INITIALIZER;
+pthread_mutex_t mutex_swap = PTHREAD_MUTEX_INITIALIZER;
 
 
 #endif

@@ -52,14 +52,15 @@ void nuevo_proceso_en_memoria(uint32_t pid, uint32_t tamanio, char* nombre_archi
         enviar_respuesta_error(fd);
         return;
     }
-
+    pthread_mutex_lock(&mutex_memoria_disponible);
     if(!hay_memoria_suficiente(tamanio)){
         log_warning(memoria_log,"No hay suficiente memoria disponible para iniciar el proceso de PID <%d>",pid);
         enviar_respuesta_error(fd);
+        pthread_mutex_unlock(&mutex_memoria_disponible);
         return;
     }
-    
     crear_proceso_en_memoria(pid, tamanio, nombre_archivo);
+    pthread_mutex_unlock(&mutex_memoria_disponible);
     enviar_respuesta_ok(fd);
 }
 
@@ -103,14 +104,16 @@ void ejecutar_des_suspension_proceso(uint32_t pid,int fd){
         log_error(memoria_log, "No se encontró el proceso con PID %d", pid);
         return;
     }
-    
+    pthread_mutex_lock(&mutex_memoria_disponible);
     if(!hay_memoria_suficiente(proceso->tamanio)){
         log_warning(memoria_log,"No hay suficiente memoria disponible para des-suspender el proceso de PID <%d>",pid);
         enviar_respuesta_error(fd);
+        pthread_mutex_unlock(&mutex_memoria_disponible);
         return;
     }
     if(string_equals_ignore_case(SWAP_ADMINISTRADO,"SI")) des_suspender_proceso_administrado(proceso);
     else des_suspender_proceso(proceso);
+    pthread_mutex_unlock(&mutex_memoria_disponible);
     proceso->metricas->subidas_a_memoria++;
     usleep(RETARDO_SWAP * 1000);
     enviar_respuesta_ok(fd);

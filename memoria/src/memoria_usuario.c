@@ -20,17 +20,24 @@ void eliminar_proceso_memoria(t_proceso* proceso){
         liberar_memoria_proceso(proceso);
         liberar_paginas_en_swap(proceso);
         free(proceso->metricas);
+        pthread_mutex_lock(&mutex_procesos_en_memoria);
         list_remove_element(procesos_en_memoria, proceso);
+        pthread_mutex_unlock(&mutex_procesos_en_memoria);
         free(proceso);
     }
 }
 
 void escribir_memoria_fisica(uint32_t direccion, void* valor, uint32_t tamanio) {
+    pthread_mutex_lock(&mutex_memoria_usuario);
     memcpy(memoria_usuario + direccion, valor, tamanio);
+    pthread_mutex_unlock(&mutex_memoria_usuario);
 }
 
 void* leer_memoria_fisica(uint32_t direccion){
-    return memoria_usuario + direccion;
+    pthread_mutex_lock(&mutex_memoria_usuario);
+    void* contenido = memoria_usuario + direccion;
+    pthread_mutex_unlock(&mutex_memoria_usuario);
+    return contenido;
 }
 
 void* obtener_pagina_por_marco(int marco){

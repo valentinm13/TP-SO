@@ -5,13 +5,15 @@ void suspender_proceso(t_proceso* proceso) {
 
     int paginas = calcular_cantidad_de_paginas(proceso->tamanio);
     int* marcos = obtener_marcos_de_proceso(proceso);
-    liberar_marcos_desde_tablas(proceso->tabla_raiz, 1);
+
+    pthread_mutex_lock(&mutex_swap);
 
     FILE* swap_file = fopen(PATH_SWAPFILE, "r+b");
     if (!swap_file) {
         swap_file = fopen(PATH_SWAPFILE, "w+b");
         if (!swap_file) {
             log_error(memoria_log, "No se pudo crear el archivo de SWAP.");
+            pthread_mutex_unlock(&mutex_swap);
             free(marcos);
             return;
         } else {
@@ -30,8 +32,14 @@ void suspender_proceso(t_proceso* proceso) {
         list_add(proceso->paginas_en_swap, pagina_en_swap);
 
     }
-
     fclose(swap_file);
+
+    pthread_mutex_unlock(&mutex_swap);
+
+    pthread_mutex_lock(&mutex_memoria_disponible);
+    liberar_marcos_desde_tablas(proceso->tabla_raiz, 1);
+    pthread_mutex_unlock(&mutex_memoria_disponible);
+    
     free(marcos);
     log_info(memoria_log, "Proceso %d suspendido. Paginas guardadas en SWAP.", proceso->pid);
 }
@@ -43,10 +51,13 @@ void des_suspender_proceso(t_proceso* proceso) {
     int paginas = calcular_cantidad_de_paginas(proceso->tamanio);
     int* nuevos_marcos = reservar_marcos_para_proceso(proceso);
     actualizar_tabla_completa(proceso->tabla_raiz,nuevos_marcos,paginas);
+
+    pthread_mutex_lock(&mutex_swap);
    
     FILE* swap_file = fopen(PATH_SWAPFILE, "r+b");
     if (!swap_file) {
         log_error(memoria_log, "No se pudo abrir el archivo de SWAP para lectura.");
+        pthread_mutex_unlock(&mutex_swap);
         free(nuevos_marcos);
         return;
     }
@@ -57,7 +68,15 @@ void des_suspender_proceso(t_proceso* proceso) {
         // Reservamos un buffer para leer la página desde swap
         void* buffer = malloc(TAM_PAGINA);
         fseek(swap_file, pagina_en_swap->offset_en_swap, SEEK_SET);
-        fread(buffer, TAM_PAGINA, 1, swap_file);
+        size_t leidos = fread(buffer, TAM_PAGINA, 1, swap_file);
+            if (leidos != 1) {
+            log_error(memoria_log, "Error al leer página %d desde SWAP.", i);
+            free(buffer);
+            free(nuevos_marcos);
+            fclose(swap_file);
+            pthread_mutex_unlock(&mutex_swap);
+            return;
+        }
 
         // Escribimos el contenido en la dirección física del marco nuevo
         uint32_t direccion_fisica = traducir_a_direccion_fisica(nuevos_marcos[i], 0);
@@ -68,6 +87,7 @@ void des_suspender_proceso(t_proceso* proceso) {
     }
 
     fclose(swap_file);
+    pthread_mutex_unlock(&mutex_swap);
     list_clean(proceso->paginas_en_swap);  // vacía la lista pero no la destruye
     free(nuevos_marcos);
     loggear_tablas(proceso->tabla_raiz,1,0);
@@ -81,13 +101,15 @@ void suspender_proceso_administrado(t_proceso* proceso) {
 
     int paginas = calcular_cantidad_de_paginas(proceso->tamanio);
     int* marcos = obtener_marcos_de_proceso(proceso);
-    liberar_marcos_desde_tablas(proceso->tabla_raiz, 1);
+
+    pthread_mutex_lock(&mutex_swap);
 
     FILE* swap_file = fopen(PATH_SWAPFILE, "r+b");
     if (!swap_file) {
         swap_file = fopen(PATH_SWAPFILE, "w+b");
         if (!swap_file) {
             log_error(memoria_log, "No se pudo abrir o crear el archivo de SWAP.");
+            pthread_mutex_unlock(&mutex_swap);
             free(marcos);
             return;
         } else {
@@ -126,6 +148,7 @@ void suspender_proceso_administrado(t_proceso* proceso) {
                 if (!nuevo_mapa) {
                     log_error(memoria_log, "Error al expandir el bitmap del SWAP");
                     fclose(swap_file);
+                    pthread_mutex_unlock(&mutex_swap);
                     free(marcos);
                     return;
                 }
@@ -150,6 +173,12 @@ void suspender_proceso_administrado(t_proceso* proceso) {
     }
 
     fclose(swap_file);
+    pthread_mutex_unlock(&mutex_swap);
+
+    pthread_mutex_lock(&mutex_memoria_disponible);
+    liberar_marcos_desde_tablas(proceso->tabla_raiz, 1);
+    pthread_mutex_unlock(&mutex_memoria_disponible);
+
     free(marcos);
     log_info(memoria_log, "Proceso %d suspendido. Páginas guardadas en SWAP.", proceso->pid);
 }
@@ -162,9 +191,12 @@ void des_suspender_proceso_administrado(t_proceso* proceso) {
     int* nuevos_marcos = reservar_marcos_para_proceso(proceso);
     actualizar_tabla_completa(proceso->tabla_raiz, nuevos_marcos, paginas);
 
+    pthread_mutex_lock(&mutex_swap);
+
     FILE* swap_file = fopen(PATH_SWAPFILE, "r+b");
     if (!swap_file) {
         log_error(memoria_log, "No se pudo abrir el archivo de SWAP.");
+        pthread_mutex_unlock(&mutex_swap);
         free(nuevos_marcos);
         return;
     }
@@ -175,7 +207,15 @@ void des_suspender_proceso_administrado(t_proceso* proceso) {
         // Reservamos un buffer para leer desde SWAP
         void* buffer = malloc(TAM_PAGINA);
         fseek(swap_file, pagina_en_swap->offset_en_swap, SEEK_SET);
-        fread(buffer, TAM_PAGINA, 1, swap_file);
+        size_t leidos = fread(buffer, TAM_PAGINA, 1, swap_file);
+            if (leidos != 1) {
+            log_error(memoria_log, "Error al leer página %d desde SWAP.", i);
+            free(buffer);
+            free(nuevos_marcos);
+            fclose(swap_file);
+            pthread_mutex_unlock(&mutex_swap);
+            return;
+        }
 
         // Escribimos en el marco asignado al proceso
         uint32_t direccion_fisica = traducir_a_direccion_fisica(nuevos_marcos[i], 0);
@@ -191,6 +231,8 @@ void des_suspender_proceso_administrado(t_proceso* proceso) {
     }
 
     fclose(swap_file);
+
+    pthread_mutex_unlock(&mutex_swap);
 
     list_clean(proceso->paginas_en_swap); // Limpia pero conserva la estructura
     free(nuevos_marcos);

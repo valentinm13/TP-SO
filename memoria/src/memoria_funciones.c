@@ -14,7 +14,9 @@ t_proceso *crear_proceso(uint32_t pid, uint32_t tamanio)
 
 void agregar_proceso(t_proceso *proceso)
 {
+    pthread_mutex_lock(&mutex_procesos_en_memoria);
     list_add(procesos_en_memoria, proceso);
+    pthread_mutex_unlock(&mutex_procesos_en_memoria);
 }
 
 t_proceso *buscar_proceso(uint32_t pid)
@@ -24,7 +26,12 @@ t_proceso *buscar_proceso(uint32_t pid)
         t_proceso *proceso = (t_proceso *)ptr;
         return proceso->pid == pid;
     }
-    return list_find(procesos_en_memoria, encontrar_pid);
+
+    pthread_mutex_lock(&mutex_procesos_en_memoria);
+    t_proceso* proceso = list_find(procesos_en_memoria, encontrar_pid);
+    pthread_mutex_unlock(&mutex_procesos_en_memoria);
+
+    return proceso;
 }
 
 int calcular_cantidad_de_paginas(int tamanio)
@@ -40,31 +47,47 @@ bool hay_memoria_suficiente(uint32_t tamanio)
     if(tamanio == 0) return true;
 
     int paginas_necesarias = calcular_cantidad_de_paginas(tamanio);
-    return paginas_necesarias <= marcos_disponibles;
+
+    bool resultado = paginas_necesarias <= marcos_disponibles;
+
+    return resultado;
 }
 
 int *reservar_marcos_para_proceso(t_proceso *proceso)
 {
-    if(proceso->tamanio == 0) return NULL;
-    
+    if (proceso->tamanio == 0) return NULL;
+
     uint32_t tamanio = proceso->tamanio;
     int paginas_necesarias = (tamanio + TAM_PAGINA - 1) / TAM_PAGINA;
 
-    int *marcos = malloc(sizeof(int) * paginas_necesarias);
+    int* marcos = malloc(sizeof(int) * paginas_necesarias);
+    if (!marcos) return NULL;
+
     int asignados = 0;
 
-    for (int i = 0; i < cantidad_marcos && asignados < paginas_necesarias; i++)
-    {
-        if (!esta_ocupado(i))
-        {
+    for (int i = 0; i < cantidad_marcos && asignados < paginas_necesarias; i++) {
+        if (!esta_ocupado(i)) {
             ocupar_marco(i);
             marcos[asignados++] = i;
         }
     }
 
+    if (asignados < paginas_necesarias) {
+        // No se pudieron asignar todos los marcos: liberar los que se reservaron
+        for (int j = 0; j < asignados; j++) {
+            liberar_marco(marcos[j]);
+        }
+        free(marcos);
+        return NULL;
+    }
+
+
+
     marcos_disponibles -= paginas_necesarias;
+
     return marcos;
 }
+
 
 void ocupar_marco(int marco)
 {
@@ -105,13 +128,21 @@ t_pagina_en_swap* crear_pagina_en_swap(uint32_t pagina, uint32_t offset){
     return pagina_en_swap;
 }
 
-void liberar_paginas_en_swap(t_proceso* proceso){
-    if(list_is_empty(proceso->paginas_en_swap)){
+void liberar_paginas_en_swap(t_proceso* proceso) {
+    if (proceso->paginas_en_swap == NULL) return;
+    pthread_mutex_lock(&mutex_swap);
+    if (!list_is_empty(proceso->paginas_en_swap)) {
+        void liberar_entrada(void* elemento) {
+            t_pagina_en_swap* pagina = (t_pagina_en_swap*)elemento;
+            int pagina_swap = pagina->offset_en_swap / TAM_PAGINA;
+            bitarray_clean_bit(bitmap_swap, pagina_swap);
+            free(pagina);
+        }
+        list_destroy_and_destroy_elements(proceso->paginas_en_swap, liberar_entrada);
+    } else {
         list_destroy(proceso->paginas_en_swap);
     }
-    else{
-        list_destroy_and_destroy_elements(proceso->paginas_en_swap,(void*)free);
-    }
+    pthread_mutex_unlock(&mutex_swap);
     proceso->paginas_en_swap = NULL;
 }
 

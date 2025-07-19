@@ -119,8 +119,9 @@ void liberar_marcos_desde_tablas(t_tabla_paginas* tabla, int nivel_actual) {
 
 void liberar_memoria_proceso(t_proceso* proceso) {
     if (!proceso || !proceso->tabla_raiz) return;
-
+    pthread_mutex_lock(&mutex_memoria_disponible);
     liberar_marcos_desde_tablas(proceso->tabla_raiz, 1);
+    pthread_mutex_unlock(&mutex_memoria_disponible);
     liberar_tablas_recursivo(proceso->tabla_raiz, 1);
     proceso->tabla_raiz = NULL;
 }

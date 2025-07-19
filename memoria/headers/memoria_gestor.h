@@ -46,6 +46,12 @@ extern uint32_t memoria_max_por_proceso;
 
 extern t_list* procesos_en_memoria;
 
+// Semaforos 
+extern pthread_mutex_t mutex_memoria_disponible;
+extern pthread_mutex_t mutex_memoria_usuario;
+extern pthread_mutex_t mutex_procesos_en_memoria;
+extern pthread_mutex_t mutex_swap;
+
 
 typedef struct t_tabla_paginas t_tabla_paginas;
 typedef struct t_entrada_pagina t_entrada_pagina;
