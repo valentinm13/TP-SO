@@ -22,7 +22,7 @@ bool ejecutar_con_conexion_memoria(t_pcb* proceso, memoria_callback_fn callback,
 
     bool exito = callback(fd, proceso);
     if (exito)
-        log_info(kernel_log, "Se confirmó la solicitud, se pudo %s el proceso con pid %d", operacion_log, proceso->pid);
+        log_debug(kernel_log, "Se confirmó la solicitud, se pudo %s el proceso con pid %d", operacion_log, proceso->pid);
     else
         log_error(kernel_log, "Se rechazó la solicitud, no se pudo %s el proceso con pid %d", operacion_log, proceso->pid);
 
