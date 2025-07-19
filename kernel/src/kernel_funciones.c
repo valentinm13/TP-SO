@@ -165,8 +165,8 @@ void handler_timer_suspension(union sigval val) {
     if (proceso->estado_actual == BLOCKED ) {
         detener_cronometro_de_proceso(proceso);
         proceso->timer_suspension_activo = false;
+        cambiar_de_estado(proceso, SUSP_BLOCKED,false);
         if(solicitar_suspension_de_proceso(proceso)){
-            cambiar_de_estado(proceso, SUSP_BLOCKED,false);
             intentar_iniciar_procesos();
         }
     }
